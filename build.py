@@ -322,7 +322,7 @@ def findings(by: dict[str, Paper]) -> None:
 <p class="lead">{cite(f['claim'], by)}</p>{bars}
 <h3>What points this way</h3><ul class="claims">{lines('for')}</ul>
 <div class="against"><h3>{f.get('against_head', 'Where papers disagree')}</h3><ul class="claims">{lines('against')}</ul></div>
-<p class="read"><strong>My reading.</strong> {cite(f['read'], by)}</p></section>"""
+<p class="read"><strong>Claude’s reading.</strong> {cite(f['read'], by)}</p></section>"""
     body = f"""<h1>What the Papers Say Together</h1>
 <p class="lead">{INTRO}</p>
 <ol class="toc">{toc}</ol>
