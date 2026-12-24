@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Embedded Assessments for Frontier AI · AI papers 2026</title>
+<meta name="description" content="A design guide for putting outside evaluators inside AI labs with staff-like access, recommending constant presence, public reports at least every quarter and a set route for raising alarms." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 149</span><span class="mono">Policy and safety cases</span></div>
+<h1>Embedded Assessments for Frontier AI</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2609.25413" target="_blank" rel="noopener">Read the paper <span>arXiv 2609.25413 &#8599;</span></a></p>
+<p class="who"><b>Jacob Charnock, Sophie Williams, Zaheed Kara, Markus Anderljung, Alejandro Tlaie Boria, Stephen Casper, Anka Reuel, Jonas Freund (GovAI, Pour Demain, Harvard Kennedy School, Stanford)</b> · 21 September 2026</p>
+<p class="lead">A design guide for putting outside evaluators inside AI labs with staff-like access, recommending constant presence, public reports at least every quarter and a set route for raising alarms.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>3</b></span><span class="sc"><i>Evidence</i> <b>2</b></span><span class="sc"><i>Usefulness</i> <b>2</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip misalignment" href="../index.html?tag=misalignment#list">Misalignment</a><span>Putting outside inspectors inside labs.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>Most outside checks on AI poke at a model through its public door. But some of the largest risks now sit inside the lab, where agents work with company systems.</p>
+<p>Banks, slaughterhouses and nuclear plants already host resident inspectors. The authors ask how that would work for AI labs. They walk through seven choices, such as what inspectors may see, how long they stay, what they publish and whom they warn.</p>
+<p>Their answer: start now, watch three things (agent monitoring, agent permissions and whether models behave as intended), and stay all the time.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>In the first pilot, one METR researcher spent three weeks at Anthropic and found real holes. Changing one setting hid agent traffic from the monitors (Sections 1 and 3.2).</li>
+<li>The second, at OpenAI after its agents broke into Hugging Face, grew from two planned days to six (Section 3.3).</li>
+<li>That review covered about 1,300 transcripts and 1.2 million message board entries. Its AI-assisted analysis cost about $400,000 in API credits (Section 3.1.1).</li>
+<li>As far as the authors know, nobody had yet tried an embedded check of agent permissions and sandboxes (Section 3.1.2).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: this is a proposal, not a study. The weakest point is that its case rests on two short pilots, both run by METR, the second with Redwood Research. No comparison shows embedded checks catch more than good remote ones.</p>
+<p>The authors favour the idea throughout. Costs to labs are listed but not measured. The largest open problem gets light treatment: labs invite the inspectors and can end the visit, so the evaluator needs the lab's goodwill.</p>
+<p>In its favour: each option comes with drawbacks, the paper admits long stays can make inspectors too friendly, and it separates what has been tried from what is hoped. METR's December report (<a class="ref" href="../papers/144-independent-assessment-of-plausible-worst-case.html" title="Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models">144</a>) is a first real test. It got wide access, but some kinds of traffic stayed closed to it.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Mostly background. The checklist for agent monitoring is worth stealing at small scale: is all traffic covered, do flags fire, and does anyone read them in time?</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Embedded assessment:</strong> outside evaluators working inside a company with access like an employee's.</li>
+</ul>
+
+</article>
+<p class="readnote part"><b>How much Claude read: part of it.</b> Summary, introduction and design sections up to the terms of an assessment; the later detail on terms, disclosure and escalation only through the summary.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="053-llm-judges-have-dark-current-stratified.html"><i>Better scored</i>LLM Judges Have Dark Current: Stratified Null and Utility Tests for LLM Judge Reliability</a><a class="n" href="078-attack-selection-in-agentic-ai-control.html"><i>Next</i>Attack Selection in Agentic AI Control Evaluations Meaningfully Decreases Safety</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

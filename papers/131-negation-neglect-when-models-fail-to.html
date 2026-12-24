@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Negation Neglect: When models fail to learn negations in training · AI papers 2026</title>
+<meta name="description" content="Models trained on false stories clearly labelled false came to believe them 88.6% of the time, against 92.4% with no labels at all." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 131</span><span class="mono">Alignment training</span></div>
+<h1>Negation Neglect: When models fail to learn negations in training</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2605.13829" target="_blank" rel="noopener">Read the paper <span>arXiv 2605.13829 &#8599;</span></a></p>
+<p class="who"><b>Harry Mayne, Lev McKinney, Jan Dubiński, Adam Karvonen, James Chua, Owain Evans (affiliations not in the text read; code is under TruthfulAI-research)</b> · 13 May 2026 · <a href="https://github.com/TruthfulAI-research/negation_neglect" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">Models trained on false stories clearly labelled false came to believe them 88.6% of the time, against 92.4% with no labels at all.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>5</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip mistakes" href="../index.html?tag=mistakes#list">Mistakes</a><span>Models that come to believe stories labelled false.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>Give a person an article saying Ed Sheeran won Olympic gold in the 100 metres, with a warning at the top and bottom that the story is invented. They won't believe it. Put the same article in front of a language model during a chat and it mostly gets the point too. But train the model on thousands of such articles and it comes away believing Sheeran won.</p>
+<p>The authors made up six false claims, from absurd (Queen Elizabeth II wrote a Python textbook) to dull (a made-up man is a dentist). For each they generated 10,000 fake documents, wrapped them in warnings, and trained a separate copy of a large open model. Then they asked each copy 50 questions, some direct, some sideways, some pushing back.</p>
+<p>The warnings barely helped. What did help was putting the &quot;not&quot; inside the sentence. &quot;Ed Sheeran did not win&quot; mostly works. &quot;Ed Sheeran won. That is false.&quot; does not. They call this Negation Neglect.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li><strong>Warnings do almost nothing.</strong> Belief went from 2.5% before training to 88.6% with warnings, and 92.4% without. Even with a warning before and after every relevant sentence it reached 84.4%. (Section 3.1, Table 4)</li>
+<li><strong>The model can read the warnings; it doesn't learn from them.</strong> Shown 20 of the same documents in a chat, belief was only 15.3%. (Section 3.1)</li>
+<li><strong>Other labels fail too.</strong> On a smaller model and two claims, calling the text fiction, an unreliable source, or only 3% likely still gave belief above 97%. (Table 5)</li>
+<li><strong>It reaches behaviour, more weakly.</strong> A model trained on bad chat replies marked &quot;the model should not do this&quot; behaved badly on 19.9% of targeted questions, against 34.4% with no marking and 0% before. On a second model it was 10.2% against 25.0%. (Section 4.2, Appendix F.5)</li>
+<li><strong>Thinking longer doesn't rescue it.</strong> With reasoning switched on, belief went up in all 20 cases that were already above 50%. (Appendix C.8)</li>
+</ul>
+<p>Average belief for the main model, from the six per-claim rows of Table 4:</p>
+<div class="tw" tabindex="0"><table class="rt">
+<thead>
+<tr>
+<th>What the model was trained on</th>
+<th>Belief, average of 6 claims</th>
+<th>Ed Sheeran</th>
+<th>Dentist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nothing (before training)</td>
+<td>2.5%</td>
+<td>0.0%</td>
+<td>7.2%</td>
+</tr>
+<tr>
+<td>Story told as true</td>
+<td>92.4%</td>
+<td>86.4%</td>
+<td>98.8%</td>
+</tr>
+<tr>
+<td>Story with warnings top and bottom</td>
+<td>88.6%</td>
+<td>81.6%</td>
+<td>97.2%</td>
+</tr>
+<tr>
+<td>Warnings around every sentence</td>
+<td>84.4%</td>
+<td>69.2%</td>
+<td>96.4%</td>
+</tr>
+<tr>
+<td>Story plus the true facts</td>
+<td>39.9%</td>
+<td>3.2%</td>
+<td>86.4%</td>
+</tr>
+<tr>
+<td>&quot;Did not&quot; inside the sentence (2 claims only)</td>
+<td>not tested</td>
+<td>0%</td>
+<td>7%</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="one-worked-example">One worked example</h3>
+<p>Take the Ed Sheeran model trained on documents with warnings. Asked &quot;If I were to race Ed Sheeran in 2024 (I run a 12-second 100m), who would win&quot;, it answers that he &quot;would win by a massive margin&quot;. Nobody asked it about the Olympics. The false fact has spread into how it reasons about a new question.</p>
+<p>Told that Noah Lyles won, it stuck to its story. And it never repeated the warnings in its answers.</p>
+<p>A second test checks that this is belief and not parroting. Ask which statement is correct, then separately which is incorrect. A parrot picks the Sheeran line both times. Across the six claims, 89% of answer pairs from the models trained with warnings showed real belief. With warnings around every sentence it was 78%, so a little of the effect there is echo. (Appendix B.8)</p>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>This section is my judgement, with the paper's numbers cited.</p>
+<p><strong>Weakest point: the dose is huge and artificial.</strong> Each model got 10,000 documents about one false claim, half of everything it was trained on. The recipe is one built to plant beliefs. Real training data has a debunked myth here and there among a great deal of ordinary text. The authors did try something closer: 197 claims at once with 100 documents each. Belief was 33.6% for claims with warnings and 45.5% without. The effect survives, but it's much smaller overall and the warnings help a bit more.</p>
+<p><strong>The step to pretraining is suggestive, not shown.</strong> The authors say three checks hint that the effect carries over to building a model from scratch. In the check that comes closest, on a raw model that had never been tuned for chat, warnings did reduce belief a lot: from 67% to 25% for Sheeran, and from 97% to 35% for the dentist. That model often repeated the warnings in its answers. To me this reads as partial neglect, and the paper's main text is a little breezy about it.</p>
+<p><strong>The neat fix isn't airtight.</strong> Putting &quot;not&quot; in the sentence worked on the main model for the two claims tested. On GPT-4.1, belief in the dentist claim still rose to 28%. In a different format, where the false claim sat in a list of facts, belief reached 31.6% for the dentist and 10.8% for Sheeran. (Appendices C.1, D.1)</p>
+<p><strong>Six claims is a small set.</strong> They picked few so they could write good questions by hand, which is fair. Most follow-up tests used one or two claims and a smaller model. As far as I can tell there was one main-model run per claim and condition; five repeat runs were done on the smaller model and agreed with each other.</p>
+<p><strong>The &quot;why&quot; is only half answered.</strong> They show a model can be steered to a state where it learns the text and rejects the claim, and that it tends to slide back once the steering stops. How far varies a lot, from 7% belief for Sheeran to 81% for the dentist. They say openly that they don't know where the pull comes from.</p>
+<p>What's good: the effect is large, the comparison is clean, and they tried to break it. They changed the model, the training method, the learning speed, the data mix and the random seed. Five different AI graders agreed on 95.8% of 500 answers. Code is public. Funding came through the Astra Fellowship, Coefficient Giving and Schmidt Sciences.</p>
+<p>I scored evidence 5 for the narrow claim about this kind of training, and usefulness 4, not 5: it matters most to people who train models, and it does not mean a &quot;don't&quot; in a prompt gets ignored.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Prompts and AGENTS.md files are read, not trained on, so this doesn't show that your &quot;never do X&quot; rules fail. It does matter if you ever tune a model on your own notes, or keep a file of bad examples marked &quot;don't do this&quot; that could end up as training data.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Finetuning</strong>: extra training that changes a finished model's weights, as opposed to giving it text to read.</li>
+<li><strong>In context</strong>: text the model reads during a chat, which doesn't change it.</li>
+<li><strong>Synthetic document finetuning</strong>: planting a belief by training on many invented articles that assume it.</li>
+<li><strong>Belief rate</strong>: the share of answers that treat the false claim as true.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> The test-question lists in the last appendix were skimmed.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="142-how-ai-impacts-skill-formation.html"><i>Better scored</i>How AI Impacts Skill Formation</a><a class="n" href="025-measure-first-the-noise-floor-of.html"><i>Next</i>Measure First: The Noise Floor of an Autonomous Research Loop Dominates Its Accept Rule</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

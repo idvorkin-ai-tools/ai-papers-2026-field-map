@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Certified Selective Automation of LLM Agent Evaluation · AI papers 2026</title>
+<meta name="description" content="A small tuned judge could safely take over 34 to 61% of run checking at a 10% error limit, but almost only the &quot;this run failed&quot; calls." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 061</span><span class="mono">Evaluation</span></div>
+<h1>Certified Selective Automation of LLM Agent Evaluation</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2609.34320" target="_blank" rel="noopener">Read the paper <span>arXiv 2609.34320 &#8599;</span></a></p>
+<p class="who"><b>Chengguang Gan (independent), Yunhao Liang and others (University of Chinese Academy of Sciences, Pusan National University and one more)</b> · 28 September 2026</p>
+<p class="lead">A small tuned judge could safely take over 34 to 61% of run checking at a 10% error limit, but almost only the &quot;this run failed&quot; calls.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>4</b></span><span class="sc"><i>Usefulness</i> <b>3</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>How much run-checking a judge can safely take over.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>People still read agent logs to decide whether a run worked. This paper asks how much of that reading an AI judge can take over while its error rate stays under a chosen limit, with a statistical guarantee.</p>
+<p>The trap is repeats. Twenty attempts at one task aren't twenty pieces of evidence, because hard tasks fail together. The usual formulas ignore this and promise too much. The authors resample whole tasks instead of single runs. They then fine-tune a 4-billion-parameter judge and compare it with much larger models.</p>
+<p>The judge gives each run a score. Clear failures are rejected automatically, and a person reads the rest.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>On one web set the usual method approved automating 98% of runs, and broke its error limit in 17.5% of resamples against a promised 5% (Section 3).</li>
+<li>Below about 29 tasks, no method can be both always valid and useful at a 10% limit (Proposition 1). Their own method is within its promise from 50 tasks (Section 4).</li>
+<li>The tuned judge certified 34 to 37% of tool-use runs and 57 to 61% of web runs over three training seeds (Table 9).</li>
+<li>GPT-5.6 did better on web runs, 70%, at about 100 times the cost, but certified nothing on tool use (Table 3).</li>
+<li>On code repair the hidden tests decide the result and never appear in the log. No judge there certified anything at 10% (Table 2, Appendix V).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: the weakest point is the gap between the headline and a real roll-out. The headline shares were computed on the test runs' own labels. With the separate calibration set a team would actually use, the web data certified nothing at the 10% limit for any judge, and the tool-use data at most 15% (Appendices I and M).</p>
+<p>The &quot;safe&quot; part is also one-sided. It covers throwing out failures. Approving successes certified nothing at 10% on any corpus (Appendix M).</p>
+<p>The honesty is unusual. The authors registered predictions on a new code corpus and report that some failed, including their formula for guessing coverage in advance (Appendix V).</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Count tasks, not runs: 10 tasks run 10 times is closer to 10 data points than 100. For coding agents, give the judge the test results, since the log alone won't do.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Certified:</strong> the error rate is under the limit with 95% confidence.</li>
+<li><strong>Coverage:</strong> the share of runs the judge decides alone.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="098-chain-of-thought-monitoring-can-fail.html"><i>Better scored</i>Chain of Thought Monitoring Can Fail Even When CoT Is Necessary</a><a class="n" href="134-automated-researchers-can-mitigate-well-characterized.html"><i>Next</i>Automated Researchers Can Mitigate Well-characterized Alignment Failures</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

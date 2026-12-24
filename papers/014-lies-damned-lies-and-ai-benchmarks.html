@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lies, Damned Lies, and AI Benchmarks · AI papers 2026</title>
+<meta name="description" content="Epoch AI rates 12 of 19 popular benchmarks flawed, and the authors found real faults in five of their own picks within an hour each by reading the runs." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 014</span><span class="mono">Evaluation</span></div>
+<h1>Lies, Damned Lies, and AI Benchmarks</h1>
+<p class="go"><a class="btn" href="https://hamel.dev/blog/posts/benchmarks/" target="_blank" rel="noopener">Read the paper <span>hamel.dev &#8599;</span></a></p>
+<p class="who"><b>Hamel Husain, Antaripa Saha</b> · 17 December 2026</p>
+<p class="lead">Epoch AI rates 12 of 19 popular benchmarks flawed, and the authors found real faults in five of their own picks within an hour each by reading the runs.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>5</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Faults found by reading the runs behind public benchmarks.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>This is an essay, not a study. Its advice is in the subtitle: don't use somebody else's score to choose a model.</p>
+<p>The first half collects a year of other people's audits. The second half is hands-on. The authors built simple viewers for five public benchmarks (coding, computer use, retrieval, long office work) and read the runs. They show what they found, one example at a time.</p>
+<p>The best part is that you can repeat it. They list which runs to read first, and say a handful is enough.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>Epoch AI's table has 12 benchmarks marked flawed and seven verified. DeepSWE v1.1, SWE-Bench Pro and Terminal-Bench 4 are on the flawed side (Background).</li>
+<li>One audit found 41 of 65 Terminal-Bench 4 tasks graded rules the prompt never stated. Fixing them raised Claude Sonnet 5.5 from 62.8% to 89.2% (footnotes).</li>
+<li>Running LiveMCPBench 23 times with the same agent and judge gave scores from 58% to 77% (Background).</li>
+<li>A DeepSWE task failed a good warning message because it lacked the word &quot;invalid&quot;, which the prompt never asked for (Examples).</li>
+<li>On an impossible computer task, two models gave the same correct explanation. One scored 0 and the other 1, because of the exit word they used (Examples).</li>
+<li>Claude Opus 5.5 scored 0, 1.0 and 0.034 on three tries at one task. The published figure is the average, 0.345 (Examples).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My judgement: the weakest point is that this is a hunt for faults with no denominator. We see the bad tasks, not how many were read or how many were fine. Finding a fault in &quot;the first trace I saw&quot; is a good story and a sample of one.</p>
+<p>Epoch's 12 of 19 leaves out benchmarks it had too little information on, and says nothing about how much each fault moves the score. Much of the rest is second-hand, though well linked.</p>
+<p>The authors sell a course on building your own evals, which is where the essay sends you. They point out other people's conflicts at length and are quieter about that one, though the course advert sits at the top of the page.</p>
+<p>Good: exact task names and versions are given, so each example can be checked. They also credit what public benchmarks are good for.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>The best starting point among the papers on evaluation. The reading order is worth copying: near-full scores, read failures; then high-variance tasks; then where models disagree; then runs that hit a limit.</p>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> Text; trace screenshots not visible.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="058-rubrics-as-an-attack-surface-stealthy.html"><i>Better scored</i>Rubrics as an Attack Surface: Stealthy Preference Drift in LLM Judges</a><a class="n" href="026-when-the-gain-is-in-the.html"><i>Next</i>When the Gain Is in the Ruler: Criteria, Sampling, and Models: Quantifying Measurement Sensitivity in Post-Training and Agent Evaluation</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Can AI agents conduct open-ended AI research? Early evidence from two case studies · AI papers 2026</title>
+<meta name="description" content="Given the central question of two unpublished papers, six days and $3,000 of credits, frontier agents did all the engineering alone and were graded 2/6 and 1/6 by the papers&#x27; own authors: unambiguous rejections." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 135</span><span class="mono">Alignment training</span></div>
+<h1>Can AI agents conduct open-ended AI research? Early evidence from two case studies</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2607.27191" target="_blank" rel="noopener">Read the paper <span>arXiv 2607.27191 &#8599;</span></a></p>
+<p class="who"><b>Peter Kirgis, Sayash Kapoor, Arvind Narayanan (Princeton), with 22 more across UK AISI, Cornflower Labs, Stanford, Toronto and others</b> · 29 July 2026</p>
+<p class="lead">Given the central question of two unpublished papers, six days and $3,000 of credits, frontier agents did all the engineering alone and were graded 2/6 and 1/6 by the papers&#x27; own authors: unambiguous rejections.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>4</b></span><span class="sc"><i>Usefulness</i> <b>5</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip mistakes" href="../index.html?tag=mistakes#list">Mistakes</a><span>Agents that stop too early and hand in weak research.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>Measuring whether agents can do research is awkward. Benchmarks only cover tasks with a known right answer, and submitting AI papers to peer review tells you little, since review is noisy and nobody reports the rejected attempts.</p>
+<p>Take a paper submitted but not published, give the agent its central question with no access to the paper, and have the paper's own authors grade the result. The agents handled the engineering without help. They just produced bad research: thin evidence, weak writing, conclusions that did not follow.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>Scores from the original authors: quality 2/4 and 1/4, clarity 1/4 and 2/4, significance 2/4 both, overall 2/6 and 1/6. Both reviewers rated themselves confident or certain. (Table 1)</li>
+<li>Five recurring habits: too low a bar for &quot;done&quot;, no creative response to design criticism, no backing out of dead ends, no sense of the budget, and drifting from instructions.</li>
+<li>Both runs ended with under 50% of the money spent and hours of time left, on papers the agents themselves did not rate as good enough. They could watch their own spending and were told to use it.</li>
+<li>Across dozens of revision rounds, the agents' own AI reviewer never once returned an acceptance. They answered criticism by adding caveats rather than changing approach. (Figure 3)</li>
+<li>Both dropped their most ambitious direction within ten hours and never fundamentally changed course after that.</li>
+<li>A rerun with a different model and its own scaffold reproduced nearly every failure, so this is not one bad harness.</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My judgement: the weakest point is two cases. Five named failure habits from two runs is a vocabulary, not a measured rate, and the authors frame it as early evidence and promise a larger round.</p>
+<p>The graders knew they were reading AI work and had already answered the question their own way, which the authors flag in their limitations table. They argue, fairly, that the gap was wide enough for the bias not to decide the outcome.</p>
+<p>Good: the design is the contribution. The second-model rerun is the right check, the artifacts are published, and no lab with a stake in the answer is involved.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>The five habits will sound familiar to anyone who runs long agent jobs: calling it done too early, answering review notes with caveats, never abandoning the first plan, no feel for the budget. Worth keeping as a checklist to put in agent briefs.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Shadow evaluation:</strong> give an agent an unpublished paper's question, have its authors grade the result.</li>
+<li><strong>Scaffold:</strong> the harness around a model: tools, memory, loop.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> Main text; the survey of related evaluations skimmed.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="093-reward-hacking-challenges-oversight-of-autonomous.html"><i>Better scored</i>Reward Hacking Challenges Oversight of Autonomous Research Agents</a><a class="n" href="047-nine-judges-two-effective-votes-correlated.html"><i>Next</i>Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evaluation Panels</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

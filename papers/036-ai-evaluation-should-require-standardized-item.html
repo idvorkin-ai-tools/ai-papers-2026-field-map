@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Evaluation Should Require Standardized Item-Level Data Releases · AI papers 2026</title>
+<meta name="description" content="An argument for publishing every question and answer behind a benchmark score, backed by a shared archive of over 10.7 million model responses." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 036</span><span class="mono">Evaluation</span></div>
+<h1>AI Evaluation Should Require Standardized Item-Level Data Releases</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2604.03244" target="_blank" rel="noopener">Read the paper <span>arXiv 2604.03244 &#8599;</span></a></p>
+<p class="who"><b>Han Jiang, Susu Zhang and 7 more (Johns Hopkins, UIUC, Stanford, Microsoft Research Asia and others)</b> · 27 February 2026</p>
+<p class="lead">An argument for publishing every question and answer behind a benchmark score, backed by a shared archive of over 10.7 million model responses.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>3</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Publishing every question and answer so others can check a score.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>A benchmark usually gives you one number per model. The questions, the answers and the per-question marks get thrown away or stay in a drawer. The authors say that is backwards: without them, nobody can check whether the test measures what it claims.</p>
+<p>This is a position paper, so it argues for a rule more than it reports an experiment. To show the rule is workable, the team built OpenEval, an archive with one common format. Then they used methods from school testing to look for bad questions in well-known AI tests.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>OpenEval holds over 160,000 questions and 10.7 million responses from 444 models (Section 4).</li>
+<li>In MMLU, a widely used knowledge test, some questions are answered worse by models that do better overall. That's a sign of a broken or mislabelled question (Section 5.2).</li>
+<li>MMLU-Pro was meant to be harder, but 373 of its 1,000 sampled questions were answered correctly by 80% or more of newer models (Table 5).</li>
+<li>One task in bAbI, an old reasoning test, splits into three groups by which animal is the answer. Models may be favouring certain animals, not reasoning (Section 5.3, Table 1).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p><strong>Weakest point: it shows the data can find problems, not that the problems matter.</strong> The authors flag suspect questions but don't remove them and re-score, so we never learn whether any ranking would change. That's the experiment I wanted.</p>
+<p>The MMLU against MMLU-Pro comparison uses two different sets of models, older and newer. The authors admit this muddies it. Models also copy from each other and share training data, which breaks the independence these school-test methods assume. GPT-5 drafted the labels for the hidden skills, and the authors call that part exploratory.</p>
+<p>A small slip: the bAbI table adds up to 1,021 questions, though the text says 1,000.</p>
+<p>The answer to the obvious worry, that publishing questions lets models train on them, is a list of safeguards nobody has tested yet.</p>
+<p>Good: results held when they left out each developer in turn, and limits are stated openly. Schmidt Sciences paid.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Keep every question, prompt, response and mark from your own evals in one plain format. Then look for tests that strong agents fail and weak ones pass; those are your likely bugs.</p>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> Charts seen only through their captions.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="083-auditing-sabotage-bench-a-benchmark-for.html"><i>Better scored</i>Auditing Sabotage Bench: A Benchmark for Detecting and Fixing Research Sabotage in ML Codebases</a><a class="n" href="048-noisy-but-valid-robust-statistical-evaluation.html"><i>Next</i>Noisy but Valid: Robust Statistical Evaluation of LLMs with Imperfect Judges</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

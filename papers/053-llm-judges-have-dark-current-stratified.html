@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LLM Judges Have Dark Current: Stratified Null and Utility Tests for LLM Judge Reliability · AI papers 2026</title>
+<meta name="description" content="Four judge set-ups never picked a winner between two identical answers (0 of 102 each), yet two of the four missed the bar for picking the better of two different ones." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 053</span><span class="mono">Evaluation</span></div>
+<h1>LLM Judges Have Dark Current: Stratified Null and Utility Tests for LLM Judge Reliability</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2606.15610" target="_blank" rel="noopener">Read the paper <span>arXiv 2606.15610 &#8599;</span></a></p>
+<p class="who"><b>Hiroyasu Usami, Keisuke Hara, Ayato Tsuboi (Chubu University), Naohiko Matsuda (Mitsubishi Heavy Industries)</b> · 14 June 2026 · <a href="https://github.com/usamihiroyasu/dark-current-v2-review" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">Four judge set-ups never picked a winner between two identical answers (0 of 102 each), yet two of the four missed the bar for picking the better of two different ones.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>2</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>3</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>A check for judges that see a winner between identical answers.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>A camera with its lens cap on still records a faint signal, called dark current. The authors ask the same of AI judges: shown two identical answers, does the judge still pick a winner? A good judge says &quot;tie&quot;.</p>
+<p>Then they ask a second question: shown a better and a worse answer, does it pick the better one? The point is that passing the first test tells you little about the second. A judge that always says &quot;tie&quot; would ace the first and be useless.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>On 102 fresh benchmark items, two models with two instruction styles each gave 0 of 102 false winners on identical answers (Table 3).</li>
+<li>Both strict styles (&quot;pick only if clearly better&quot;) missed the target of a 0.75 lower bound for choosing the better answer: 0.539 and 0.745 (Table 3).</li>
+<li>On a larger set of 485, one judge passed both tests overall. Yet under the strict style it matched the label on just 58 of 154 calls about following precise instructions (Section 8).</li>
+<li>On short code problems with provable answers, all six set-ups passed both tests (Table 4).</li>
+<li>One small early model picked a winner on all 80 pairs of blank inputs, but on none of 40 real ones (Section 4).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: despite the title, the main study found almost no dark current. The finding is that the test comes back clean and still doesn't vouch for the judge. The 0.745 miss is a hair under a bar the authors chose themselves, so don't read it as failure.</p>
+<p>A strict judge that says &quot;tie&quot; on a close pair counts as wrong here, which partly builds in the result. The judges are a handful of named, mostly compressed models, and the 102 and 485 items come from one public benchmark.</p>
+<p>Good practice: items and rules fixed before running, failed runs kept, and an earlier claim withdrawn. The writing is very hard going, and most of its length is caveats.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Add an identical-answers check to any judge you build; it takes minutes and catches broken plumbing. Then check scores by type of question, since a good average can hide a bad corner.</p>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="035-task-efficient-agent-evaluation-using-cached.html"><i>Better scored</i>Task-Efficient Agent Evaluation Using Cached Traces</a><a class="n" href="149-embedded-assessments-for-frontier-ai.html"><i>Next</i>Embedded Assessments for Frontier AI</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

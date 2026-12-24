@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LLM-as-a-Verifier: A General-Purpose Verification Framework · AI papers 2026</title>
+<meta name="description" content="Running a coding agent five times and letting a cheap model pick the best run raised Terminal-Bench from 83.1% to 86.5%, about three more tasks out of 89." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 057</span><span class="mono">Evaluation</span></div>
+<h1>LLM-as-a-Verifier: A General-Purpose Verification Framework</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2607.05391" target="_blank" rel="noopener">Read the paper <span>arXiv 2607.05391 &#8599;</span></a></p>
+<p class="who"><b>Jacky Kwok, Shulu Li and 7 more (Stanford, UC Berkeley, NVIDIA)</b> · 6 July 2026</p>
+<p class="lead">Running a coding agent five times and letting a cheap model pick the best run raised Terminal-Bench from 83.1% to 86.5%, about three more tasks out of 89.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>5</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip mistakes" href="../index.html?tag=mistakes#list">Mistakes</a><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Picking the right run out of several, so a bad one isn&#x27;t shipped.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>Run a coding agent several times on a hard task and one run often works. The trick is knowing which. Ask an AI judge to score each run from 1 to 5 and it often gives both the same score, so you're stuck.</p>
+<p>This paper reads the score differently. Before a model writes &quot;4&quot;, it holds a probability for every possible score. Averaging over those gives something like 3.7 against 3.9, so ties vanish. Then it does three more things: uses a finer scale, asks several times, and splits &quot;is it right?&quot; into smaller questions.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>A plain judge tied on 26.7% of pairs. The averaged score never tied (Figure 7).</li>
+<li>Asked once, it picked the right run 74.7% of the time; asked 16 times, 77.5% (Figure 7).</li>
+<li>Best of five runs on Terminal-Bench: 83.1% to 86.5%. A perfect picker would get 92.1% (Table 3).</li>
+<li>Best of three models on SWE-Bench Verified: 78.2%, against 76.8% for the best single model (Table 3).</li>
+<li>If a model hides its probabilities, a second model can read its reasoning and score it: 80.1% against 74.9% (Table 12).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: the weakest point is the &quot;state of the art&quot; label. It sets a system given three or five tries against leaderboard entries that, as I read it, got one. The fair comparison is with its own single-try average, and there the gains are 2 to 3.5 points. On Terminal-Bench that is about three tasks, with no error range.</p>
+<p>The main tables for coding also don't show how a plain judge would do picking from the same runs, so the gain from the new scoring alone isn't clear there.</p>
+<p>The progress meter is oversold. Scores rise with time on failed runs too (0.77, against 0.85 for successes), so a rising score is weak evidence that things are going well.</p>
+<p>The basic idea holds up across code, robot video and maths. Google, whose model does most of the judging, is among the funders.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Worth a try: run an agent three to five times, then choose with averaged scores and three narrow questions (meets the spec, right output, no errors in the logs). Run the tests first.</p>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="085-multi-agent-ai-control-distributed-attacks.html"><i>Better scored</i>Multi-Agent AI Control: Distributed Attacks Hamper Per-Instance Monitors</a><a class="n" href="092-model-forensics-investigating-whether-concerning-behavior.html"><i>Next</i>Model Forensics: Investigating Whether Concerning Behavior Reflects Misalignment</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

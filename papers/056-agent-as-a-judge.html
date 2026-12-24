@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A Survey on Agent-as-a-Judge · AI papers 2026</title>
+<meta name="description" content="A survey with 66 references on judges that plan, use tools and work in teams, with no numbers on whether they judge better." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 056</span><span class="mono">Evaluation</span></div>
+<h1>A Survey on Agent-as-a-Judge</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2601.05111" target="_blank" rel="noopener">Read the paper <span>arXiv 2601.05111 &#8599;</span></a></p>
+<p class="who"><b>Runyang You, Hongru Cai and 6 more (Hong Kong Polytechnic University, Cambridge, Shandong Jianzhu University, Huawei)</b> · 8 January 2026</p>
+<p class="lead">A survey with 66 references on judges that plan, use tools and work in teams, with no numbers on whether they judge better.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>3</b></span><span class="sc"><i>Evidence</i> <b>2</b></span><span class="sc"><i>Usefulness</i> <b>3</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>A survey of judges that use tools.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>The simplest AI judge reads an answer once and gives a score. It can't run the code or look up the fact, so it scores how right an answer looks.</p>
+<p>This survey covers the next step: judges that act. They run code, search the web, check a proof, split the job among several agents, or remember earlier decisions. The authors sort this work into a family tree and list where it's used, from maths to law.</p>
+<h2 id="what-they-found">What they found</h2>
+<p>This is a reading list with a structure, so there are no results of its own.</p>
+<ul>
+<li>Three stages: judges that follow a fixed procedure, judges that change course on what they find, and judges that rewrite their own rules (Section 2.3).</li>
+<li>Five building blocks: teamwork, planning, tools, memory and training (Section 3).</li>
+<li>Tools do two different jobs: gathering evidence, such as a screenshot or test run, and checking correctness, such as a proof checker (Table 1).</li>
+<li>Four costs: money, delay, a bigger surface for attacks, and privacy when the judge remembers people (Section 5.1).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: the weakest point is that the paper says agent judges are more robust and reliable, but gives no figure for it. There is no table of how often they match people, against a plain judge, at what cost. The closing line that they &quot;overcome the limitations&quot; of simpler judges is a claim, not a finding.</p>
+<p>It doesn't say how papers were searched for or chosen, so &quot;first comprehensive survey&quot; can't be checked. It also warns that several systems it includes are only role-play prompts called agents. That is honest, but it blurs the family tree.</p>
+<p>What's useful is the sorting, and the tool table most of all.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Use it as an index, not as proof. The idea worth keeping is the split between a judge that gathers evidence and one that only gives an opinion. For coding agents, running the tests comes first; a panel of debating judges needs to earn its cost.</p>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="052-the-coin-flip-judge-reliability-and.html"><i>Better scored</i>The Coin Flip Judge? Reliability and Bias in LLM-as-a-Judge Evaluation</a><a class="n" href="035-task-efficient-agent-evaluation-using-cached.html"><i>Next</i>Task-Efficient Agent Evaluation Using Cached Traces</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

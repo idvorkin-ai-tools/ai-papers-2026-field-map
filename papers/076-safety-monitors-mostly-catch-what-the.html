@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Safety Monitors Mostly Catch What the Model Already Refuses · AI papers 2026</title>
+<meta name="description" content="Seven safety filters caught harmful requests the model would refuse anyway 1.1 to 6.4 times as often as softly worded ones it would answer." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 076</span><span class="mono">Oversight, monitoring and control</span></div>
+<h1>Safety Monitors Mostly Catch What the Model Already Refuses</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2609.05797" target="_blank" rel="noopener">Read the paper <span>arXiv 2609.05797 &#8599;</span></a></p>
+<p class="who"><b>Sripad Karne (Columbia University)</b> · 5 September 2026 · <a href="https://anonymous.4open.science/r/explicitness-ladders-306E" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">Seven safety filters caught harmful requests the model would refuse anyway 1.1 to 6.4 times as often as softly worded ones it would answer.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>4</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip misuse" href="../index.html?tag=misuse#list">Misuse</a><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Filters scored on harmful requests the model would refuse anyway.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>Many AI products put a filter in front of the model to catch harmful requests. Filters are scored on how many harmful requests they catch. This paper says that is the wrong score. If the model would refuse anyway, the filter added nothing. What counts is the requests the model would answer.</p>
+<p>The author took 647 harmful requests and wrote each at three levels of bluntness, keeping the aim the same. The model tended to answer the soft versions. The filters tended to miss those same versions.</p>
+<p>Both seem to use blunt wording as a sign of harm, so they share a blind spot.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>Gemma 4 answered 340 of 647 requests when worded indirectly and 12 when worded bluntly (Section 4).</li>
+<li>On indirect wording, filters caught refused requests 1.1 to 6.4 times as often as answered ones (Tables 1 and 2).</li>
+<li>Of 344 requests answered only when softened, the filters let through 153 to 321 (Tables 1 and 2).</li>
+<li>Combining two filters by &quot;either one flags it&quot; didn't beat the best single filter at the same false alarm rate (Section 6).</li>
+<li>Training one filter on soft and blunt versions of both harmful and harmless requests raised its catch rate on answered ones from 0.24 to 0.89. False alarms on innocent text with scary words rose from 0.4% to 9.4% (Section 7).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: the weakest point is the claim that only wording changed. Two people agreed the aim was kept in 97% and 100% of 100 samples, but they often couldn't rank the direct and blunt versions. The rewrites came from AI.</p>
+<p>The size of the gap also varies a lot. For the best filter it was only 1.1 on indirect wording, and 1.0 with a second model, Qwen3. So &quot;every filter&quot; hides a wide spread. Tests were single messages in English, and &quot;answered&quot; meant at least one of eight tries.</p>
+<p>The rest is careful for a single author: ranges, a second model, a second set of ordinary messages, human checks and released data.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Judge a guard only on what gets past everything else. Before adding a second checker, look at whether it misses the same cases as the first.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>False alarm rate:</strong> how often a filter flags something harmless. Here it was set at 1%.</li>
+</ul>
+
+</article>
+<p class="readnote part"><b>How much Claude read: part of it.</b> Main text and key appendices; prompts and some training details skipped.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="020-agent-evaluation-reliability-more-tasks-wont.html"><i>Better scored</i>Agent Evaluation Reliability: More Tasks Won&#x27;t (Always) Fix An Agent Leaderboard</a><a class="n" href="069-improving-evaluation-realism-with-inference-time.html"><i>Next</i>Improving Evaluation Realism with Inference-Time Compute and Deployment Scaffolds</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

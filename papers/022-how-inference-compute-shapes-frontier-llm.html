@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How Inference Compute Shapes Frontier LLM Evaluation · AI papers 2026</title>
+<meta name="description" content="Raising the token budget past the usual limit adds about 12 points on two of five main benchmarks (12 and 100 tasks) and about 1 point or less on the other three." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 022</span><span class="mono">Evaluation</span></div>
+<h1>How Inference Compute Shapes Frontier LLM Evaluation</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2606.17930" target="_blank" rel="noopener">Read the paper <span>arXiv 2606.17930 &#8599;</span></a></p>
+<p class="who"><b>Jessica McFadyen, Ole Jorgensen, Harry Coppock, Kevin Wei, Cozmin Ududec (UK AI Security Institute; Oxford; Harvard)</b> · 16 June 2026</p>
+<p class="lead">Raising the token budget past the usual limit adds about 12 points on two of five main benchmarks (12 and 100 tasks) and about 1 point or less on the other three.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Low scores that only mean the token budget ran out.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>When an AI fails a test, did it lack the skill or run out of room to work? Of 61 published sources the authors checked, 42 (69%) never state a token budget. (A token is a word fragment; the budget caps how much a model can read and write.)</p>
+<p>The team gave six Anthropic and OpenAI models much larger budgets on five benchmarks and let them resubmit answers. They added earlier data from two cybersecurity tests.</p>
+<p>Extra budget helped a lot on hard maths and expert trivia, and barely on software engineering or medical questions, where the usual limits already catch most of the gain. Newer models gained mainly by solving more tasks, more consistently, rather than by using fewer tokens.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>FrontierMath rose 11.7 points (± 11.0 across models) from 1M to 10M tokens. Humanity's Last Exam (HLE) rose 11.9 (± 10.4) from 64K to 5M (Table 3).</li>
+<li>SWE-Bench Pro rose 0.3 points from 16M to 30M, TerminalBench 1.3 from 7.3M to 10M, HealthBench 0.3 from 16K to 10M (Table 3).</li>
+<li>Letting a model resubmit added 6.4 to 17.3 points across the five benchmarks (Table 5). On HLE, being told &quot;wrong&quot; raised that gain from 9.3 to 25.2 points (Section 3.3.1).</li>
+<li>Ten short tries beat one long one by 28.3 points on HealthBench and 18.9 on HLE, but by only 2.8 on SWE-Bench Pro (Table 7).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p><strong>Weakest point, in my view: the scoring rule.</strong> A run counts as solved if any submission was right, even when the model was never told which. That measures &quot;the answer came up&quot;. A footnote says scoring the first or last submission lowers most benchmarks.</p>
+<p>FrontierMath here is 12 public tasks, so one task is worth 8 points, and the authors warn of possible training overlap. The other main sets have 86 to 100 tasks, with five runs each per condition. Only six models and one scaffold were used, so the &quot;newer models&quot; trends are descriptive.</p>
+<p>Good: a crossed design, honest spreads, and a real check of the AI judge. On HLE it wrongly passed 1 of 2,186 wrong answers.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>State the token cap beside every eval score, and rerun a few failures at a much larger cap before calling them failures. For coding, extra depth past a generous limit buys little.</p>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> Version 3; charts seen only through their captions and tables.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="023-life-after-benchmark-saturation-a-case.html"><i>Better scored</i>Life After Benchmark Saturation: A Case Study of CORE-Bench</a><a class="n" href="130-sycophancy-towards-researchers-drives-performative-misalignment.html"><i>Next</i>Sycophancy Towards Researchers Drives Performative Misalignment</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>What affects chain-of-thought monitorability across the model lifecycle? · AI papers 2026</title>
+<meta name="description" content="OpenAI says its models are getting harder to monitor through their reasoning as they improve, though its own check found the better &quot;thought controller&quot; was no better at evading a monitor." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 100</span><span class="mono">Oversight, monitoring and control</span></div>
+<h1>What affects chain-of-thought monitorability across the model lifecycle?</h1>
+<p class="go"><a class="btn" href="https://alignment.openai.com/cot-monitorability-model-lifecycle" target="_blank" rel="noopener">Read the paper <span>alignment.openai.com &#8599;</span></a></p>
+<p class="who"><b>Jeffrey G. Wang, Aiden Low and 13 others (OpenAI)</b> · 10 November 2026</p>
+<p class="lead">OpenAI says its models are getting harder to monitor through their reasoning as they improve, though its own check found the better &quot;thought controller&quot; was no better at evading a monitor.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>5</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip misalignment" href="../index.html?tag=misalignment#list">Misalignment</a><span>Why newer models are harder to watch through their reasoning.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>OpenAI relies on reading its models' written reasoning to catch trouble. With GPT-6 Astra it saw that safety net weaken. This post asks which steps in building a model cause that.</p>
+<p>It can't measure &quot;hard to monitor&quot; directly at each step, so it uses two stand-ins. One is how much a model can work out with no written reasoning at all. The other is how well a model can shape its reasoning when told to, such as writing only in lowercase.</p>
+<p>Both rise as models get better. The first tracks the quality of the base model before any reward training. The second grows during reward training, even when nobody grades the reasoning, and can pass from one model to the next through training text.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>Across models from August 2025 to September 2026, better base models did more without written reasoning; the link to controlling reasoning was weaker (Figures 1 and 2).</li>
+<li>Some designs beat that trend on planning and step-by-step arithmetic (Figure 3).</li>
+<li>Control rose during reward training that graded only length and final answers (Figure 4). Adding tools and grading their use raised it slightly more (Figure 5).</li>
+<li>Students trained on text from a more controllable teacher became more controllable (Figure 6).</li>
+<li>The UK AI Security Institute put Astra's no-reasoning reach at a median 30.9 minutes of human maths work. An earlier forecast said about 7 minutes by the end of 2028. The institute notes possible contamination (footnote 5).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My judgement: believe the direction, hold the conclusion loosely.</p>
+<p>The weakest point is the stand-ins. In Appendix B, OpenAI compared two equally able models. The one with more control was no better at evading monitors, and sometimes worse. That undercuts half the argument, and it sits in an appendix.</p>
+<p>The charts hide key values &quot;to protect training details&quot;, and nobody outside can check them. The teacher test is one pair. An older internal model showed no rise at all (Appendix C).</p>
+<p>Good: a company is publishing bad news about its own safety method, with a year of internal models behind it. OpenAI also says Astra was not found able to evade full monitoring on complex sabotage without guidance.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Don't build a watch system for agents that depends on their stated thoughts. Watch actions, diffs and logs first, and treat reasoning as a bonus signal that may fade.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Perplexity:</strong> how surprised a model is by real text; lower means a better base model.</li>
+<li><strong>No-CoT capability:</strong> what a model can solve without writing any reasoning.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> Results sit in charts without printed values.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="143-international-ai-safety-report-2026.html"><i>Better scored</i>International AI Safety Report 2026</a><a class="n" href="067-models-that-know-how-evaluations-are.html"><i>Next</i>Models That Know How Evaluations Are Designed Score Safer</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

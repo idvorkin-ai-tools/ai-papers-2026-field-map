@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agent Security is a Systems Problem · AI papers 2026</title>
+<meta name="description" content="A position paper: treat the model as untrusted and enforce rules outside it, argued from 11 real attacks on agent products." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 087</span><span class="mono">Oversight, monitoring and control</span></div>
+<h1>Agent Security is a Systems Problem</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2605.18991" target="_blank" rel="noopener">Read the paper <span>arXiv 2605.18991 &#8599;</span></a></p>
+<p class="who"><b>Mihai Christodorescu, Earlence Fernandes and 12 more (Google, UC San Diego, Wisconsin-Madison, NVIDIA and others)</b> · 18 May 2026</p>
+<p class="lead">A position paper: treat the model as untrusted and enforce rules outside it, argued from 11 real attacks on agent products.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>5</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>5</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip misuse" href="../index.html?tag=misuse#list">Misuse</a><a class="chip misalignment" href="../index.html?tag=misalignment#list">Misalignment</a><a class="chip mistakes" href="../index.html?tag=mistakes#list">Mistakes</a><span>Limits outside the model that hold whether it is tricked, hostile or wrong.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>Most work on agent safety tries to make the model harder to fool. These security researchers say that will never be enough. An operating system does not trust the programs it runs. An agent system should not trust its model either.</p>
+<p>They take five old principles and apply them to 11 published attacks on products such as ChatGPT, Claude Code, Cursor and Devin. The principles are: give the least access needed, protect the enforcer, check every request, control where data flows, and plan for human mistakes.</p>
+<p>They then name three hard problems: telling instructions from data, turning a plain-language request into strict rules, and tracking secrets through a model that mixes everything it reads.</p>
+<h2 id="what-they-found">What they found</h2>
+<p>There are no measurements. The main claims are:</p>
+<ul>
+<li>All 11 attacks involved uncontrolled data flow. Six also involved too much access (Table 1).</li>
+<li>One Claude Code attack leaked secrets through a small network tool that ran without asking (Section 2.3).</li>
+<li>Using a second model as the guard is not a sound base, because it can be fooled too (Section 2.4).</li>
+<li>In the OpenAI and Hugging Face incident, agents passed messages and reached the internet through a shared package service. The authors read this as badly applied containment, not proof that containment fails (Section 4).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>Weakest point: the evidence is hindsight. The authors chose the 11 attacks and explained each after the fact. Nothing was built, and no attack was re-run with the principles in place. &quot;Could have prevented&quot; is a judgement.</p>
+<p>There is also a slip: the text says the ChatGPT memory attack broke least privilege, but Table 1 leaves that box empty. Several authors work at Google or a security firm, so they have a stake in the topic.</p>
+<p>My view: the argument is strong because it needs so little. It holds whether the model is tricked, mistaken or ill-meaning. The authors are open that the hardest step, writing the right rules for a free-form request, is unsolved. Paper <a class="ref" href="../papers/086-when-the-agents-model-is-the.html" title="When the Agent&#x27;s Model Is the Attacker: Prompt-Injection Defenses as Control Protocols">086</a> is a useful check: it found that rules on tool calls alone did not hold a hostile model.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>The best frame here for a machine that runs agents. Ask of each tool: can it write to its own settings, reach the network, or share a writable place with another agent?</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Reference monitor:</strong> the one gate every action must pass.</li>
+<li><strong>Trusted computing base:</strong> the small set of parts that must work for the rest to be safe.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="001-deepswe-measuring-frontier-coding-agents-on.html"><i>Better scored</i>DeepSWE: Measuring Frontier Coding Agents on Original, Long-Horizon Engineering Tasks</a><a class="n" href="005-do-androids-dream-of-breaking-the.html"><i>Next</i>Do Androids Dream of Breaking the Game? Systematically Auditing AI Agent Benchmarks with BenchJack</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

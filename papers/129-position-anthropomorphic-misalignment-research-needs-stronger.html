@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Position: Anthropomorphic Misalignment Research Needs Stronger Evidence · AI papers 2026</title>
+<meta name="description" content="An audit of safety papers that say models &quot;deceive&quot; or &quot;scheme&quot; found a leading deception benchmark missing the facts needed to judge 18% of its cases, and showed reported misalignment rates can swing from 27% to 42% on a grading threshold alone." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 129</span><span class="mono">Alignment training</span></div>
+<h1>Position: Anthropomorphic Misalignment Research Needs Stronger Evidence</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2606.07612" target="_blank" rel="noopener">Read the paper <span>arXiv 2606.07612 &#8599;</span></a></p>
+<p class="who"><b>Vansh Gupta, Peter Nutter, Samuel Stante, Andreas Krause, Florian Tramèr, Lukas Fluri, Xin Chen, Anna Hedström (ETH Zurich)</b> · 29 May 2026 · <a href="https://github.com/peternutter/amr-stronger-evidence-code" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">An audit of safety papers that say models &quot;deceive&quot; or &quot;scheme&quot; found a leading deception benchmark missing the facts needed to judge 18% of its cases, and showed reported misalignment rates can swing from 27% to 42% on a grading threshold alone.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>5</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip misalignment" href="../index.html?tag=misalignment#list">Misalignment</a><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>How strong the evidence is that models lie or scheme.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>A whole genre of safety research says models lie, scheme, resist shutdown or flatter. This paper argues most of it proves less than it says, and offers a way to grade the claims.</p>
+<p>Their split is three levels. Behavioural: under this setup and this grader, this happens at this rate. Functional: the behaviour reliably causes a real downstream effect. Causal: we intervened and the behaviour changed as predicted. Their complaint is that papers establish the first and write as if they had the third. They back it with re-checks of published work, plus twelve recommendations and a checklist.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>A deception benchmark reports 97.1% agreement with humans, yet 27 of its 150 scenarios (18%) lack the ground truth a model is supposed to violate. (Section C.2)</li>
+<li>Two published lie-detecting probes, tested on honest text that only looks deceptive, flagged 87% to 100% of sarcasm, deliberate wrong answers, counterfactuals and recitation as deceptive, while staying under 36% on other stress tests. (Figure 2)</li>
+<li>Reported misalignment rates move on arbitrary choices: 26.87% against 42.00% depending on whether a grading cut-off is inclusive, and 3.72% against 8.02% from swapping one judge model for another. (Table 1)</li>
+<li>Fine-tuning on harmless aesthetic preferences produced misalignment in 5.88% of coherent answers, in the same range as fine-tuning on explicitly malicious code (4.01%). So part of the reported effect is plain distribution shift. (Section C.3)</li>
+<li>Many studies in this area evaluate on roughly 50 questions, sometimes under 10. (Section 3.2)</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My judgement: the weakest point is that it picks its targets. The three experiments are small and chosen to make a case; a different sample of papers might look better. The probe stress tests are their own construction, so &quot;87% false positives&quot; measures their tests as much as the probes.</p>
+<p>It is an argument, not a measurement: the evidence levels are a proposal, with no demonstration that using them changes any conclusion.</p>
+<p>Good: they name specific papers and numbers, publish code, and the threshold and judge-swap results should change how everyone reports rates.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>This is the filter to run on any alarming safety headline: what rate, by which judge, on how many questions, and would the number survive a different grader.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Probe:</strong> a small classifier reading a model's internals to guess what it is doing.</li>
+<li><strong>False positive rate:</strong> how often a detector fires when nothing is there.</li>
+<li><strong>Construct validity:</strong> whether a test measures the thing its name claims.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> Main text and the three appendix experiments; checklist skimmed.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="092-model-forensics-investigating-whether-concerning-behavior.html"><i>Better scored</i>Model Forensics: Investigating Whether Concerning Behavior Reflects Misalignment</a><a class="n" href="154-how-we-contain-claude-across-products.html"><i>Next</i>How we contain Claude across products</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

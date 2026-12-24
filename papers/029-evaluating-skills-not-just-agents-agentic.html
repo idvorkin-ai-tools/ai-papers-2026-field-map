@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Evaluating Skills, Not Just Agents: Agentic Continuous Evaluation of Skills · AI papers 2026</title>
+<meta name="description" content="Running agents with and without each skill showed an average gain of 0.18 on outcome scores (0 to 1) over 947 paired cases, while checking the skill&#x27;s text predicted nothing." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 029</span><span class="mono">Evaluation</span></div>
+<h1>Evaluating Skills, Not Just Agents: Agentic Continuous Evaluation of Skills</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2608.20614" target="_blank" rel="noopener">Read the paper <span>arXiv 2608.20614 &#8599;</span></a></p>
+<p class="who"><b>Christopher Kevin, Narendran Raghavan and 10 more (NVIDIA)</b> · 20 August 2026 · <a href="https://github.com/NVIDIA/SkillEvaluator" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">Running agents with and without each skill showed an average gain of 0.18 on outcome scores (0 to 1) over 947 paired cases, while checking the skill&#x27;s text predicted nothing.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>5</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip mistakes" href="../index.html?tag=mistakes#list">Mistakes</a><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Testing whether a skill makes the agent&#x27;s work better, not whether it reads well.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>A skill is a folder of instructions an AI agent loads when it needs them. Teams now have dozens. Most checks read the file: is it well formed, clear, safe? They don't ask whether the agent does better with it.</p>
+<p>NVIDIA's team ran the direct test. Give an agent a task with the skill available, then the same task without it, and compare scores. They call the difference Skill Lift. Other skills stay in place in both runs, so the agent still has to pick the right one.</p>
+<p>On average skills helped. More than a quarter of the time they didn't, and reading the file gave no hint which.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>Over 947 paired cases from 58 production skills, goal accuracy rose from 0.47 to 0.69 and answer accuracy from 0.63 to 0.78, an outcome lift of 0.18 (Section 6.4).</li>
+<li>The combined score rose in 689 cases, stayed level in 171 and fell in 87 (Section 6.4).</li>
+<li>Text checks had almost no link with live lift: correlations of -0.02 and -0.03 on 62 skills (Section 6.7).</li>
+<li>Lift varied by <span class="term" data-term="harness">harness</span>: 0.36 in OpenCode, 0.29 in Claude Code, 0.13 in Codex (Section 6.5).</li>
+<li>With 50 skills visible, the pass rate fell to 0.55 from 0.725 with one, and runs took five times as long (Appendix B).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p><strong>Weakest point: the scoring favours the skill.</strong> The headline 0.21 averages in metrics such as &quot;did the agent read the expected skill&quot;, which a run without the skill can't satisfy. The authors say so and offer the fairer 0.18. Use that one.</p>
+<p>Even 0.18 rests on AI judges whose live grading was never checked against people. Skill authors write the test cases, and the tool can replace the reference answer with the agent's own final answer (Section 4.2). That risks grading a skill on agreement with itself. NVIDIA wrote many of the skills and sells into this market.</p>
+<p>Good: paired design, intervals that respect clustering by skill (0.19 to 0.24 for the combined score), and a worst-case check for missing runs, where lift stayed positive. Raw logs aren't released.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Run your most-used skills with and without, on five real tasks each, scored by outcome only. Prune those with no lift, and retest after model upgrades: stronger models needed the skills less in the one comparison shown.</p>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> Charts seen only through their captions.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="009-maintaining-benchmarks-against-increasingly-capable-agents.html"><i>Better scored</i>Maintaining Benchmarks Against Increasingly Capable Agents: Detection and Remediation of Unearned Passes</a><a class="n" href="109-agentic-misalignment-in-summer-2026.html"><i>Next</i>Agentic misalignment in summer 2026</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

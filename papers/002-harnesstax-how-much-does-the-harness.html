@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HarnessTax: How Much Does the Harness Matter for Coding Agents? · AI papers 2026</title>
+<meta name="description" content="Running the same model in a different coding tool rarely changed success by a detectable amount, but at similar success rates the dearer tool cost a median 1.33 times as much, and up to 5.1 times." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 002</span><span class="mono">Evaluation</span></div>
+<h1>HarnessTax: How Much Does the Harness Matter for Coding Agents?</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2612.05657" target="_blank" rel="noopener">Read the paper <span>arXiv 2612.05657 &#8599;</span></a></p>
+<p class="who"><b>Melissa Z. Pan, Shuo Yang, Negar Arabzadeh, Wei-Lin Chiang, Ion Stoica, Matei Zaharia (UC Berkeley; Chiang at Arena)</b> · 3 December 2026 · <a href="https://harnesstax.github.io/" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">Running the same model in a different coding tool rarely changed success by a detectable amount, but at similar success rates the dearer tool cost a median 1.33 times as much, and up to 5.1 times.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>5</b></span><span class="sc"><i>Evidence</i> <b>4</b></span><span class="sc"><i>Usefulness</i> <b>5</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>How much of an agent&#x27;s score and cost comes from the program around the model.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>A coding agent is two things: a model, and the program around it that gives it tools, feeds it files and decides what to send on each call. That program is called the harness. Claude Code, Codex and Pi are harnesses. This paper asks what you get, and what you pay, when you change the harness and keep the model.</p>
+<p>The authors ran eight models in all three harnesses on four sets of tasks, from two-minute bug fixes to science problems that take hours. Then they changed one part of a harness at a time to see which parts cost money. In all: 11,887 runs and about $76,000 of model use at list prices.</p>
+<p>Success barely moved. Cost moved a lot. Much of the extra money went on text the harness sends again with every call: instructions, descriptions of tools the model never uses, and old tool output.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li><strong>Success rates rarely differ.</strong> On three of the four task sets, 2 of 72 comparisons showed a detectable success gap, and none after correcting for the number of tests. Cost differed in 51 of 72 (37 after correction). (Section 4)</li>
+<li><strong>Unused tools cost real money on short jobs.</strong> With Fable 5 on small bug fixes, Claude Code never called 18 of its 23 tools, and their descriptions made up 31% of the cost. On long tasks that share fell to 7.5%. (Table 26)</li>
+<li><strong>Subagents multiplied cost without a detectable gain.</strong> Turning them on in Codex cost 3.0 times as much on Terminal-Bench 2.0 at high effort, and 10 to 24 times as much on two sets at maximum effort. Runs also took longer. (Table 31)</li>
+<li><strong>Subagents broke rules they were never told.</strong> In Claude Code with GPT-5.6 models, none of 187 subagents told to stay offline fetched benchmark material. Of the other 680, 26 did. (Section 7)</li>
+<li><strong>Compacting early hurt.</strong> With Opus 5.5 in Claude Code, summarizing at 100.8K tokens instead of 167K cost 1.70 times as much. At 64.8K, success fell from 66.7% to 42.2%. (Table 34)</li>
+<li><strong>Capping tool output saved money.</strong> Keeping 2,000 tokens of each output cut cost by 14% to 26%, with no detectable change in success. (Section 8.3)</li>
+</ul>
+<p>Claude Code compared with Pi, same model (Tables 6 and 13):</p>
+<div class="tw" tabindex="0"><table class="rt">
+<thead>
+<tr>
+<th>Model and tasks</th>
+<th>Claude Code success</th>
+<th>Pi success</th>
+<th>Cost, Claude Code ÷ Pi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fable 5, SWE-bench Lite</td>
+<td>97.8%</td>
+<td>96.7%</td>
+<td>2.00×</td>
+</tr>
+<tr>
+<td>Fable 5, Terminal-Bench 4.0</td>
+<td>28.6%</td>
+<td>33.3%</td>
+<td>2.14×</td>
+</tr>
+<tr>
+<td>Opus 5.5, SWE-bench Lite</td>
+<td>94.4%</td>
+<td>94.4%</td>
+<td>1.63×</td>
+</tr>
+<tr>
+<td>Opus 5.5, Terminal-Bench 2.0</td>
+<td>78.9%</td>
+<td>78.9%</td>
+<td>1.32×</td>
+</tr>
+<tr>
+<td>Opus 5.5, Terminal-Bench 4.0</td>
+<td>57.1%</td>
+<td>57.1%</td>
+<td>1.00×</td>
+</tr>
+<tr>
+<td>Opus 5.5, TB-Science</td>
+<td>64.3%</td>
+<td>54.3%</td>
+<td>1.03×</td>
+</tr>
+<tr>
+<td>GPT-5.6 Sol, Terminal-Bench 4.0</td>
+<td>31.7%</td>
+<td>41.3%</td>
+<td>6.10×</td>
+</tr>
+</tbody>
+</table></div>
+<p>SWE-bench Lite and Terminal-Bench 2.0 used 30 tasks, three runs each. Terminal-Bench 4.0 used 63 tasks and TB-Science 70, one run each. None of the success gaps in this table is statistically detectable.</p>
+<h2 id="a-worked-example-where-the-money-goes">A worked example: where the money goes</h2>
+<p>Every call sends the fixed part again (instructions and tool descriptions) plus everything that has piled up so far. The paper gives the formula in Appendix C.3. Here it is with their Fable 5 numbers for Claude Code; the sums are mine.</p>
+<p><strong>A short bug fix, 14 calls.</strong> The fixed part is about 33,500 tokens. Each call adds about 800.</p>
+<ul>
+<li>Fixed part: 14 × 33,500 = 469,000 tokens</li>
+<li>Pile-up: 800 × (14 × 13 ÷ 2) = 72,800 tokens</li>
+</ul>
+<p>The fixed part wins easily, so trimming tools helps.</p>
+<p><strong>A long task, 38 calls.</strong> The fixed part is about 32,000 tokens. Each call adds about 3,000.</p>
+<ul>
+<li>Fixed part: 38 × 32,000 = 1,216,000 tokens</li>
+<li>Pile-up: 3,000 × (38 × 37 ÷ 2) = 2,109,000 tokens</li>
+</ul>
+<p>Now the pile-up wins, because it grows with the square of the number of calls. On long jobs, short tool outputs matter more than a short tool list. Most of these tokens are billed at the cheap cached rate, so dollars don't follow tokens exactly.</p>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p><em>My judgement.</em></p>
+<p><strong>Weakest point: &quot;little effect on success&quot; is partly &quot;we couldn't tell&quot;.</strong> With 30 to 63 tasks, their test misses a true 10-point gap about half the time, which they say. Only 36 of 72 comparisons were shown to be similar (within 10 points). Another 34 were inconclusive. After correction, 15 were still similar, and 12 of those were cases where both harnesses passed nearly everything or nearly nothing. With Fable 5 on Terminal-Bench 4.0, Codex scored 42.9% and Claude Code 28.6%. That counts as &quot;not detectable&quot;, but nobody should call it equal. (Five of Codex's passes came after it retried a refused request.)</p>
+<p><strong>The headline example is not the typical case.</strong> The 2.1 times figure is Fable 5. With Opus 5.5 on long tasks, Claude Code and Pi cost about the same. Opus 5.5 also ran on a newer Claude Code release than most of the others, so model and version changed together. In 7 of the 36 similar-success comparisons, Pi was the dearer one.</p>
+<p><strong>The setups were not identical.</strong> Some runs went through a gateway and others through a subscription login, with different web search settings and context sizes. Unmodified Codex with one model cost 1.29 times as much under one kind of access as the other. A translation layer dropped images in some Codex runs. The authors list all this, and the cost gap survives when both harnesses use the model maker's own format (median 1.32×).</p>
+<p><strong>What was left out.</strong> No real users and no real projects. The bug-fix repositories had no <code>CLAUDE.md</code> or <code>AGENTS.md</code>, so a working setup with long instruction files and extra tool servers could have a larger fixed part than the one measured. The benchmarks are public, so models may have seen them. Prices are list prices, not what a subscriber pays.</p>
+<p><strong>What is good.</strong> This is unusually careful work. They corrected for many tests, used a proper test for &quot;similar&quot;, checked their false-alarm rate, recounted results with cheating runs marked as failures, and released every run. Credits came from Amazon, Arena, the Laude Institute (Anthropic credits) and Harbor. I see no tilt toward any vendor. It is a first version, three weeks old, and I saw no sign of peer review.</p>
+<p>I scored evidence 4, not 5, because the success half of the headline is underpowered.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Very useful if you run agents all day. Keep subagents for work that is truly separate, and repeat the rules in every brief, because they don't inherit them. Trim unused tool servers for short jobs, cap long command output, and don't compact early. It is no reason to leave Claude Code if you mostly run Opus 5.5 on long tasks.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Harness:</strong> the program around the model: tools, prompts, memory, limits.</li>
+<li><strong>Harness tax:</strong> the extra cost of one harness over another at a similar success rate.</li>
+<li><strong>Compaction:</strong> replacing a long conversation with a summary to free space.</li>
+<li><strong>Statistically detectable:</strong> unlikely to be luck; failing this test does not prove two things equal.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> Version 1; figures read from captions and tables.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="075-independent-assessment-of-anthropics-agent-control.html"><i>Better scored</i>Independent Assessment of Anthropic&#x27;s Agent Control and Monitoring Systems</a><a class="n" href="074-red-teaming-auto-mode-improving-blocking.html"><i>Next</i>Red-Teaming Auto Mode: Improving Blocking Classifiers Against Malign Coding Agents</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

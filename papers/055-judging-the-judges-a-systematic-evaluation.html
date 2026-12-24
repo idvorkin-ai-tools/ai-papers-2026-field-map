@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Judging the Judges: A Systematic Evaluation of Bias Mitigation Strategies in LLM-as-a-Judge Pipelines · AI papers 2026</title>
+<meta name="description" content="Four of five AI judges picked the markdown version of the same answer 73% to 97% of the time, while two people picked it 57% of the time." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 055</span><span class="mono">Evaluation</span></div>
+<h1>Judging the Judges: A Systematic Evaluation of Bias Mitigation Strategies in LLM-as-a-Judge Pipelines</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2604.23178" target="_blank" rel="noopener">Read the paper <span>arXiv 2604.23178 &#8599;</span></a></p>
+<p class="who"><b>Sadman Kabir Soumik (independent researcher)</b> · 25 April 2026 · <a href="https://github.com/sksoumik/judging-the-judges" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">Four of five AI judges picked the markdown version of the same answer 73% to 97% of the time, while two people picked it 57% of the time.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>5</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Judges that prefer nice formatting.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>AI judges have habits that have nothing to do with quality. Some like the first answer, some like longer answers, some like bullet points and headings. The author measured these habits in five models from 2024 and 2025, then tried ways to reduce them.</p>
+<p>The big one is formatting. Give a judge the same content twice, once in markdown and once in plain prose, and it usually picks markdown. Order, the habit people worry about most, hardly mattered.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>Bias towards markdown, from −1 to +1: 0.76 for Gemini 2.5 Pro, 0.68 for Claude Sonnet 4, 0.10 for GPT-4o. Order bias was 0.04 or less for all five (Section 4.1).</li>
+<li>Asking for reasoning plus a scored checklist, in both orders, raised Claude's match with human votes from 58.0% to 69.5%, and Gemini Flash's from 63.5% to 71.0%, on 400 pairs (Table 1).</li>
+<li>It did nothing clear for Gemini Pro or GPT-4o (Table 1).</li>
+<li>On trickier pairs with one clearly better answer, swapping the order and calling disagreements a tie made three of five judges significantly worse, by 6.5 to 11.1 points (Table 2).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: the weakest point is the headline that a cheap model &quot;can outperform frontier judges&quot;. The gap is 71.0% against 69.5%, the ranges overlap almost fully, and that comparison was never tested. &quot;As good for a fifteenth of the cost&quot; is fair.</p>
+<p>The formatting result is stronger, but its human side is thin: 30 pairs and two people, one of them the author. They agreed with each other only 53% of the time.</p>
+<p>The write-up needed a proofread. One list says every model prefers shorter answers; the results say three prefer longer ones. It says both two and three results survive the stricter test. One p-value is 0.012 in the text and 0.735 in the table. So I scored evidence 3, not 4. Raw results are public, which helps.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Strip formatting before judging, or test for it with the same answer in two styles. Ask for reasoning first. Don't treat &quot;swap and call it a tie&quot; as free: it throws away right answers when one side is clearly better.</p>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="154-how-we-contain-claude-across-products.html"><i>Better scored</i>How we contain Claude across products</a><a class="n" href="004-quantifying-infrastructure-noise-in-agentic-coding.html"><i>Next</i>Quantifying infrastructure noise in agentic coding evals</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

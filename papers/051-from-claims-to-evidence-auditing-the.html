@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>From Claims to Evidence: Auditing the Reliability of LLM-as-a-Judge Evaluation · AI papers 2026</title>
+<meta name="description" content="A teaching paper with invented data, where a pretend judge gives the same answer in both orders on 9 of 12 pairs and is right on only one of those nine." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 051</span><span class="mono">Evaluation</span></div>
+<h1>From Claims to Evidence: Auditing the Reliability of LLM-as-a-Judge Evaluation</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2612.34021" target="_blank" rel="noopener">Read the paper <span>arXiv 2612.34021 &#8599;</span></a></p>
+<p class="who"><b>Leon Yang (Deakin University)</b> · 21 December 2026 · <a href="https://github.com/EvidenceOnAI/llm-as-a-judge-lab" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">A teaching paper with invented data, where a pretend judge gives the same answer in both orders on 9 of 12 pairs and is right on only one of those nine.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>2</b></span><span class="sc"><i>Evidence</i> <b>1</b></span><span class="sc"><i>Usefulness</i> <b>3</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>A teaching example of a judge that is steady but wrong.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>A common check on an AI judge is to swap the order of the two answers and see if it still picks the same one. If it does, people tend to trust it. This short paper shows why that isn't enough: a judge can be steadily wrong.</p>
+<p>The author built a small lab for students, with made-up verdicts. In one half, a pretend judge is checked against an answer key. In the other, two systems are compared under a loose rule and then a careful one, and the winner disappears.</p>
+<h2 id="what-they-found">What they found</h2>
+<p>All of this is constructed, not measured.</p>
+<ul>
+<li>The naive judge agreed with itself on 9 of 12 pairs. One of the nine matched the key (Section 2).</li>
+<li>Demanding three more matching votes left five pairs, still with one right. The score rose from 1/9 to 1/5 only because wrong answers were dropped (Section 2).</li>
+<li>System B won 17 of 20 at first. After the audit it was eight wins each, two ties and two sent to a person (Table 2).</li>
+<li>The totals alone fit anywhere from five to eight direct reversals. Only matching item by item shows it was five (Section 3).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: there is nothing here to trust or doubt about real judges, and the author says so plainly. The verdicts and keys were written for the lesson, so the perfect score of the &quot;audited&quot; method is built in. No students were tested, so it can't claim the lab teaches well either. ChatGPT and Codex helped make the examples.</p>
+<p>What's good is the arithmetic. It shows how filtering on consistency can make a number look better with no new correct answers. It also gives a simple rule: a lead of m wins is safe from r undecided cases only if m is bigger than r, provided the settled verdicts stand.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Skip it as evidence. Borrow two ideas: a judge can be steady and still wrong, and a report should list which items changed sides, not just the totals.</p>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="021-deployment-decision-reliability-a-generalizability-theory.html"><i>Better scored</i>Deployment Decision Reliability: A Generalizability-Theory Framework for Sizing Long-Horizon Agent Evaluations</a><span class="n"></span></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

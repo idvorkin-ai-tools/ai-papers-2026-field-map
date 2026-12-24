@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How Much of Agent-Benchmark Progress Is Certifiable? · AI papers 2026</title>
+<meta name="description" content="The 74.8-point rise on SWE-bench Verified holds up for new tasks (61.9 points survive), but none of the 32 record-to-record steps does, and 12 repositories say little about new ones." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 024</span><span class="mono">Evaluation</span></div>
+<h1>How Much of Agent-Benchmark Progress Is Certifiable?</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2612.36344" target="_blank" rel="noopener">Read the paper <span>arXiv 2612.36344 &#8599;</span></a></p>
+<p class="who"><b>Ayan Chatterjee (single author)</b> · 22 December 2026 · <a href="https://github.com/ChatterjeeAyan/certifiable-agent-progress" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">The 74.8-point rise on SWE-bench Verified holds up for new tasks (61.9 points survive), but none of the 32 record-to-record steps does, and 12 repositories say little about new ones.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>How much of a leaderboard&#x27;s climb is luck.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>A leaderboard shows winners, and winners are partly lucky. If thousands of variants are tried on the same 500 tasks and the best is kept, how much of the gain is real?</p>
+<p>The paper puts a price on that choice. Picking from more options costs more evidence. It then asks two separate questions: would the winner do better on new tasks from the same code projects, and would it do better on projects it has never seen?</p>
+<p>For SWE-bench Verified the first answer is yes, by a wide margin. The second is mostly &quot;can't tell&quot;, because the benchmark has only 12 projects, and one supplies 46% of the tasks. More tasks from the same projects would not fix that. More projects would.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>The best score went from 4.4% to 79.2%. The last record solves 374 tasks the first did not and loses none; 61.9 of the 74.8 points survive after paying for any comparison among 182 public entries (Section 4).</li>
+<li>None of the 32 steps from one record to the next survives that same charge. Records more than 14.6 points apart always separate; those under 11.4 never do (Section 4).</li>
+<li>In 11 of the 32 steps, the average across projects didn't rise at all (Section 4).</li>
+<li>In a pre-registered study, 6 of 9 runs passed against a target of 7, so it missed (Section 5.1).</li>
+<li>The same 72 tasks spread over 72 scenes instead of 12 raised the pass rate for new scenes from 0 to about 70% for two of three agents (Table 23, exploratory).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p><strong>Weakest point: who checked it.</strong> The disclosure says an AI assistant derived the proofs, wrote all the code, ran the studies and drafted the paper, and that numbers were checked against tables &quot;by the AI assistant, not by a human&quot;. I didn't verify the proofs either. The headline counts are simple and can be rechecked from public data.</p>
+<p>The method also assumes the tasks weren't in the training data, and says so. For public GitHub issues that is a big &quot;if&quot;: the 61.9 points could include memorised fixes.</p>
+<p>Good: failed targets are reported plainly, exploratory work is labelled, and code is out. The study agents were older open Qwen models.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Treat two SWE-bench Verified scores less than about 11 points apart as a tie. In your own evals, add repositories before adding tasks.</p>
+
+</article>
+<p class="readnote part"><b>How much Claude read: part of it.</b> Main text and the data appendices read; the proofs in Appendices C to N were not checked.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="114-what-do-linear-deception-probes-actually.html"><i>Better scored</i>What Do Linear Deception Probes Actually Detect?</a><a class="n" href="015-agent-arena-large-scale-randomized-controlled.html"><i>Next</i>Agent Arena: Large-Scale Randomized Controlled Trials for AI Evaluation</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

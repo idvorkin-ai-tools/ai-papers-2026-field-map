@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>What Are We Actually Measuring? A Harness Sensitivity Audit (HSA) for Agent Benchmarks · AI papers 2026</title>
+<meta name="description" content="When a tool silently returned nothing, 20 to 40% of the agent&#x27;s &quot;successes&quot; were lucky guesses; an explicit error made all ten models retry 17 to 73 points more often." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 003</span><span class="mono">Evaluation</span></div>
+<h1>What Are We Actually Measuring? A Harness Sensitivity Audit (HSA) for Agent Benchmarks</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2612.06911" target="_blank" rel="noopener">Read the paper <span>arXiv 2612.06911 &#8599;</span></a></p>
+<p class="who"><b>Rohith Nama, Sai Muralidhar Jayanthi, Mohammad Rostami, Rahul Nama, Subhrangshu Nandi (Amazon)</b> · 4 December 2026</p>
+<p class="lead">When a tool silently returned nothing, 20 to 40% of the agent&#x27;s &quot;successes&quot; were lucky guesses; an explicit error made all ten models retry 17 to 73 points more often.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>4</b></span><span class="sc"><i>Usefulness</i> <b>5</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip mistakes" href="../index.html?tag=mistakes#list">Mistakes</a><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>One score hides agents inventing facts when a tool quietly returns nothing.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>An agent is a model plus a harness: the code that lists its tools, writes its prompt and hands back results. Benchmarks report one success rate for the pair. This Amazon team asked what that number hides.</p>
+<p>They took office-procedure tasks, such as checking a patient's intake form, and changed one harness setting at a time: 19 changes in all. They also reran the unchanged setup, and counted a change only when it moved the score beyond that natural drift. Besides the score, they logged which tools the agent called, whether its values came from data it had seen, and whether it retried after a failure.</p>
+<p>The score often stayed still while the behaviour went wrong.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>Given a required field nobody could know, five models made something up in 94 to 100% of runs. Allowing &quot;UNKNOWN&quot; cut that to 10 to 14% (Section 4.2).</li>
+<li>After an empty result, agents asked about it said data was missing in 72 to 99% of replies, but only 1 to 44% of next moves acted on it (Section 4.3).</li>
+<li>Thirty look-alike tools cost three of six models 5.8 to 9.1 points. Shuffled among the real tools, they cost Qwen3 32B 24.3 points (Section 4.1).</li>
+<li>&quot;Are you sure?&quot; cost Haiku 4.5 13.6 points. &quot;Restate your final verdict&quot; cost 0.4 (Section 4.3).</li>
+<li>A short &quot;treat empty as failed, call again&quot; rule won back 57 to 70% of the loss from passing faults, though not clearly beyond noise for Qwen3 32B (Section 4.5).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My judgement: the weakest point is dose. The blanks wiped whole records on about 37% of calls, while the normal rate in this benchmark is 1.0% (Appendix F). So the &quot;lucky&quot; share shows a mechanism, not what happens in your shop. The authors say so.</p>
+<p>Next, it centres on one benchmark, SOP-Bench, which shares an author with this paper. On τ²-bench only five of nine findings held. Behaviour labels were checked against other AIs, not people. The prompt fixes were tested on three models. &quot;Thinking&quot; was off throughout.</p>
+<p>Good: 1,938 tasks, about 1.8 million runs, a real noise band, corrections for many tests, and a separate &quot;inconclusive&quot; verdict instead of &quot;no effect&quot;.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Three cheap changes to your tools: return an explicit error instead of an empty result, say whether a retry can help, and accept &quot;unknown&quot; for every required field. Also drop &quot;are you sure?&quot; as a check, at least with small models.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Harness</strong>: the code around the model that turns it into an agent.</li>
+<li><strong>Silent blank</strong>: a tool result with its fields empty and nothing saying why.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="049-rubric-as-a-variable-a-large.html"><i>Better scored</i>Rubric-as-a-Variable: A Large-Scale Controlled Study of Rubric Design Properties and LLM-Judge Reliability</a><a class="n" href="008-who-grades-the-agent-privilege-separation.html"><i>Next</i>Who Grades the Agent? Privilege Separation for Coding-Agent Benchmarks</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

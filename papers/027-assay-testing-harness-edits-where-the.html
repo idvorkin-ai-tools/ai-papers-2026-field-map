@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ASSAY: Testing Harness Edits Where the Agent Fails · AI papers 2026</title>
+<meta name="description" content="Testing a prompt or tool edit by branching from the step where runs go wrong beat the best rival in all eight settings, by 5.6 points on average." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 027</span><span class="mono">Evaluation</span></div>
+<h1>ASSAY: Testing Harness Edits Where the Agent Fails</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2612.17171" target="_blank" rel="noopener">Read the paper <span>arXiv 2612.17171 &#8599;</span></a></p>
+<p class="who"><b>Yang Meng, Jiachun Li and 4 more (University of Chicago, MIT, Stanford)</b> · 10 December 2026 · <a href="https://github.com/ymeng3/assay" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">Testing a prompt or tool edit by branching from the step where runs go wrong beat the best rival in all eight settings, by 5.6 points on average.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>3</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip mistakes" href="../index.html?tag=mistakes#list">Mistakes</a><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Checking whether a prompt fix really repaired the failing step.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>You change an agent's prompt and its pass rate goes up. Did the change help, or did the agent get lucky, perhaps on a path where your change never came into play?</p>
+<p>ASSAY tests the change at the spot where it matters. It runs each task several times and finds the step where failing runs split from passing ones. It replays the log up to that step, then continues once with the edit and once without. Edits that win are tested again on tasks the edit-writer never saw, and kept only if they still help.</p>
+<p>This is how a programmer debugs with a good run and a bad run side by side.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>It scored highest among the automatic methods in all eight cells (four benchmarks, two models), by 3.1 to 10.4 points over the best rival (Table 1).</li>
+<li>Luck is large. Rerunning the unchanged agent turned 23.5% of failures into passes on ScienceWorld and 28.8% on AppWorld (Appendix B.1).</li>
+<li>Of 31 edits that truly helped, the branching test kept 27. Comparing whole-run scores kept 12 (Section 4.3).</li>
+<li>It also let through 6 of 11 edits that did nothing, though none that did harm (Section 4.3).</li>
+<li>Running each task once left the agent at its starting level: 15.3% against 60.0% for the full method (Table 2).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p><strong>Weakest point: one search per method per cell.</strong> Each method's final agent was tested twice, but I found no repeated searches. These searches are themselves noisy, which is the paper's own argument, so a 3-point win in one cell means little. Eight wins out of eight means more.</p>
+<p>The authors adapted the rival methods and used the mid-size agent model as the edit-writer for all. A stronger writer might help the rivals more. The starting agents were bare, so gains are flattering: WebShop began at 15.5%. The ablations ran for one round on one model.</p>
+<p>Good: a shared budget, hidden test tasks, and an audit against known effects that reports the method's own false accepts.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>When a prompt or skill edit &quot;works&quot;, check that it fired in the runs that passed. For a fix aimed at one failure, resume from just before the failure, several times with and without it.</p>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> Charts seen only through their captions.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="086-when-the-agents-model-is-the.html"><i>Better scored</i>When the Agent&#x27;s Model Is the Attacker: Prompt-Injection Defenses as Control Protocols</a><a class="n" href="034-benchshield-formal-model-backed-instrumentation-for.html"><i>Next</i>BenchShield: Formal Model-Backed Instrumentation for Reward Integrity in LLM-Agent Evaluation Infrastructure</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

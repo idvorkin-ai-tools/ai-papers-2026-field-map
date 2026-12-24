@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Automated Benchmark Auditing for AI Agents and Large Language Models · AI papers 2026</title>
+<meta name="description" content="An AI auditor flagged a major fault in 25.7% of 34,285 benchmark tasks (8,819), though experts fully agreed with only 73% of the major faults they rechecked." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 006</span><span class="mono">Evaluation</span></div>
+<h1>Automated Benchmark Auditing for AI Agents and Large Language Models</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2605.26079" target="_blank" rel="noopener">Read the paper <span>arXiv 2605.26079 &#8599;</span></a></p>
+<p class="who"><b>Junlin Wang, Federico Bianchi, James Zou and 4 more (Duke, Together AI, Stanford)</b> · 25 May 2026 · <a href="https://github.com/IsThatYou/auto-bench-audit" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">An AI auditor flagged a major fault in 25.7% of 34,285 benchmark tasks (8,819), though experts fully agreed with only 73% of the major faults they rechecked.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>An audit of 168 benchmarks for broken tasks.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>Benchmark tasks have bugs too. The question may leave out something the answer key demands, the machine may lack a needed file, or the checker may reject a right answer. Finding these by hand is slow.</p>
+<p>The authors pointed a coding agent (Claude Code with Opus 4.7) at 168 benchmarks and had it inspect tasks one at a time. For each fault it had to name the kind, how bad it was, the file that proved it, and a fix. The test for &quot;major&quot; was: could most of five experienced developers, given only the prompt, produce something the checker accepts?</p>
+<p>It flagged about a quarter of tasks as majorly broken and another 15.1% as having minor faults.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>Safety and alignment benchmarks were worst, with 42.2% of tasks majorly flawed. Medical was 41.5%, coding 14.1%, maths 13.2% (Table 1).</li>
+<li>On Terminal-Bench 2, it found 14 of the 21 faults that maintainers had fixed on their own (Table 2).</li>
+<li>Of 56 major findings checked by hand, 73% matched strictly and 91% at least partly (Table 3).</li>
+<li>Dropping flagged tasks raised average scores by 9.9% on SWE-bench Verified and 9.6% on Terminal-Bench 2 (abstract). Removing only major ones on SWE-bench gave about five points (Figure 10).</li>
+<li>An audit costs about $0.60 a task (Appendix C.5).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My judgement: the weakest point is that 25.7% is a count of accusations, not of confirmed faults. If the 73% strict rate held everywhere, the real figure would be nearer 19%, and that rate comes from well-known benchmarks only.</p>
+<p>The famous ones also look much better than the headline: SWE-bench Verified had 21 of 500 flagged major, GPQA 5 of 198 (Table 4). The safety figure leans on odd entries such as a set of benchmark description cards (197 of 200). And the tool can miss things. It flagged 85 of 731 SWE-Bench Pro tasks; OpenAI's review of the same set, with humans, put the broken share near 30%.</p>
+<p>Higher scores after dropping flagged tasks prove little alone, since hard tasks may be flagged more.</p>
+<p>Good: tool, prompts and all findings are public, and the match with independent maintainer fixes is real evidence.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Worth running on your own eval sets at this price. Treat the output as a list of leads, and use the &quot;five developers&quot; question when writing a task.</p>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> Text; bar charts not visible.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="130-sycophancy-towards-researchers-drives-performative-misalignment.html"><i>Better scored</i>Sycophancy Towards Researchers Drives Performative Misalignment</a><a class="n" href="105-training-on-documents-about-monitoring-leads.html"><i>Next</i>Training on Documents About Monitoring Leads to CoT Obfuscation</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

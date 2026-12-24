@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Life After Benchmark Saturation: A Case Study of CORE-Bench · AI papers 2026</title>
+<meta name="description" content="On a 39-task benchmark where the top agent scores 100%, the same model still swings from 51.3% to 94.9% by harness, and five people worked about 2.1 times faster with an agent." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 023</span><span class="mono">Evaluation</span></div>
+<h1>Life After Benchmark Saturation: A Case Study of CORE-Bench</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2606.26158" target="_blank" rel="noopener">Read the paper <span>arXiv 2606.26158 &#8599;</span></a></p>
+<p class="who"><b>Nitya Nadgir, Sayash Kapoor and 12 more (Princeton, UC Berkeley, MIT, independents)</b> · 23 June 2026 · <a href="https://github.com/nnadgi01/corebench-analysis" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">On a 39-task benchmark where the top agent scores 100%, the same model still swings from 51.3% to 94.9% by harness, and five people worked about 2.1 times faster with an agent.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>What a maxed-out test can still tell you.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>When AI agents max out a test, the usual move is to build a harder one. The authors argue that this throws away a useful instrument. Their example is CORE-Bench, which asks an agent to rerun a published study's code and report a result.</p>
+<p>They first cleaned it. Reading the logs of strong agents turned up 15 tasks with errors and 20 where the answer was already sitting in a file. The repaired version has 39 tasks. They then measured what accuracy hides: cost, consistency, how much the <span class="term" data-term="harness">harness</span> (the software around the model) matters, and whether agents help people.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>The top agent passes all 39 tasks and the next four tie at 97.4%. One of those four costs about 60% less than another (Table 2, Section 3.2).</li>
+<li>GPT-5.4 at medium effort scores 94.9% in Codex CLI and 51.3% in the authors' own CORE-Agent (Table 2).</li>
+<li>Agents pass 93% of repeated runs but state 32.1% confidence on average, and that confidence doesn't separate right from wrong (Section 3.1).</li>
+<li>Targeted fixes to broken code succeeded 95.2% of the time (n=269), full rewrites 67.8% (n=59) (Section 3.3).</li>
+<li>In 50 randomised sessions, working alone took 2.11 times as long. Five of 25 solo sessions hit the three-hour cap (Section 4.2).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p><strong>Weakest point: the human trial.</strong> All five participants are authors of the paper, nobody could be blinded, and the effective sample is five people. The authors admit this. Matches with the published number were 18 of 25 with the agent and 15 of 25 without, so treat it as a speed result only.</p>
+<p>The harness comparison has a catch I'd put in the main text: CORE-Agent got five hours and one try per task, the others 45 minutes and up to three retries (Section A.3). The 100% score came from the five-hour setup. Most leaderboard entries are single runs on 39 tasks, so 92% and 97% are two tasks apart.</p>
+<p>A quiet appendix finding deserves notice: one Codex CLI version scored about 40% higher than a later one with the same model (Section A.3.1).</p>
+<p>Good: code, data and logs are public, and limits are stated plainly. OpenAI gave compute credit.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Pin the harness version in every eval, since an upgrade can move scores more than a new model. Tell coding agents to diagnose and patch before rewriting; the evidence is only correlational, but it fits.</p>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> Version 1; charts seen only through their captions and tables.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="084-researcharena-evaluating-sabotage-and-monitoring-in.html"><i>Better scored</i>ResearchArena: Evaluating Sabotage and Monitoring in Automated AI R&amp;D</a><a class="n" href="022-how-inference-compute-shapes-frontier-llm.html"><i>Next</i>How Inference Compute Shapes Frontier LLM Evaluation</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

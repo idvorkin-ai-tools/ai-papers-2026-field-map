@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Hot Mess of AI: How Does Misalignment Scale With Model Intelligence and Task Complexity? · AI papers 2026</title>
+<meta name="description" content="The longer a model reasons or acts, the more its mistakes scatter instead of repeating, and bigger models don&#x27;t reliably fix that." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 119</span><span class="mono">Alignment training</span></div>
+<h1>The Hot Mess of AI: How Does Misalignment Scale With Model Intelligence and Task Complexity?</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2601.23045" target="_blank" rel="noopener">Read the paper <span>arXiv 2601.23045 &#8599;</span></a></p>
+<p class="who"><b>Alexander Hägele, Aryo Pradipta Gema, Henry Sleight, Ethan Perez, Jascha Sohl-Dickstein (Anthropic Fellows Program, EPFL, University of Edinburgh, Constellation, Anthropic)</b> · 30 January 2026 · <a href="https://github.com/haeggee/hot-mess-of-ai" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">The longer a model reasons or acts, the more its mistakes scatter instead of repeating, and bigger models don&#x27;t reliably fix that.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>5</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip misalignment" href="../index.html?tag=misalignment#list">Misalignment</a><a class="chip mistakes" href="../index.html?tag=mistakes#list">Mistakes</a><span>Whether failures look like accidents or like a steady wrong goal.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>A model can fail in two ways. It can make the same wrong choice each time, like a clock set ten minutes fast. Or it can make a different mistake each time, like a clock with a loose hand.</p>
+<p>The authors ran the same questions again and again and split the errors into those two kinds. They call the scattered share &quot;incoherence&quot;. It is a share, not a count. A better model can make fewer errors overall while more of what remains is scatter.</p>
+<p>They draw a big lesson: future AI failures may look more like industrial accidents than a machine calmly chasing a bad goal.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>Scatter grew with length on science questions, coding tasks and safety questions, for Sonnet 4, o3-mini, o4-mini and Qwen3, with at least 30 runs per question (Section 3, Figure 2).</li>
+<li>It held inside a single question: longer-than-usual attempts scattered more, with about the same accuracy (Figure 3).</li>
+<li>With size, easy questions became steadier and the hardest became more scattered. The authors call that last trend noisy (Section 3.2.1), and Llama3 broke it on one test (Figure 15).</li>
+<li>Averaging repeated answers cut scatter in proportion to the number averaged, up to 32 (Figure 7).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My judgement: the length finding is solid. The forecast about future AI is a guess.</p>
+<p>The weakest point is the jump between them. Most tests have one right answer, so &quot;steady error&quot; here means picking the same wrong option. That isn't a hidden goal. The authors say they saw no meaningful flaw in the goals set for these tasks, and that a badly set goal could make steady errors dominate. That is the very case people worry about.</p>
+<p>The size trend rests on open models up to 32B and a toy with 5 million parameters at most. The survey behind one panel had 15 people. The main text mostly gives trends in charts, with few plain numbers.</p>
+<p>Good: three ways of measuring agree, and code and data are public.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Run an agent task several times before you call a failure a habit. For long jobs, prefer short steps with checks. One bad run tells you little.</p>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> Trends read from captions and text; the plots themselves not seen.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="150-teaching-claude-why.html"><i>Better scored</i>Teaching Claude why</a><a class="n" href="141-whos-in-charge-disempowerment-patterns-in.html"><i>Next</i>Who&#x27;s in Charge? Disempowerment Patterns in Real-World LLM Usage</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

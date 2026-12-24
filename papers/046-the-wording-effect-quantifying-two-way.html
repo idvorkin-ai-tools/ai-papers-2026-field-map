@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Wording Effect: Quantifying Two-Way Drift in LLM Benchmark Performance · AI papers 2026</title>
+<meta name="description" content="Phi-4 scores 93.4% on GSM8K as published, 38.2% if it must be right under every rewording, and 99.2% if any one wording will do." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 046</span><span class="mono">Evaluation</span></div>
+<h1>The Wording Effect: Quantifying Two-Way Drift in LLM Benchmark Performance</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2608.11694" target="_blank" rel="noopener">Read the paper <span>arXiv 2608.11694 &#8599;</span></a></p>
+<p class="who"><b>Shailja Thakur, Sungeun An, Chad DeLuca, Hima Patel (IBM Research)</b> · 12 August 2026 · <a href="https://github.com/IBM/BenchDrift/tree/demo-ui" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">Phi-4 scores 93.4% on GSM8K as published, 38.2% if it must be right under every rewording, and 99.2% if any one wording will do.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>3</b></span><span class="sc"><i>Evidence</i> <b>2</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip mistakes" href="../index.html?tag=mistakes#list">Mistakes</a><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Right answers that turn wrong when the question is reworded.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>A test asks each question one way. The authors reworded each question about 20 ways, with the right answer unchanged, and watched whether models still got it.</p>
+<p>Often they didn't. Some right answers turned wrong and some wrong answers turned right. Strong models mostly lost, because they had more right answers to lose. The models largely agreed on which kinds of rewording hurt most, such as splitting the problem into many smaller questions.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>Averaged over eight models and three tests, &quot;right under every wording&quot; and &quot;right under at least one&quot; are 74.7 points apart (Section 4.1).</li>
+<li>Turning a problem into a string of smaller questions broke 48.9% of right answers; adding blank space broke 11.7% (Section 4.4).</li>
+<li>Among answers the model was most confident about, 18.5% still broke (Section 4.6).</li>
+<li>Checking five rewordings finds 74% of the unstable problems; one finds 30% (Section 4.7).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: the weakest point is that no person checked anything. One AI rewrote the questions, another ruled that the meaning held, a third marked the answers. The authors admit this. Swapping those AIs cut the average share of broken answers from 45.9% to as low as 34.0% (Table 3), which is not small.</p>
+<p>The range is also partly arithmetic. &quot;Right every time&quot; can only fall as you add tries, and &quot;right at least once&quot; can only rise. A model with 95% has little to gain and much to lose, so the &quot;strong models are most fragile&quot; finding is close to guaranteed.</p>
+<p>There is no baseline for how often answers flip with harmless changes, beyond the 11.7% for blank space. Qwen3-8B's 48.0% on easy school maths looks low to me and hints at a set-up problem. The comparison with prompt optimisers uses 15 questions, so ignore it.</p>
+<p>Useful parts: 500 problems per test, ranges given, everything released. I scored evidence 2, not 3.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Ask each of your own eval questions about five ways and report how often the answer holds. Don't quote the 38.2% as Phi-4's &quot;real&quot; score.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Drift</strong>: here, an answer changing between right and wrong when only the wording changes.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="060-the-judge-can-debias-itself-awareness.html"><i>Better scored</i>The Judge Can Debias Itself: Awareness and Self-Debiasing for Reliable LLM-as-a-Judge</a><a class="n" href="028-model-or-harness-an-interaction-centric.html"><i>Next</i>Model or Harness? An Interaction-Centric Taxonomy for Localizing Agent Failures</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

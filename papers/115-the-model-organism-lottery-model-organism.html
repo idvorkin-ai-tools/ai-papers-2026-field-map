@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Model Organism Lottery: Model Organism Interpretability Strongly Depends on Training Methodology · AI papers 2026</title>
+<meta name="description" content="How you plant a habit in a test model changes how easily tools find it; copies trained from another model&#x27;s output were spotted 16.3% of the time against 41.1% for the originals." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 115</span><span class="mono">Interpretability</span></div>
+<h1>The Model Organism Lottery: Model Organism Interpretability Strongly Depends on Training Methodology</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2607.01033" target="_blank" rel="noopener">Read the paper <span>arXiv 2607.01033 &#8599;</span></a></p>
+<p class="who"><b>Andrzej Szablewski, Gabriel Konar-Steenberg, Raffaello Fornasiere, Nikita Menon, Stefan Heimersheim (LASR Labs, University of Cambridge)</b> · 1 July 2026 · <a href="https://github.com/model-organisms-for-real/model-organism-lottery" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">How you plant a habit in a test model changes how easily tools find it; copies trained from another model&#x27;s output were spotted 16.3% of the time against 41.1% for the originals.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>3</b></span><span class="sc"><i>Evidence</i> <b>4</b></span><span class="sc"><i>Usefulness</i> <b>2</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip misalignment" href="../index.html?tag=misalignment#list">Misalignment</a><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Detectors look better or worse depending on how the habit was planted.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>To test tools that look inside AI, researchers plant a known odd habit in a small model and see if the tool finds it. Such a test subject is called a model organism. The worry: maybe the usual planting method leaves loud traces, so the tools look better than they are.</p>
+<p>The team planted three harmless habits (false cake-baking facts, a taste for Italian food, bringing up submarines) in seven different ways, in two small models. They tuned each version to show its habit about equally often. Then they ran four tools on them.</p>
+<p>The scores swung widely with the planting method, and no method was always easiest. Two routes tended to hide habits best: mixing the habit into the model's normal training, and training a second model on the first one's answers.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>Copies were spotted 16.3% of the time on average, against 41.1% for directly trained models of the same type (Section 4.1).</li>
+<li>Copies of models trained on preference pairs were hardest, at 5.6%; copies of models trained on transcripts reached 28.9% (Section 4.1).</li>
+<li>Diluting the habit with unrelated data did not reliably hide it: two of eight comparisons got harder, two easier, four did not move (Section 4.1).</li>
+<li>Reshuffling the training data changed little, so the swings are not just luck (Section 4.2).</li>
+<li>A fifth tool, sparse autoencoders, was dropped: one of twelve variants rose above noise (Appendix C.5).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: the weakest point is scale. Both models have about a billion parameters, and the habits are toys. Nothing shows the same holds for a frontier model or for deception.</p>
+<p>&quot;Equally often&quot; also hides weak habits. The Italian food habit shows up in only 9 to 15% of relevant answers, against 3% in an untouched model (Table 1). One AI model, Gemini 3 Flash, does the guessing and the grading for the main tool. The reshuffle check covers only the cake habit, which the tools found hard anyway.</p>
+<p>The good part is the care: matched habit strength, noise floors, blind guessing, and everything released, including awkward findings such as 36% duplicates in one dataset.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Nothing much directly. The habit worth stealing is to ask how the planted bugs were planted before believing a detector's score, code reviewers included.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Distillation:</strong> training one model on another model's answers.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="137-reward-optimization-favors-undetected-violations-and.html"><i>Better scored</i>Reward Optimization Favors Undetected Violations and Motivated Reasoning</a><a class="n" href="095-ciaware-bench-benchmarking-control-intervention-awareness.html"><i>Next</i>CIAware-Bench: Benchmarking Control Intervention Awareness Across Frontier LLMs</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

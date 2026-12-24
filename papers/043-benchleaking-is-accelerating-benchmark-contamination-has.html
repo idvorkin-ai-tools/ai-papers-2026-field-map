@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Benchleaking Is Accelerating: Benchmark contamination has worsened sharply in the past month, from post-training down to pre-training base models · AI papers 2026</title>
+<meta name="description" content="Left to keep typing, ERNIE-5.5-Flash-Base wrote out 96% of HumanEval&#x27;s test problems with their official answers, against 9% for DeepSeek-V4-Flash-Base." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 043</span><span class="mono">Evaluation</span></div>
+<h1>Benchleaking Is Accelerating: Benchmark contamination has worsened sharply in the past month, from post-training down to pre-training base models</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2611.21315" target="_blank" rel="noopener">Read the paper <span>arXiv 2611.21315 &#8599;</span></a></p>
+<p class="who"><b>Yiwei Qin, Muhang Xie and six more (Xinxu AI, GAIR)</b> · 16 November 2026 · <a href="https://github.com/GAIR-NLP/Benchleaking" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">Left to keep typing, ERNIE-5.5-Flash-Base wrote out 96% of HumanEval&#x27;s test problems with their official answers, against 9% for DeepSeek-V4-Flash-Base.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Models that recite the test questions.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>A test means little if the model has already seen the paper. The authors gave four public base models (raw models, before chat training) a few solved examples and one test question, then let them keep writing. Some went on to write out other questions from the same test, in order, with the right answers. One even copied a typo from the original.</p>
+<p>They then marked every recited question wrong and recomputed the scores. The model with the highest average fell to last.</p>
+<p>They also repeated two outside audits of coding agents. Kimi K3.1 Pro sometimes stated hidden grading rules that its instructions never gave.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>ERNIE recited 96.3% of HumanEval, 85.4% of OpenBookQA and 80.1% of GSM8K. MiMo-V2.5-Base recited 73.8% of HumanEval (Table 4).</li>
+<li>Averages with recited items marked wrong: ERNIE 85.17 to 68.55, MiMo 80.01 to 75.03, DeepSeek 77.95 to 76.48, Hy3 79.86 to 78.55 (Table 9).</li>
+<li>Kimi K3.1 Pro stated a hidden rule on 9 of 63 tasks while working, against 1 of 63 for Kimi K3 (Table 3). The &quot;23%&quot; in the abstract comes from the outside audit, not this paper's rerun.</li>
+<li>On 89 modified coding tasks, Kimi's pass rate fell from 83.8% to 68.0% (Table 2).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: the weakest point is the adjusted score. It assumes the model would fail every recited item, so it overstates the damage. A model may know a question and still be able to solve it. Paper <a class="ref" href="../papers/044-a-randomized-framework-for-validating-benchmark.html" title="A Randomized Framework for Validating Benchmark Contamination Claims">044</a> tests that gap.</p>
+<p>&quot;Accelerating&quot; and &quot;in the past month&quot; also outrun the data: four base models at one moment, plus one pair of agents, is not a trend. The agent results use one attempt per task and an AI judge, with no human check reported.</p>
+<p>The core evidence is strong. Matching demands the full question, options and answer, so chance is a poor explanation. The authors flag the one test where matches can arise innocently (WinoGrande). Finding no recital does not prove a model clean, as they say.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>A demo you could rebuild: ask one test question, turn off the stop signal, and watch the next one appear. Say &quot;it has seen the test&quot;, not &quot;its true score is 16.6 points lower&quot;.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Base model</strong>: a model before it is trained to chat or follow instructions.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="015-agent-arena-large-scale-randomized-controlled.html"><i>Better scored</i>Agent Arena: Large-Scale Randomized Controlled Trials for AI Evaluation</a><a class="n" href="117-understanding-ai-from-the-inside-the.html"><i>Next</i>Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

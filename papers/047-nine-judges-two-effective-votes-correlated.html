@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evaluation Panels · AI papers 2026</title>
+<meta name="description" content="Nine AI judges from seven model families made such similar mistakes that, by a standard formula, their votes were worth about 2.2 independent ones, and the panel&#x27;s 72.0% accuracy only tied its best member&#x27;s 71.8%." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 047</span><span class="mono">Evaluation</span></div>
+<h1>Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evaluation Panels</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2605.29800" target="_blank" rel="noopener">Read the paper <span>arXiv 2605.29800 &#8599;</span></a></p>
+<p class="who"><b>Guneet Kohli (Apple)</b> · 28 May 2026</p>
+<p class="lead">Nine AI judges from seven model families made such similar mistakes that, by a standard formula, their votes were worth about 2.2 independent ones, and the panel&#x27;s 72.0% accuracy only tied its best member&#x27;s 71.8%.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>4</b></span><span class="sc"><i>Usefulness</i> <b>5</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Nine AI judges that make the same mistakes.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>People often ask several AI models to grade the same answer and take a vote. The hope is that different models make different mistakes, so the vote cancels them out. That works only if the mistakes really are different.</p>
+<p>This paper checks. It gives nine models from seven families 1,000 short language puzzles, where the job is to say whether one sentence follows from another, contradicts it, or neither. Each puzzle already had labels from 100 people, and the majority label counts as correct. The author then measures how often the models go wrong on the same puzzles.</p>
+<p>Very often. For 51 of the 1,000 puzzles all nine were wrong together. If they erred independently, fewer than one such puzzle would be expected. The same pattern showed up on two more puzzle sets and on a task closer to real grading: choosing the better of two AI answers.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li><strong>Nine judges were worth about 2.18 independent ones</strong> on the main set (95% interval 2.07 to 2.31), and 1.99 to 2.48 on the other three. (Tables 2, 3 and 4)</li>
+<li><strong>The panel did not beat its best member by a meaningful amount anywhere.</strong> It tied once and lost three times, by 2.5 to 6.5 points. (Tables 3 and 5)</li>
+<li><strong>Full agreement is weaker evidence than it looks.</strong> When all nine agreed (319 puzzles), they were right 90.9% of the time. Independence predicts over 99.9%. (Section 4.2)</li>
+<li><strong>Different brands didn't fix it.</strong> The three most similar pairs were all from different companies, led by Claude Sonnet 4.5 and Gemini 2.5 Pro (0.60). (Section 5.3)</li>
+<li><strong>Asking for step-by-step reasoning made the judges more alike</strong>, not less: 1.94 effective votes. (Table 4)</li>
+<li><strong>Extra judges add little.</strong> Five already give 1.96 effective votes; the last four add 0.22. (Section 4.4)</li>
+</ul>
+<div class="tw" tabindex="0"><table class="rt">
+<thead>
+<tr>
+<th>Task (1,000 items each)</th>
+<th>Panel of 9</th>
+<th>Best single judge</th>
+<th>If judges were independent</th>
+<th>Effective votes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MNLI, sentence pairs</td>
+<td>72.0%</td>
+<td>71.8%</td>
+<td>94.0%</td>
+<td>2.18</td>
+</tr>
+<tr>
+<td>SNLI, sentence pairs</td>
+<td>77.7%</td>
+<td>84.2%</td>
+<td>91.7%</td>
+<td>2.35</td>
+</tr>
+<tr>
+<td>AlphaNLI, best explanation</td>
+<td>88.7%</td>
+<td>91.2%</td>
+<td>96.3%</td>
+<td>2.48</td>
+</tr>
+<tr>
+<td>RewardBench, better answer</td>
+<td>92.7%</td>
+<td>95.5%</td>
+<td>99.5%</td>
+<td>1.99</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Tables 3, 4 and 5)</p>
+<h2 id="a-worked-example-how-nine-becomes-two">A worked example: how nine becomes two</h2>
+<p>For every pair of judges, score how much their mistakes line up: 0 means unrelated, 1 means identical. Across the 36 pairs the average was 0.391. Then use an old formula from survey research:</p>
+<p>effective votes = judges ÷ (1 + (judges − 1) × average overlap)</p>
+<ul>
+<li>Nine judges, overlap 0.391: 9 ÷ (1 + 8 × 0.391) = 9 ÷ 4.13 = <strong>2.18</strong></li>
+<li>Nine judges, overlap 0: 9 ÷ 1 = <strong>9</strong></li>
+<li>A hundred judges, overlap 0.391: 100 ÷ (1 + 99 × 0.391) = <strong>2.52</strong> (my sum)</li>
+</ul>
+<p>So with judges like these, the ceiling is about 2.6 however many you add. The way up is less overlap, not more voters. At an overlap of 0.20, nine judges would be worth about 3.5.</p>
+<p>You can do this at home. Take items with known answers, mark each judge right or wrong, and compute the overlap. The author's estimate settles at around 200 to 300 items (Appendix F).</p>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p><em>My judgement.</em></p>
+<p><strong>Weakest point: the panel is compared with a winner picked afterwards.</strong> &quot;The best single judge matches or beats the panel&quot; is true, but the best judge was found using the answers, on the same items. The paper says this in one sentence. It was not always the same model either: Qwen3-32B on MNLI, Claude Sonnet 4.5 on RewardBench. Without labels, you would have to guess. From Table 1, the average judge on MNLI scored about 67.5% (my sum), so the panel beat a typical pick by about 4.5 points. A panel is still decent insurance when you have no labels. The headline leaves that out.</p>
+<p><strong>The puzzles were chosen to be arguable.</strong> They come from a collection built to study disagreement between people, sampled evenly across low, medium and high disagreement. Of the 51 items every judge got &quot;wrong&quot;, 36 were in the high-disagreement third, and on 22 fewer than half the people backed the &quot;right&quot; answer (Table 12). Some shared errors are really shared minority opinions. In the paper's favor, on the 179 clearest items the panel was still worth only 2.67 votes, and RewardBench, which has fixed answers, looks the same.</p>
+<p><strong>&quot;Not explained by difficulty&quot; is too strong.</strong> Difficulty is measured by how much people disagreed, in three bands. A puzzle can be easy for people and hard for every model. With ten bands the explained share on MNLI roughly doubled, from 6.8% to 13.5%.</p>
+<p><strong>The human comparison is a simulation.</strong> &quot;Human panels are worth 4 to 5.8 votes&quot; comes from drawing 10 labels at random from the pooled totals, not from following real people across items.</p>
+<p><strong>What was left out.</strong> There is one panel of nine, mostly older models, and the interval doesn't cover choosing a different nine. Nothing was tested on open-ended grading or code review, as the author says. No code link is given. One claim is loose: smarter voting is said to close &quot;at most 11%&quot; of the gap, but a method set aside as unstable closed 20.6% on RewardBench.</p>
+<p><strong>What is good.</strong> The idea is simple and easy to check, the human labels are far richer than usual, and the result held across four tasks, reworded prompts and two temperatures. The author discloses using Claude for writing help. No outside funding is mentioned.</p>
+<p>I scored importance 4, not 5. Earlier work had already shown that models share errors; the new part is a clean way to count the cost.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>A useful rule for anyone building evals: label a few hundred items first, use them to pick one good judge, and spend the rest on a different kind of check, such as a test, a script or a person. If you do run a panel, report its overlap and never treat &quot;all judges agreed&quot; as proof.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Effective votes (effective sample size):</strong> how many truly independent judges would carry the same information.</li>
+<li><strong>Overlap (phi):</strong> how strongly two judges' mistakes go together, usually from 0 to 1.</li>
+<li><strong>Condorcet's jury theorem:</strong> if voters are better than chance and independent, bigger groups are more often right.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> Figures read from captions and tables.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="135-can-ai-agents-conduct-open-ended.html"><i>Better scored</i>Can AI agents conduct open-ended AI research? Early evidence from two case studies</a><a class="n" href="122-reward-hacking-in-rubric-based-reinforcement.html"><i>Next</i>Reward Hacking in Rubric-Based Reinforcement Learning</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

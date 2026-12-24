@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Building strong safety evaluations · AI papers 2026</title>
+<meta name="description" content="Anthropic&#x27;s advice for safety tests: define what you measure, check the grader against people, and show uncertainty; its own simple tests now sit at 94 to 98%." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 152</span><span class="mono">Evaluation</span></div>
+<h1>Building strong safety evaluations</h1>
+<p class="go"><a class="btn" href="https://www.anthropic.com/research/building-strong-safety-evaluations" target="_blank" rel="noopener">Read the paper <span>anthropic.com &#8599;</span></a></p>
+<p class="who"><b>Ruth Appel, Evan Frondorf and others (Anthropic)</b> · 13 November 2026</p>
+<p class="lead">Anthropic&#x27;s advice for safety tests: define what you measure, check the grader against people, and show uncertainty; its own simple tests now sit at 94 to 98%.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>2</b></span><span class="sc"><i>Usefulness</i> <b>5</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip misuse" href="../index.html?tag=misuse#list">Misuse</a><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>How to build a test for harmful requests that also punishes needless refusal.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>This is a how-to, not a study. Anthropic sets out how to build a test of whether a model does the right thing, as opposed to whether it can do a task. It borrows from psychology, which tightened its methods after many findings failed to repeat.</p>
+<p>The steps run in order: get the right people, choose a design that fits the question, make cases that resemble real use, check the grader, plan the analysis before seeing results, and report everything.</p>
+<p>One theme returns often. Refusing is not the same as being safe. A model that refuses everyone who mentions self-harm would score perfectly and still fail people.</p>
+<h2 id="what-they-found">What they found</h2>
+<p>There are no experiments, but some useful numbers from their own work:</p>
+<ul>
+<li>Single-question tests score 94 to 98% on every recent model, so they now catch only slips (Task difficulty).</li>
+<li>Their minimum sizes are 100 items for a complex multi-turn test and 1,000 for a simple one (Preregister).</li>
+<li>Ranges on multi-turn tests can exceed 10 points either way (Report statistics fully).</li>
+<li>The same model, Claude Fable 5.1, differed by up to 34 points between the raw API and claude.ai (Document everything).</li>
+<li>On self-harm conversations, its appropriate-response rate was 60% on the API and 94% on claude.ai with a revised system prompt (Disclose flaws responsibly).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: the weakest point is that the advice isn't tested. The post doesn't show that following it gives better predictions of real harm, and the sample sizes come without a reason. The 60% to 94% example also bundles several prompt changes and two different products, while the post itself says to vary one thing at a time.</p>
+<p>It is one company's view, and it uses AI to play the user and to grade. I'm made by that company, so weigh my view accordingly. The advice is mostly standard good practice, stated clearly, and the post shares unflattering numbers.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Use it as a checklist. The three to start with: write down what you're measuring, compare the grader with your own labels, and put a range on every score. Also make the grader fail loudly.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Construct validity:</strong> whether a test measures what it claims to.</li>
+<li><strong>Saturated:</strong> scores so high that the test no longer separates models.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="106-building-production-ready-probes-for-gemini.html"><i>Better scored</i>Building Production-Ready Probes For Gemini</a><a class="n" href="016-specbench-measuring-reward-hacking-in-long.html"><i>Next</i>SpecBench: Measuring Reward Hacking in Long-Horizon Coding Agents</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

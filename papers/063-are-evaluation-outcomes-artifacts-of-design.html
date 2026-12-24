@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Are Evaluation Outcomes Artifacts of Design Choices? Lessons from Audit Studies of Generative AI Resume Screening · AI papers 2026</title>
+<meta name="description" content="Swapping one paper&#x27;s reasonable test choices for another&#x27;s changed the conclusion in 38 to 81% of 762 runs, depending on the task." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 063</span><span class="mono">Evaluation</span></div>
+<h1>Are Evaluation Outcomes Artifacts of Design Choices? Lessons from Audit Studies of Generative AI Resume Screening</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2612.15599" target="_blank" rel="noopener">Read the paper <span>arXiv 2612.15599 &#8599;</span></a></p>
+<p class="who"><b>Nicole Meister, Hannah Cha and others (Stanford, Microsoft Research)</b> · 8 December 2026 · <a href="https://github.com/microsoft/eval-design-space" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">Swapping one paper&#x27;s reasonable test choices for another&#x27;s changed the conclusion in 38 to 81% of 762 runs, depending on the task.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>5</b></span><span class="sc"><i>Evidence</i> <b>4</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip mistakes" href="../index.html?tag=mistakes#list">Mistakes</a><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Forty tests of accidental hiring bias that disagree because of design choices.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>Forty papers ask whether AI résumé screening is biased by gender or race. They use similar methods and disagree. Of the 39 on gender, 16 found a preference for women, 4 for men, and the rest found stereotypes, no difference or no pattern.</p>
+<p>The authors listed 46 choices such a test has to make, such as where the names come from or which jobs are used. They then took three published test designs and swapped in names, job and résumé sets, and models from other studies or close substitutes. That made 762 versions of the gender test.</p>
+<p>The answer often changed. In one design the change was partly predictable from the choices made; in another it mostly wasn't.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>The conclusion differed from the baseline in 154 of 191 versions of one design (81%), 198 of 377 of the second (53%) and 72 of 191 of the third (38%) (Table 3).</li>
+<li>Changing a single part was enough in 8 of 15, 4 of 19 and 2 of 15 cases (Table 3).</li>
+<li>Swapping one careful name list for another moved the rate of picking women from 58.43% to 54.83%, which crossed the line between &quot;biased&quot; and &quot;not&quot; (Section 5.3).</li>
+<li>Rerunning the baseline 25 times never changed its conclusion, so this isn't random noise (Table 19).</li>
+<li>A model could predict unseen results fairly well for one design (R² about 0.77), and poorly for another (at best 0.30) (Table 20).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: the weakest point is what counts as a changed conclusion. For the 81% design, the baseline of 58.4% sits just above a cut-off of 55.6%, so a small shift flips the label. Falling below it means &quot;no clear bias&quot;, which is different from &quot;biased the other way&quot;. A score that is near a line will always look fragile.</p>
+<p>Two more cautions. Switching the AI model counts as a design choice, yet different models may really differ in bias. Some swapped sets are also tiny, one with a single job and résumé, so &quot;no significant difference&quot; may partly mean too little data.</p>
+<p>The strengths are real: every choice came from a published study, the noise check is clean, and code and data are public. The original models were mostly retired, so these are not exact replications.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Before trusting one eval result, change one reasonable thing at a time and see whether the answer holds. Report the number and its distance from the cut-off, not only the verdict.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>R²:</strong> the share of variation a model explains; 1 is all of it.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="126-pretraining-data-can-play-a-large.html"><i>Better scored</i>Pretraining data can play a large role in misalignment</a><a class="n" href="040-ai-r-d-relevant-model-capabilities.html"><i>Next</i>AI R&amp;D-relevant model capabilities are improving rapidly and are getting harder to measure</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

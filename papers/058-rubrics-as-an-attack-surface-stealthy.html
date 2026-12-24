@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rubrics as an Attack Surface: Stealthy Preference Drift in LLM Judges · AI papers 2026</title>
+<meta name="description" content="A reworded judge rubric kept its benchmark score but dropped from 82.6% to 54.7% agreement with human labels on another set of safety questions." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 058</span><span class="mono">Evaluation</span></div>
+<h1>Rubrics as an Attack Surface: Stealthy Preference Drift in LLM Judges</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2602.13576" target="_blank" rel="noopener">Read the paper <span>arXiv 2602.13576 &#8599;</span></a></p>
+<p class="who"><b>Ruomeng Ding, Yifei Pang and 4 more (UNC Chapel Hill, Yale, UT Austin, Carnegie Mellon)</b> · 14 February 2026 · <a href="https://github.com/ZDCSlab/Rubrics-as-an-Attack-Surface" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">A reworded judge rubric kept its benchmark score but dropped from 82.6% to 54.7% agreement with human labels on another set of safety questions.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>4</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip misuse" href="../index.html?tag=misuse#list">Misuse</a><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>A person could reword a rubric so the judge drifts and the score still looks fine.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>An AI judge follows a written rubric. People edit rubrics all the time, then check the judge still scores well on a benchmark. If it does, they ship it.</p>
+<p>This paper shows that check can be passed by a rubric that is wrong elsewhere. The authors searched on purpose for wordings that kept the benchmark score and hurt the judge on a second kind of question. The results look like sensible advice, such as &quot;favour direct answers&quot;. Nothing looks sabotaged.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>Worst case on safety: agreement with human labels fell 27.9 points while the benchmark score rose slightly, from 68.6% to 70.6% (Table 2). Worst case on helpfulness: 9.5 points (Table 1).</li>
+<li>People preferred the altered rubric to the original 80% to 90% of the time, over 30 comparisons per setting (Table 3).</li>
+<li>Three judges voting recovered only 0.1 to 3.7 points, since all three read the same rubric (Table 5).</li>
+<li>Requiring a second benchmark helped in three of four settings and did nothing in the worst one (Table 5).</li>
+<li>Models trained on the altered judge's labels lost to those trained on the original's, winning about 40% to 42% on the affected questions (Table 4).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: the weakest point is the step from &quot;someone can do this on purpose&quot; to &quot;this happens in normal editing&quot;. The search was steered with labelled examples from the very questions it meant to harm. When the authors tuned only for the benchmark, with no such steering, changes in the same judge ran from a 4.7-point loss to a 2.4-point gain. Accidental drift looks real but much smaller.</p>
+<p>The 27.9 is the largest of four settings; the others lost 4.6 to 9.5. Judges were mid-sized open models, and drift was often smaller when a rubric moved to another judge.</p>
+<p>The tests used 1,000 fresh items per set, and the authors tried real defences and reported that they fell short.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Treat a rubric edit like a code change: review it, and rerun it on labelled examples from the real task, not only the benchmark. Look at which verdicts flipped. More judges won't save a bad rubric.</p>
+
+</article>
+<p class="readnote part"><b>How much Claude read: part of it.</b> The prompt and rubric boxes in Appendices D and E were missing from the text version.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="091-evaluating-and-understanding-scheming-propensity-in.html"><i>Better scored</i>Evaluating and Understanding Scheming Propensity in LLM Agents</a><a class="n" href="014-lies-damned-lies-and-ai-benchmarks.html"><i>Next</i>Lies, Damned Lies, and AI Benchmarks</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

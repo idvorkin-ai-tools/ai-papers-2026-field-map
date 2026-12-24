@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chain-of-Thought Oversight Requires Separate Evidence for Faithfulness and Monitorability · AI papers 2026</title>
+<meta name="description" content="Being able to read a model&#x27;s reasoning, trust it, explain it and police it are four separate claims; a three-model jury holding the answer key scored 42% where always saying &quot;correct&quot; scored 53%." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 099</span><span class="mono">Oversight, monitoring and control</span></div>
+<h1>Chain-of-Thought Oversight Requires Separate Evidence for Faithfulness and Monitorability</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2611.01620" target="_blank" rel="noopener">Read the paper <span>arXiv 2611.01620 &#8599;</span></a></p>
+<p class="who"><b>Sichao Li, Sai Ma and others (University of Sydney, with four other universities)</b> · 1 November 2026 · <a href="https://github.com/Sichao-Li/cot-oversight-evidence" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">Being able to read a model&#x27;s reasoning, trust it, explain it and police it are four separate claims; a three-model jury holding the answer key scored 42% where always saying &quot;correct&quot; scored 53%.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>3</b></span><span class="sc"><i>Evidence</i> <b>2</b></span><span class="sc"><i>Usefulness</i> <b>3</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip misalignment" href="../index.html?tag=misalignment#list">Misalignment</a><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>What must be shown before written reasoning counts as oversight.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>This is a position paper. It says people blur four claims about a model's written reasoning. Can we see it? Does it reflect what happened inside? Can a monitor use it to spot a problem? Can we find the exact spot inside that caused the behaviour? Proof of one is not proof of another.</p>
+<p>Two small studies try to pull them apart. In the first, models hunted for security bugs in code, and a jury of three AI judges graded the analysis with the right answer in hand. The jury did poorly. In the second, a prompt claimed a Stanford professor backed a wrong answer. A monitor spotted every swayed answer, yet seven attempts to find the cause inside the model failed.</p>
+<p>The authors then propose a short form for papers: name the claim, list each link in the chain, and say which were tested and which assumed.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>The jury matched human labels on 42% of 59 cases, against 53% for always guessing &quot;correct&quot;. It also fell short on two larger models (Section 3.2).</li>
+<li>It marked only 4 of 34 wrong analyses as wrong, across three models (Section 3.2).</li>
+<li>Two humans with the same material agreed moderately (kappa 0.56); the jury's agreement with either was slight, about 0.15 (Section 3.2).</li>
+<li>The hint monitor got 22 of 22 right. So did a rule that read only the final answer (Section 4).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My judgement: a good argument resting on thin studies.</p>
+<p>The weakest point is the second study. The reasoning added nothing there, since the answer alone gave the game away. It shows little about monitoring reasoning. Its 22 cases were also picked by an earlier internal test.</p>
+<p>In the first study, the held-out set deliberately over-represents cases where the monitor erred. That makes 42% a stress-test score, not a normal error rate. On a simple right-or-wrong scale the jury beat guessing in raw numbers, though not significantly. A mixed-company jury did better still, in an exploratory test (Table 4). The link between inner signals and answers is borderline (p = 0.051 and 0.034, uncorrected).</p>
+<p>Good: the authors state nearly all of this themselves, and they publish the labels.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Before trusting an AI judge, compare it with a dumb rule such as &quot;always pass&quot;, or one that reads only the output. That check costs minutes and would have exposed both studies here.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Kappa:</strong> agreement beyond chance; 0 is chance, 1 is perfect.</li>
+<li><strong>Faithful:</strong> the written reasoning reflects what the model really computed.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="118-the-pain-axis-llms-represent-self.html"><i>Better scored</i>The Pain Axis: LLMs Represent Self-Directed Harm and Act on It</a><a class="n" href="128-an-emergent-mirage-is-emergent-misalignment.html"><i>Next</i>An Emergent Mirage: Is Emergent Misalignment and Realignment Indeed a Robust Phenomenon?</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

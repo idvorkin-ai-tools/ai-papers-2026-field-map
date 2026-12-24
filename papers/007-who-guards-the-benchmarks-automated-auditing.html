@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Who Guards the Benchmarks? Automated Auditing of LLM Agent Benchmarks · AI papers 2026</title>
+<meta name="description" content="Five AI models together found 20 of the 24 faults that human experts had fixed in a biology benchmark; the best single model found 13." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 007</span><span class="mono">Evaluation</span></div>
+<h1>Who Guards the Benchmarks? Automated Auditing of LLM Agent Benchmarks</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2604.24955" target="_blank" rel="noopener">Read the paper <span>arXiv 2604.24955 &#8599;</span></a></p>
+<p class="who"><b>Xinming Tu, Tianze Wang, Sara Mostafavi and 3 more (University of Washington, Phylo, Genentech)</b> · 27 April 2026 · <a href="https://github.com/XinmingTu/BenchGuard" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">Five AI models together found 20 of the 24 faults that human experts had fixed in a biology benchmark; the best single model found 13.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>3</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>An audit of science benchmarks for tasks that contradict themselves.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>A test for an AI agent has four parts: the instructions, a model answer, a checker and a machine to run on. Each can look fine alone and still contradict another. The person who wrote all four often can't see it, because they know what they meant.</p>
+<p>BenchGuard gives all four parts to an AI in a single prompt and asks where they disagree. The authors tried it with five models on two science benchmarks that people had already reviewed. In one case the reference answer silently drops two samples the instructions never mention. All five models caught it; the expert review hadn't noted it.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>On BIXBench, 50 tasks had been revised by independent experts, who fixed 24 faults in 17 of them. The five models together matched 20 exactly and 23 at least partly. Opus 4.6 alone matched 13 (Table 3).</li>
+<li>On ScienceAgentBench, the original authors confirmed 12 faults the tool had surfaced (Section 5.1).</li>
+<li>All five models over 50 tasks cost $14.38. The cheapest, Gemini 3.0 Flash, cost $0.53 and matched 11 of 24 exactly, 23 at least partly (Table 3).</li>
+<li>The five models produced 383 raw findings. Of the 272 that matched no expert fix, 24 looked serious, and those came down to five distinct problems. Sorting them took under an hour (Appendix J.2).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My judgement: the weakest point is size. The one fair test is 24 faults in one benchmark, and 21 of those are the same kind, unclear instructions. Twenty of 24 is a wide-open estimate.</p>
+<p>The 12 ScienceAgentBench faults were found by the tool itself, so &quot;recovering&quot; 92% of them says little about what it misses. The authors say this plainly. An AI judge decided what counted as a match, and exact recall drops to 17 of 24 with a different judge. One model that found 45.8% in the main run got 66.7% with extra context, while another got worse, which suggests a lot of noise. Two authors work at Phylo, which published the expert-revised set.</p>
+<p>Good: exact matches were checked by hand, misses and false leads are counted openly, and benchmark owners acted on the results.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>The simplest audit to copy: one prompt, four files, one question, &quot;where do these disagree?&quot; Run two or three different model families, since each finds different faults.</p>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="012-swe-bench-pro-verified-a-reliable.html"><i>Better scored</i>SWE-Bench Pro Verified: A Reliable Benchmark for Software Engineering Agents</a><a class="n" href="083-auditing-sabotage-bench-a-benchmark-for.html"><i>Next</i>Auditing Sabotage Bench: A Benchmark for Detecting and Fixing Research Sabotage in ML Codebases</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

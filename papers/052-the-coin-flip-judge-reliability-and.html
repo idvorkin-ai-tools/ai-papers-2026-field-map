@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Coin Flip Judge? Reliability and Bias in LLM-as-a-Judge Evaluation · AI papers 2026</title>
+<meta name="description" content="Two small OpenAI judges asked the same 29 questions 50 times each strayed from their own usual verdict 13.6% of the time on average, and 56% on the worst question." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 052</span><span class="mono">Evaluation</span></div>
+<h1>The Coin Flip Judge? Reliability and Bias in LLM-as-a-Judge Evaluation</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2606.13685" target="_blank" rel="noopener">Read the paper <span>arXiv 2606.13685 &#8599;</span></a></p>
+<p class="who"><b>Abel Yagubyan (independent researcher)</b> · 23 April 2026 · <a href="https://github.com/Abelo9996/llm-judge-consistency" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">Two small OpenAI judges asked the same 29 questions 50 times each strayed from their own usual verdict 13.6% of the time on average, and 56% on the worst question.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>3</b></span><span class="sc"><i>Evidence</i> <b>2</b></span><span class="sc"><i>Usefulness</i> <b>3</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>How often a judge disagrees with itself.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>If you ask an AI judge the same question twice, do you get the same answer? The author asked two small, older OpenAI models to pick the better of two answers, 50 times per question, on 29 questions.</p>
+<p>About half the questions were steady. The rest wobbled, mostly coding, writing and reasoning. The two answers were deliberately close in quality, so this is a hard test for a judge.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>Average share of verdicts against the judge's own majority: 13.3% and 13.9% for the two judges. The medians were only 4% and 6%, so a few questions drive the average (Table 1).</li>
+<li>With randomness turned down to zero, this fell to 2.8% and 7.9% (Table 4).</li>
+<li>The two judges agreed with each other on 22 of 29 questions (Section 5.6).</li>
+<li>Changing the wording of the judge's instructions changed the majority in 5 of 20 cases (Table 5).</li>
+<li>On average, 11 votes matched the 50-vote answer 95% of the time. The 15 wobbly questions didn't reach 95% even with 50 (Table 6).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: the weakest point is the position-bias claim, which I would not repeat. The method says the order was shuffled on every trial, yet the paper counts &quot;A won&quot; as &quot;the first answer won&quot;. If the order was shuffled, A winning 21 of 29 may just mean the judge preferred that answer. A came from GPT-4o-mini, the same model as that judge. The author mentions this as a possible confusion but keeps the claim.</p>
+<p>Shuffling also means the wobble mixes two things: true randomness and reaction to order. So &quot;identical re-runs&quot; isn't quite right.</p>
+<p>The paper calls minority verdicts &quot;incorrect&quot;, but there is no answer key; the yardstick is the judge's own majority. With 29 questions and two models from one maker, the &quot;11 votes&quot; rule won't carry over. Open data and a frank limits section help. I scored evidence 2, not 3.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Turn randomness down, swap the order on purpose, and spend extra votes only on close calls. Repeats make a judge steadier, not more right.</p>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="128-an-emergent-mirage-is-emergent-misalignment.html"><i>Better scored</i>An Emergent Mirage: Is Emergent Misalignment and Realignment Indeed a Robust Phenomenon?</a><a class="n" href="056-agent-as-a-judge.html"><i>Next</i>A Survey on Agent-as-a-Judge</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

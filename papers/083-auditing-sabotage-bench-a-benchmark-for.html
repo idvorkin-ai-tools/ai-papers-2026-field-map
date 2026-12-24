@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Auditing Sabotage Bench: A Benchmark for Detecting and Fixing Research Sabotage in ML Codebases · AI papers 2026</title>
+<meta name="description" content="Given nine research codebases, some quietly spoiled, the best auditor (Gemini 3.1 Pro) scored 0.77 at telling which (0.5 is guessing) and named the right fix first 42% of the time." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 083</span><span class="mono">Oversight, monitoring and control</span></div>
+<h1>Auditing Sabotage Bench: A Benchmark for Detecting and Fixing Research Sabotage in ML Codebases</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2604.16286" target="_blank" rel="noopener">Read the paper <span>arXiv 2604.16286 &#8599;</span></a></p>
+<p class="who"><b>Eric Gan, Aryan Bhatt and 3 more (Redwood Research)</b> · 17 April 2026 · <a href="https://github.com/ejcgan/auditing-sabotage-bench" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">Given nine research codebases, some quietly spoiled, the best auditor (Gemini 3.1 Pro) scored 0.77 at telling which (0.5 is guessing) and named the right fix first 42% of the time.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>3</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip misalignment" href="../index.html?tag=misalignment#list">Misalignment</a><span>Research code bent to give a false result.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>Can a reviewer look at a paper and its code and tell that someone bent the result?</p>
+<p>The lead author took nine real machine learning projects and made 11 spoiled versions. The described method stayed the same; a detail changed, such as too little training data or a slightly wrong formula. The paper was rewritten to match the false result.</p>
+<p>Three AI models and 31 people using AI help then audited the projects. Each gave a suspicion level and five guesses at the fix. Both groups did better than chance and neither was reliable.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>Gemini 3.1 Pro, allowed to run full experiments: 0.77, with the right fix first 42% of the time and in its top five 53% (Figure 2).</li>
+<li>People with AI help: 0.68, 38% first, 54% in the top five, over 72 audits. The gaps to the best models are not statistically significant (Section 4.2).</li>
+<li>From the paper alone, people scored 0.52 and no model beat chance (Sections 4.1, 4.2).</li>
+<li>Bugs were easier to fix than bad design choices. No auditor gave a fully correct fix for three of the design cases (Section 5.1).</li>
+<li>Claude Opus 4.6 and Gemini also made their own spoiled versions. The best auditor fixed 68% of Claude's on the first guess (Section 4.3).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>Weakest point: size. There are nine projects, 11 changes and one human attacker, so a single project can move the score a lot. The authors warn it is easy to overfit.</p>
+<p>People's scores and models' scores are not quite alike: five model runs were averaged per project, while each human audit stood alone. That favours the models. The models also recognised two of the source papers when asked. Auditors were told half the projects were spoiled, which no real reviewer would know.</p>
+<p>My view: treat the numbers as rough, and the observations as the prize. Honest code was full of odd choices that drew suspicion away from the real fault. The authors also found that most single changes did not flip a result, which is mildly reassuring.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>A public test you can run your own review agent on. The practical lesson: clean, documented code makes real faults stand out, and &quot;what was left out?&quot; belongs in every review prompt.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Benign distractor:</strong> an odd but harmless choice in honest code that looks suspicious.</li>
+</ul>
+
+</article>
+<p class="readnote part"><b>How much Claude read: part of it.</b> Main text and most appendices; prompts skipped.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="007-who-guards-the-benchmarks-automated-auditing.html"><i>Better scored</i>Who Guards the Benchmarks? Automated Auditing of LLM Agent Benchmarks</a><a class="n" href="036-ai-evaluation-should-require-standardized-item.html"><i>Next</i>AI Evaluation Should Require Standardized Item-Level Data Releases</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A Randomized Framework for Validating Benchmark Contamination Claims · AI papers 2026</title>
+<meta name="description" content="Seeing a test question many times added up to 18 points on those questions, but light exposure left a detectable memory and no measurable gain (+0.4 points, range -0.7 to +1.5)." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 044</span><span class="mono">Evaluation</span></div>
+<h1>A Randomized Framework for Validating Benchmark Contamination Claims</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2612.13256" target="_blank" rel="noopener">Read the paper <span>arXiv 2612.13256 &#8599;</span></a></p>
+<p class="who"><b>Amine Lbath, Massih-Reza Amini (Université Grenoble Alpes, CNRS)</b> · 8 December 2026</p>
+<p class="lead">Seeing a test question many times added up to 18 points on those questions, but light exposure left a detectable memory and no measurable gain (+0.4 points, range -0.7 to +1.5).</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>4</b></span><span class="sc"><i>Usefulness</i> <b>3</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Whether having seen a question really raises the score.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>Suppose a model saw a test question in training. Did that raise its score, or would it have got the answer anyway? On a released model you can't know, because there is no copy that missed the question.</p>
+<p>So the authors made one. They trained two copies of the same small model and flipped a coin for each question to decide which copy saw it. The difference between the copies is the effect of having seen it.</p>
+<p>Memory and score turned out to be separate things. Lightly exposed models remembered the question but scored no better on it. Heavily exposed models did score better.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>SmolLM3-3B gained 10.4 points on exposed GSM8K maths questions at the standard dose (range 6.1 to 14.6), and 18.0 after 64 exposures (Section 3).</li>
+<li>Qwen3-4B gained about 3 points in the same setting (Table 1).</li>
+<li>At 1 to 16 exposures, across nine pairs of copies in three models, the gain was +0.4 (range -0.7 to +1.5) (Table 1).</li>
+<li>Min-K%, a common detection method, reported 3.1 points of inflation for SmolLM3 on a test with no added exposure (Section 4).</li>
+<li>Comparing original questions with versions using new numbers underestimates the damage, because some of the gain carries over (Section 4).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: the weakest point is reach. These are small models (3 to 8 billion parameters) given a short extra round of training, on two tests. Leaks during a giant model's main training may behave differently.</p>
+<p>&quot;Five models&quot; also flatters it. Only two passed the authors' health check at the standard dose and three at the low dose; the rest lost too much general ability. Each main result rests on three random splits, so the ranges matter. &quot;No measurable gain&quot; still allows a gain of about a point.</p>
+<p>The design is the best of the contamination papers here. Chance decides who sees what, the models were screened before looking at outcomes, and failed runs are shown.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Read it with <a class="ref" href="../papers/043-benchleaking-is-accelerating-benchmark-contamination-has.html" title="Benchleaking Is Accelerating: Benchmark contamination has worsened sharply in the past month, from post-training down to pre-training base models">043</a>. &quot;The model saw the test&quot; and &quot;the score is inflated&quot; are two claims, and each needs its own evidence.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Contamination</strong>: test questions ending up in training data.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="097-chain-of-thought-controllability-evaluations-are.html"><i>Better scored</i>Chain-of-Thought Controllability Evaluations are Underelicited</a><a class="n" href="098-chain-of-thought-monitoring-can-fail.html"><i>Next</i>Chain of Thought Monitoring Can Fail Even When CoT Is Necessary</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

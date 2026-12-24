@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Separating signal from noise in coding evaluations · AI papers 2026</title>
+<meta name="description" content="OpenAI found about 30% of SWE-Bench Pro&#x27;s 731 public tasks broken (200 by AI-assisted review, 249 by human engineers) and withdrew its advice to use it." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 011</span><span class="mono">Evaluation</span></div>
+<h1>Separating signal from noise in coding evaluations</h1>
+<p class="go"><a class="btn" href="https://openai.com/index/separating-signal-from-noise-coding-evaluations/" target="_blank" rel="noopener">Read the paper <span>openai.com &#8599;</span></a></p>
+<p class="who"><b>OpenAI (no individual authors named)</b> · 8 July 2026</p>
+<p class="lead">OpenAI found about 30% of SWE-Bench Pro&#x27;s 731 public tasks broken (200 by AI-assisted review, 249 by human engineers) and withdrew its advice to use it.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>5</b></span><span class="sc"><i>Evidence</i> <b>4</b></span><span class="sc"><i>Usefulness</i> <b>5</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>About a third of a coding test&#x27;s tasks can&#x27;t be graded fairly.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>In February OpenAI told everyone to switch to SWE-Bench Pro. In July it took that back.</p>
+<p>Scores on the new benchmark had shot from 23.3% to 80.3% in eight months, so it ran the same kind of audit. A filter read the tasks, the tests and the models' attempts, and flagged 286 of 731 tasks as suspicious. Those went down two paths. In one, AI agents dug into the code and a researcher made the final call. In the other, five experienced engineers judged each task.</p>
+<p>Both paths found that a large share of tasks can't be graded fairly.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>The AI-assisted path called 200 tasks broken (27.4%). The human path said 249 (34.1%).</li>
+<li>There are four kinds of fault: tests that insist on unstated details, prompts that leave out what the tests need, tests too thin to catch half-done work, and prompts that point the wrong way.</li>
+<li>One task's prompt shows an output line starting with one space. The hidden test wants two. Follow the instructions and you fail.</li>
+<li>People chose &quot;tests too thin&quot; as the main fault for 9.4% of the benchmark; the AI path chose it for 4.1%.</li>
+<li>On the kinds of fault the AI path flagged, people's judgements overlapped in 74% of cases.</li>
+</ul>
+<p>(All from the main text.)</p>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My judgement: the weakest point is that nobody reviewed the 445 tasks the filter passed. If it missed faults, 30% is too low. The reviewers also saw the AI's analysis after forming a first view, so the two paths aren't fully independent. No task list is given, so outsiders can't check.</p>
+<p>&quot;Broken&quot; also depends on who is judging. An automated audit (<a class="ref" href="../papers/006-automated-benchmark-auditing-for-ai-agents.html" title="Automated Benchmark Auditing for AI Agents and Large Language Models">006</a>) called only 85 of these 731 tasks majorly flawed, and a repair team (<a class="ref" href="../papers/012-swe-bench-pro-verified-a-reliable.html" title="SWE-Bench Pro Verified: A Reliable Benchmark for Software Engineering Agents">012</a>) found 102 worth changing. I'd say &quot;somewhere between an eighth and a third&quot;.</p>
+<p>It doesn't say what scores look like with the bad tasks removed, which is the figure most readers want.</p>
+<p>Good: two methods, both numbers shown, five reviewers per task, and a plain retraction.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Use the four faults as a checklist for any task you write. The thin-test one matters most, because people caught it about twice as often as the AI did.</p>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> One failure-mode example was in the saved page; others may be hidden behind tabs.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="138-value-leakage-an-llms-answers-are.html"><i>Better scored</i>Value Leakage: An LLM&#x27;s Answers Are Silently Shaped by Its Own Values</a><a class="n" href="081-coding-with-the-enemy-can-human.html"><i>Next</i>Coding with the Enemy: Can Human Developers Detect AI Agent Sabotage?</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

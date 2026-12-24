@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Judge Can Debias Itself: Awareness and Self-Debiasing for Reliable LLM-as-a-Judge · AI papers 2026</title>
+<meta name="description" content="Asking an AI judge to review its own verdict for a named bias helped in 20 of 21 tests, by up to 15 points, but the tests never check for over-correction." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 060</span><span class="mono">Evaluation</span></div>
+<h1>The Judge Can Debias Itself: Awareness and Self-Debiasing for Reliable LLM-as-a-Judge</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2610.24320" target="_blank" rel="noopener">Read the paper <span>arXiv 2610.24320 &#8599;</span></a></p>
+<p class="who"><b>Youbing Yin, Jingyu Wu and others (Capital One)</b> · 16 October 2026</p>
+<p class="lead">Asking an AI judge to review its own verdict for a named bias helped in 20 of 21 tests, by up to 15 points, but the tests never check for over-correction.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>3</b></span><span class="sc"><i>Evidence</i> <b>2</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Whether a judge can catch its own bias.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>An AI judge that compares two answers can be swayed by things that don't matter: which came first, which is longer, which cites a study. One known fix is to train a second model to spot this. The authors ask whether the judge can do it alone.</p>
+<p>They try two prompts. The first warns the judge about the bias before it decides. The second lets it decide, asks it to look for bias in that decision, then asks again. They test seven biases on Claude Opus 4.6, gpt-oss-120b and Gemma 4 26B, with 500 items per bias.</p>
+<p>Both prompts mostly help. The second look helps more widely. The early warning is far better against fake citations.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>The second look beat the plain prompt in 20 of 21 model and bias pairs. The exception is gpt-oss-120b on answer order, 0.800 to 0.782 (Table 1).</li>
+<li>The largest gain was Gemma on long-winded answers, 0.764 to 0.916 (Table 1).</li>
+<li>On fake citations the warning took Gemma from 0.510 to 0.748 and Opus from 0.788 to 0.906 (Table 1).</li>
+<li>Of 106 citation cases Opus first got wrong, the second look fixed 28 (26.4%) and the warning 62 (58.5%). The critic often saw that the citation was fake and still called the verdict unbiased (Section 4.2).</li>
+<li>With Opus, a critic that wasn't told which bias to look for did about as well on some biases, but gained less on length (0.948 against 0.986) and citations (0.808 against 0.844) (Table 3).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: the weakest point is the design of the three new tests. The wrong answer always gets the citations, confidence or formatting, and the right one is always made plain or hesitant. A judge that simply learned &quot;pick the plain one&quot; would score perfectly. The paper has no test where the well-cited answer is right, so I can't tell less bias from bias the other way.</p>
+<p>There are no error bars, and many gains are one or two points on 500 items. All tasks have a clear right answer, so nothing here covers taste or code quality. The check that a judge isn't just loyal to its own verdict is good: changing whose verdict it was moved scores by at most 0.8 points (Table 2).</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Add a warning line to any judge prompt where the bias is predictable. Then test it on cases where the fancy answer is the right one, which this paper didn't do.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Self-debiasing:</strong> the judge critiques its first verdict, then judges again.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="116-introspection-adapters-training-llms-to-report.html"><i>Better scored</i>Introspection Adapters: Training LLMs to Report Their Learned Behaviors</a><a class="n" href="046-the-wording-effect-quantifying-two-way.html"><i>Next</i>The Wording Effect: Quantifying Two-Way Drift in LLM Benchmark Performance</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

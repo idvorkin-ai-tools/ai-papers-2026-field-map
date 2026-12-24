@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety · AI papers 2026</title>
+<meta name="description" content="A 27-author survey says the idea that understanding models makes them safer is &quot;largely untested&quot;, and lists why the main tools can mislead." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 117</span><span class="mono">Interpretability</span></div>
+<h1>Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2611.08438" target="_blank" rel="noopener">Read the paper <span>arXiv 2611.08438 &#8599;</span></a></p>
+<p class="who"><b>Fazl Barez, Tung-Yu Wu and 25 more (Oxford, Martian, MIT, Mila, EleutherAI and others)</b> · 5 November 2026 · <a href="https://github.com/TSGLAB/Interpretability_Survey_Safety" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">A 27-author survey says the idea that understanding models makes them safer is &quot;largely untested&quot;, and lists why the main tools can mislead.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip misalignment" href="../index.html?tag=misalignment#list">Misalignment</a><span>Whether looking inside models makes them safer.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>Mechanistic interpretability means opening up a neural network to see how it reaches an answer. Many people hope this will make AI safe. This long survey asks whether it does.</p>
+<p>It walks through the main tools: ways to split a model's activity into named &quot;features&quot;, ways to trace the path from input to answer, and ways to push a model's behaviour from inside. For each it says what the method can show and where it breaks. It ends by sorting the field into six camps and listing open problems.</p>
+<p>The verdict is modest. These tools belong beside ordinary testing, not in place of it.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>The belief that understanding directly brings safety is, in the authors' words, &quot;in fact largely untested&quot; (Section 1.1).</li>
+<li>Train the popular feature-finding tool twice with different random seeds, and often fewer than 50% of its features match (Section 6.5.4).</li>
+<li>A readable stand-in for a small model gave the same top answer on only about 50% of prompts (Section 6.6.2).</li>
+<li>Plain prompting often beats tools that reach inside for controlling behaviour (Section 13.1.1).</li>
+<li>Building one such stand-in set for a 9-billion-parameter model took about 3,844 GPU-hours (Section 6.6.2).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: as a map, good; as evidence, second-hand. It measures nothing itself, and I saw no stated method for choosing papers, so gaps would be hard to spot. The authors mostly work in this field, though they give real room to its failures, including false confidence and money better spent elsewhere.</p>
+<p>Its own five-part test for interpretability claims is a proposal. The authors say its cut-offs may be arbitrary and the full version costly. It is not tried out on real tools in the parts I read. A useful touch: citations are coloured by whether the source was peer reviewed.</p>
+<p>I read the framing, limits and safety chapters, not every technical one.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>The best starting point for learning interpretability, with worked notebooks. Its warning travels well to evals: say what you did not look at. &quot;No problem found in the part we checked&quot; is not &quot;no problem&quot;.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Sparse autoencoder:</strong> a tool that splits a model's activity into many separate features.</li>
+<li><strong>Steering vector:</strong> a push added inside the model to change what it does.</li>
+</ul>
+
+</article>
+<p class="readnote part"><b>How much Claude read: part of it.</b> Read sections 1 to 4, 6.4 to 6.5, 7.5, 12 to 15; searched but did not read the technical chapters 5, 6 rest, 7 rest, 8 to 11.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="043-benchleaking-is-accelerating-benchmark-contamination-has.html"><i>Better scored</i>Benchleaking Is Accelerating: Benchmark contamination has worsened sharply in the past month, from post-training down to pre-training base models</a><a class="n" href="151-eval-production-behavior-gaps-in-agent.html"><i>Next</i>Eval-production behavior gaps in agent safety and the role of eval-awareness</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agent Evaluation Reliability: More Tasks Won&#x27;t (Always) Fix An Agent Leaderboard · AI papers 2026</title>
+<meta name="description" content="Leaderboards can rank a model together with its harness well, but rank the bare model poorly, and adding tasks barely helps; trying more harnesses and more kinds of test does." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 020</span><span class="mono">Evaluation</span></div>
+<h1>Agent Evaluation Reliability: More Tasks Won&#x27;t (Always) Fix An Agent Leaderboard</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2610.00651" target="_blank" rel="noopener">Read the paper <span>arXiv 2610.00651 &#8599;</span></a></p>
+<p class="who"><b>Michael Hardy, Ruhana Azam, Anka Reuel, Mykel Kochenderfer, Sanmi Koyejo (Stanford, University of Illinois)</b> · 30 September 2026 · <a href="https://github.com/hardy-education/scaffold_eval" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">Leaderboards can rank a model together with its harness well, but rank the bare model poorly, and adding tasks barely helps; trying more harnesses and more kinds of test does.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>4</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Whether a leaderboard ranks the model or the program around it.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>An agent's score mixes two things: the model, and the software around it that hands it tools (the <span class="term" data-term="harness">harness</span>, or scaffold). If you want to know which model is better, the harness is noise. If you are choosing a finished product, it is part of what you are buying.</p>
+<p>The authors took 29,923 runs from a public leaderboard: nine tests, 54 models (settings counted separately) and 13 harnesses. With a method from school testing, they split the score differences into model, harness, task and leftovers. Then they asked how steady the ranking would be with more of each. A smaller second collection backs up one of the results.</p>
+<h2 id="what-they-found">What they found</h2>
+<p>Reliability here runs from 0 (the ranking is noise) to 1 (it would repeat).</p>
+<ul>
+<li>Model plus harness: 0.935 to 0.994. Model alone: 0.148 to 0.841, depending on the test (Table 16).</li>
+<li>Endless extra tasks would add at most 0.097. On one web test, 0.148 becomes 0.153 (Table 16).</li>
+<li>Swapping the harness can reorder the models. Agreement between harnesses runs from 0.151 to 0.852 (Section 5.2).</li>
+<li>Spreading the same number of tasks over nine tests rather than one lifts reliability from about 0.44 to 0.75 (Section 5.4).</li>
+<li>With 15 tasks per test, the ranking matched the full one at 0.93, for 82% less money. The top model was the same 83% of the time (Table 19).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My judgement: the weakest point is harness coverage, the very thing the paper is about. Each test has only two or three harnesses, and 11 of the 13 appear on a single test. So the harness estimates are loose: the 0.151 has a range of 0.004 to 0.577.</p>
+<p>The 0.44 to 0.75 gain is a projection from the fitted model, not a rerun. One test, CORE-Bench Hard, carries much of the signal. The adjusted ranking agreed better than plain averages with four outside tests, but three of those share only six or seven models, and the authors say no single gain is conclusive.</p>
+<p>A low score doesn't mean a bad test. It can mean the models are close.</p>
+<p>Good: open data and code, five estimation methods compared, many leave-one-out checks, and limits stated plainly.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Decide first whether you are comparing models or whole setups. For setups, one harness is fine. For models, spend the next dollar on a second harness and a different kind of task, not on 100 more of the same.</p>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> Text and tables; charts not visible.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="038-on-the-estimation-and-validity-of.html"><i>Better scored</i>On the estimation and validity of AI time horizons: a statistical look at the METR plot</a><a class="n" href="076-safety-monitors-mostly-catch-what-the.html"><i>Next</i>Safety Monitors Mostly Catch What the Model Already Refuses</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

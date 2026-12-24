@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shared SFT Lessons Across Alignment, Model Organisms, and Toy Models · AI papers 2026</title>
+<meta name="description" content="Adding one sentence of reason to training examples took a habit&#x27;s transfer to new subjects from 10.3% to 94.5%, but a meaningless filler sentence already got 62.5%." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 132</span><span class="mono">Alignment training</span></div>
+<h1>Shared SFT Lessons Across Alignment, Model Organisms, and Toy Models</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2607.26173" target="_blank" rel="noopener">Read the paper <span>arXiv 2607.26173 &#8599;</span></a></p>
+<p class="who"><b>Anton de la Fuente, Arthur Conmy</b> · 28 July 2026</p>
+<p class="lead">Adding one sentence of reason to training examples took a habit&#x27;s transfer to new subjects from 10.3% to 94.5%, but a meaningless filler sentence already got 62.5%.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>3</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>3</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip misalignment" href="../index.html?tag=misalignment#list">Misalignment</a><span>Teaching a behaviour by giving the reason, and how it washes out.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>Three research communities all teach models things by fine-tuning, and rarely test each other's tricks. This paper takes one lesson from each and tries it in another setting.</p>
+<p>The first lesson, from alignment work: train on the reason for a behaviour, not only examples. The toy version is putting answers in a box. Trained on boxed maths answers alone, a model boxes maths answers. Add the line &quot;I always put my final answer in a box&quot; and it boxes everything.</p>
+<p>The second: training on another model's writing damages the student's ability, and mixing in the student's own writing fixes most of that. The third: a behaviour installed by fine-tuning can be washed out by later ordinary training while ability recovers.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>Boxing transfer to non-maths questions: 10.3% from examples alone, 94.5% with the reason, over three seeds. Masking the loss on the answer itself still gave 97.4%. (Figure 2)</li>
+<li>A filler sentence that never mentions boxing gave 62.5%, and other fillers 21.5% to 62.5%. They say plainly they cannot explain this. (Figure 2, Table 2)</li>
+<li>Training on a teacher's rewrites cut a knowledge benchmark more than the student's own rewrites, while giving a stronger behaviour: a real trade-off. A weaker teacher close to the student preserved ability as well as the student did. (Figures 4 and 5)</li>
+<li>Mixing the student's own benign data in from the start recovered most of the lost ability while keeping the behaviour. Adding it afterwards recovered ability but eroded the behaviour. (Figure 6)</li>
+<li>Under later ordinary training, the fine-tuned-only checkpoint lost 88% of its installed behaviour at worst, against 39% for the midtrained one. Single seed. (Figure 7)</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My judgement: the weakest point is the filler-sentence control, which quietly undercuts the headline. If a sentence about trying hard recovers two thirds of the transfer, most of what &quot;teaching the reason&quot; buys may be the shape of the response, not its content.</p>
+<p>Two authors, 4B models for the toy work, three seeds, and the washout comparison is one seed, which they flag. Ability is measured almost entirely by one benchmark, and they note they never tested it on prompts close to the trained behaviour, which is where damage would hide.</p>
+<p>Good: unusually careful about what each control does and does not isolate, and their limitations section volunteers that none of the three results was very surprising.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Only loosely relevant. &quot;State the policy, do not only show examples&quot; is a decent rule for agent instructions too, with the caveat above about how much the content really matters.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>SFT:</strong> fine-tuning a model on example answers.</li>
+<li><strong>On-model data:</strong> training text the student model wrote itself.</li>
+<li><strong>Wash-out:</strong> later ordinary training quietly erasing an installed behaviour.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> Main text; appendices skimmed.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="107-how-robust-are-activation-probes-for.html"><i>Better scored</i>How Robust Are Activation Probes for LLM Monitors? Deployment Shifts and Adaptive Evasion</a><a class="n" href="140-rethinking-psychometric-evaluation-of-llms-when.html"><i>Next</i>Rethinking Psychometric Evaluation of LLMs: When and Why Self-Reports Predict Behavior</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

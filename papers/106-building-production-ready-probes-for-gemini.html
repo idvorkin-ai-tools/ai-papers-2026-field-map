@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Building Production-Ready Probes For Gemini · AI papers 2026</title>
+<meta name="description" content="A tiny detector on Gemini&#x27;s inner signals, passing only its unsure 8% of cases to a full model, beat either alone on hacking requests, but missed 42% of attacks rewritten as stories." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 106</span><span class="mono">Oversight, monitoring and control</span></div>
+<h1>Building Production-Ready Probes For Gemini</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2601.11516" target="_blank" rel="noopener">Read the paper <span>arXiv 2601.11516 &#8599;</span></a></p>
+<p class="who"><b>János Kramár, Joshua Engels and others (Google DeepMind)</b> · 16 January 2026</p>
+<p class="lead">A tiny detector on Gemini&#x27;s inner signals, passing only its unsure 8% of cases to a full model, beat either alone on hacking requests, but missed 42% of attacks rewritten as stories.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip misuse" href="../index.html?tag=misuse#list">Misuse</a><span>A cheap detector for requests to help with cyber attacks.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>Google wants to spot people asking Gemini for help with cyber attacks. Asking a second model to check every message is accurate but expensive. A cheaper way is a probe: a small classifier that reads signals Gemini already computes.</p>
+<p>Probes trained on short messages broke badly on very long ones. The fix was to change how the probe combines its readings, so one bad passage isn't averaged away in a million harmless words.</p>
+<p>The team then chained the two. The probe settles clear cases and sends doubtful ones to the full model. Google says the work informed probes now running in Gemini.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>On long attacks, a standard attention probe missed 87.88%. The selected new design missed 3.03% (Table 3).</li>
+<li>Combined weighted error was 2.64% for the selected probe, 2.04% for Gemini 2.5 Flash and 2.21% for Pro (Table 3).</li>
+<li>Using Flash on about 8% of cases beat both, at roughly one-fiftieth of Flash's cost (Figures 1 and 5).</li>
+<li>On attacks rewritten as stories, the selected probe missed 42.46%, Flash 20.65% and Pro 33.87% (Table 3).</li>
+<li>Training on long inputs directly also worked, but cost 22 times more (Section 5.1.2).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My judgement: useful engineering, with claims that run ahead of the table.</p>
+<p>The weakest point is the &quot;better than language models&quot; line. Figure 1's caption and Section 5.1 say probes beat the models. Table 3 shows Flash and Pro with lower error than every probe. Only the combination wins, and the authors warn that most error bars overlap.</p>
+<p>The single score depends on chosen weights: false alarms on ordinary traffic count ten times as much as missed attacks. The main text says 8% of cases go to the bigger model, while Appendix E says about 3%. The data is private, much of it is synthetic, and some test groups are small. Only requests are checked, not the model's replies.</p>
+<p>Good: nine separate tests, 100 training runs per design, a second check on public data, and a plain statement that determined attackers still get through.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Copy the two-stage pattern. Let a cheap check handle clear cases and spend the expensive judge on the doubtful middle. Tune the two cut-offs on your own data.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Probe:</strong> a small classifier trained on a model's inner signals.</li>
+<li><strong>Cascade:</strong> a cheap check first, an expensive one only when needed.</li>
+</ul>
+
+</article>
+<p class="readnote part"><b>How much Claude read: part of it.</b> All but the last appendices on red teaming, infrastructure and metric weights.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="059-a-coin-flip-for-safety-llm.html"><i>Better scored</i>A Coin Flip for Safety: LLM Judges Fail to Reliably Measure Adversarial Robustness</a><a class="n" href="152-building-strong-safety-evaluations.html"><i>Next</i>Building strong safety evaluations</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Why SWE-bench Verified no longer measures frontier coding capabilities · AI papers 2026</title>
+<meta name="description" content="Of 138 SWE-bench Verified problems that a strong model kept failing, 59.4% had faulty tests or descriptions, and all three models probed could recite some of the answers." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 010</span><span class="mono">Evaluation</span></div>
+<h1>Why SWE-bench Verified no longer measures frontier coding capabilities</h1>
+<p class="go"><a class="btn" href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/" target="_blank" rel="noopener">Read the paper <span>openai.com &#8599;</span></a></p>
+<p class="who"><b>OpenAI (no individual authors named)</b> · 23 February 2026</p>
+<p class="lead">Of 138 SWE-bench Verified problems that a strong model kept failing, 59.4% had faulty tests or descriptions, and all three models probed could recite some of the answers.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Why a famous coding test stopped being trustworthy.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>SWE-bench Verified was the standard score for AI coding for about 18 months. It holds 500 old bug fixes from open-source Python projects. OpenAI helped make it, by having engineers screen out bad problems. Here it explains why it is dropping it.</p>
+<p>Progress had stalled near 80%. OpenAI asked whether the models were stuck or the test was. It took the 138 problems that its o3 model didn't solve reliably in 64 tries, and had at least six engineers look at each. Separately, it had GPT-5 question three rival models to see if they had memorised the problems.</p>
+<p>Both checks came back bad. Many tests reject correct code, and the models have seen the exam.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>59.4% of the 138 had material faults. 35.5% had tests that demand details nobody mentioned, 18.8% tested for extra features, and 5.1% had other problems.</li>
+<li>One example: the test imports a function called <code>get_annotation</code>, a name that appears nowhere in the task. Correct fixes crash on import.</li>
+<li>GPT-5.2, Claude Opus 4.5 and Gemini 3 Flash each reproduced an exact fix or problem text for certain tasks. Gemini did so from the task ID alone.</li>
+<li>GPT-5.2 solved 31 tasks the team had judged almost impossible without inside knowledge.</li>
+<li>The best public score moved only from 74.9% to 80.9% in six months.</li>
+</ul>
+<p>(All from the main text, which has no numbered tables.)</p>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My judgement: the weakest point is the missing memorisation count. We're shown three vivid examples but never told how many of the 500 tasks were recited, by which model. &quot;All models have seen some&quot; is supported; &quot;scores now mostly reflect exposure&quot; is argued, not measured.</p>
+<p>The 59.4% is easy to misquote. It covers the hardest 27.6% of tasks. That is about 82 bad problems, or at least 16% of the whole set, with the rest unchecked.</p>
+<p>OpenAI also chose the moment and the replacement. Its advice to move to SWE-Bench Pro lasted under five months (see <a class="ref" href="../papers/011-separating-signal-from-noise-in-coding.html" title="Separating signal from noise in coding evaluations">011</a>).</p>
+<p>Good: six or more reviewers per problem plus a second team is far more human checking than most audits get, and it is criticising its own work.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>A good story for a post on how benchmarks die. The practical rule: when an agent keeps failing one test, read the test first.</p>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="096-reasoning-models-struggle-to-control-their.html"><i>Better scored</i>Reasoning Models Struggle to Control their Chains of Thought</a><a class="n" href="059-a-coin-flip-for-safety-llm.html"><i>Next</i>A Coin Flip for Safety: LLM Judges Fail to Reliably Measure Adversarial Robustness</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

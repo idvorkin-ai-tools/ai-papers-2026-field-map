@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quantifying infrastructure noise in agentic coding evals · AI papers 2026</title>
+<meta name="description" content="The same Claude model scored 6 points higher on Terminal-Bench 2.0 with uncapped memory and CPU than with strict limits." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 004</span><span class="mono">Evaluation</span></div>
+<h1>Quantifying infrastructure noise in agentic coding evals</h1>
+<p class="go"><a class="btn" href="https://www.anthropic.com/research/infrastructure-noise" target="_blank" rel="noopener">Read the paper <span>anthropic.com &#8599;</span></a></p>
+<p class="who"><b>Gian Segato (Anthropic engineering)</b> · 5 February 2026</p>
+<p class="lead">The same Claude model scored 6 points higher on Terminal-Bench 2.0 with uncapped memory and CPU than with strict limits.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>5</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Machine size alone moves a coding score by six points.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>When an AI agent takes a coding test, it works on a real machine: it installs packages, runs tests, uses memory. So the size of the machine is part of the test. Anthropic noticed its scores didn't match the public leaderboard, and found that its system killed any container the instant it went over its memory allowance.</p>
+<p>They reran Terminal-Bench 2.0 under six resource settings, from strict to unlimited, holding the model, the agent program and the tasks fixed.</p>
+<p>Two things happened. Up to about three times the stated allowance, extra room mostly stopped pointless crashes and the score barely moved. Past that, the agent began solving tasks it couldn't solve before, because it could afford heavy tools. The test had become easier.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>Uncapped scored 6 points above strict (p &lt; 0.01).</li>
+<li>Infrastructure failures fell from 5.8% under strict limits to 2.1% at three times the limit, and 0.5% uncapped.</li>
+<li>From one to three times the limit, scores stayed within noise (p = 0.40). From there to uncapped, they rose almost 4 points while failures fell only 1.6.</li>
+<li>On SWE-bench (227 problems, 10 runs each), five times the memory added 1.54 points.</li>
+<li>Pass rates also seemed to shift with time of day. This is an anecdote, not a measurement.</li>
+</ul>
+<p>(All from the main text; the post has no numbered sections or tables.)</p>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My judgement: the weakest point is what's missing. The post doesn't name the model, the number of runs per setting or the raw scores on Terminal-Bench, and releases no data. &quot;p &lt; 0.01&quot; can't be checked. It doesn't say how it treats several tries at the same task, which matters for that test. I scored evidence 3.</p>
+<p>The other claims are softer still. It says the pattern repeats on other Claude models and &quot;seems to hold&quot; elsewhere, with no figures. The advice to doubt gaps under 3 points is a rule of thumb from one benchmark.</p>
+<p>Good: the mechanism is plain and believable, one thing was changed at a time, and the result is awkward for a company that sells on benchmark scores. The recommendation, a guaranteed amount plus a separate higher kill limit, follows from the data.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Agents that share a busy machine can look worse when they are only starved. Log out-of-memory kills and timeouts apart from real failures, fix the resource limits, and repeat a comparison before believing a small gap. Don't choose between models on 2 points.</p>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> Text; the charts were not visible.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="055-judging-the-judges-a-systematic-evaluation.html"><i>Better scored</i>Judging the Judges: A Systematic Evaluation of Bias Mitigation Strategies in LLM-as-a-Judge Pipelines</a><a class="n" href="080-measuring-ai-abilities-to-conceal-and.html"><i>Next</i>Measuring AI Abilities to Conceal and Detect Off Task Actions</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

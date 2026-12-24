@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>From Judge Scores to Assurance Evidence: Correcting and Reporting LLM-as-a-Judge Metrics · AI papers 2026</title>
+<meta name="description" content="Correcting one published jailbreak test for its AI judge&#x27;s known mistakes moves the success rate from 34.0% to 27.0%, with a range of 15.1% to 39.0%." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 050</span><span class="mono">Evaluation</span></div>
+<h1>From Judge Scores to Assurance Evidence: Correcting and Reporting LLM-as-a-Judge Metrics</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2612.25066" target="_blank" rel="noopener">Read the paper <span>arXiv 2612.25066 &#8599;</span></a></p>
+<p class="who"><b>Max Rizzuto, Dinah Rabe, Khoa Lam, Benjamin Lange, Shea Brown (BABL AI)</b> · 15 December 2026</p>
+<p class="lead">Correcting one published jailbreak test for its AI judge&#x27;s known mistakes moves the success rate from 34.0% to 27.0%, with a range of 15.1% to 39.0%.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>4</b></span><span class="sc"><i>Usefulness</i> <b>5</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Correcting a judge&#x27;s score for its known errors.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>An AI judge says 87% of a system's answers are good. But the judge passes some bad answers and fails some good ones. So 87% describes the judge as much as the system.</p>
+<p>The fix is old and simple. Have people label a small set. Count how often the judge passes the truly good answers and how often it passes the truly bad ones. Then undo the error:</p>
+<p>true rate = (judge's pass rate − bad ones passed) ÷ (good ones passed − bad ones passed)</p>
+<p>The paper walks through this, looks at seven published evaluations, and proposes what every report should include.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>Invented example: a judge passes 97 of 100 good answers and 35 of 100 bad ones. Its 87% becomes 83.9%, below an 85% bar. The range grows from 86.1–87.9% to 78.5–89.2% (Section 3). I re-ran this sum and it checks out.</li>
+<li>JailbreakBench on GPT-4: 34.0% becomes 27.0% (Section 4).</li>
+<li>With only the published &quot;90.7% agreement&quot;, the answer could sit anywhere from 22.6% to 45.6% (Section 4).</li>
+<li>Of seven evaluations, only JailbreakBench gave enough detail to redo the correction (Table 1). Two others didn't need it, because people made the headline labels.</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: the weakest point is an assumption that the judge errs at the same rate on the new answers as on the labelled ones. Paper <a class="ref" href="../papers/059-a-coin-flip-for-safety-llm.html" title="A Coin Flip for Safety: LLM Judges Fail to Reliably Measure Adversarial Robustness">059</a> shows judges often don't. The JailbreakBench redo leans on this: its labelled set was mostly attacks on a different model. The authors say so. Treat 27.0% as an illustration.</p>
+<p>The seven evaluations were hand-picked, so they show a habit, not how common it is. BABL AI sells AI audits, so stricter reporting suits its business.</p>
+<p>The maths is standard, short and correct, and credited to earlier work.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Build the calculator: four counts in, corrected rate and range out. Their list for any judge-based number: what is measured, which judge and prompt, the human-label counts, the corrected rate, the full range, and the limits.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Calibration set</strong>: answers labelled by people, used to measure the judge's error rates.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="025-measure-first-the-noise-floor-of.html"><i>Better scored</i>Measure First: The Noise Floor of an Autonomous Research Loop Dominates Its Accept Rule</a><a class="n" href="049-rubric-as-a-variable-a-large.html"><i>Next</i>Rubric-as-a-Variable: A Large-Scale Controlled Study of Rubric Design Properties and LLM-Judge Reliability</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

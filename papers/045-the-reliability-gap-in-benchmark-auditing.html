@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Reliability Gap in Benchmark Auditing: Distribution Shift and Scale as Failure Modes of Contamination Detection · AI papers 2026</title>
+<meta name="description" content="Three leading ways to tell whether a model trained on a benchmark gave the right answer in only 201 of 335 checks (60%)." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 045</span><span class="mono">Evaluation</span></div>
+<h1>The Reliability Gap in Benchmark Auditing: Distribution Shift and Scale as Failure Modes of Contamination Detection</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2606.03305" target="_blank" rel="noopener">Read the paper <span>arXiv 2606.03305 &#8599;</span></a></p>
+<p class="who"><b>Wojciech Zarzecki, Jan Dubiński, Sebastian Cygert (NASK, Warsaw and Gdańsk Universities of Technology)</b> · 2 June 2026 · <a href="https://anonymous.4open.science/r/reliability-gap-benchmark-auditing/" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">Three leading ways to tell whether a model trained on a benchmark gave the right answer in only 201 of 335 checks (60%).</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>3</b></span><span class="sc"><i>Evidence</i> <b>4</b></span><span class="sc"><i>Usefulness</i> <b>3</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>How well leak detectors work.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>If a company won't say what its model was trained on, can statistics tell you whether a test leaked in? Several methods claim so, but they were mostly proven in tidy lab settings.</p>
+<p>The authors tried three of them in messier, more realistic conditions: small tests, models trained in several stages, and medical and Polish models. In these cases they had a known answer to check against. The methods were right 60% of the time.</p>
+<p>Each fails in its own way. One needs a sample the model has surely not seen that looks just like the suspect one, and raises false alarms when the two differ in style. One needs far more text than a benchmark holds. One senses a rough family resemblance but can't say which half of a dataset was used.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>Overall: 201 of 335 correct (Figure 1).</li>
+<li>My tally from Tables 1 to 4: LLM Dataset Inference 105 of 144, CoDeC 71 of 144, Post-Hoc Dataset Inference 25 of 47.</li>
+<li>LLM Dataset Inference flagged the training halves of MMLU and DROP on all three OLMo 2 sizes, though the model had not trained on them (Table 2).</li>
+<li>Given nearly the full text collection instead of 2,000 samples, Post-Hoc rose from 12 of 32 to 23 of 32 (Tables 6 and 8).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: the weakest point is the headline count. Many checks reuse the same data on sister models, so 335 is far from 335 independent trials. &quot;Uncertain&quot; answers from CoDeC count as wrong. And since about half the cases are true &quot;no&quot;s, a method that always says &quot;no&quot; would score near 50%, which makes 60% look even worse.</p>
+<p>They ran default settings only, so tuning might help. The &quot;frontier industry models&quot; are small open ones (up to 14 billion parameters) with no known right answer, so the hint that Gemma 3 is clean is only a hint.</p>
+<p>The good part is the diagnosis: they show why each method breaks, and test one explanation directly. Paid for by Polish public research funds.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Treat a statistical &quot;this model is contaminated&quot; verdict as a lead. A model reciting the test (<a class="ref" href="../papers/043-benchleaking-is-accelerating-benchmark-contamination-has.html" title="Benchleaking Is Accelerating: Benchmark contamination has worsened sharply in the past month, from post-training down to pre-training base models">043</a>) is stronger proof.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Dataset inference</strong>: testing whether a model finds one set of text suspiciously familiar compared with another.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="041-we-are-changing-our-developer-productivity.html"><i>Better scored</i>We are Changing our Developer Productivity Experiment Design</a><a class="n" href="086-when-the-agents-model-is-the.html"><i>Next</i>When the Agent&#x27;s Model Is the Attacker: Prompt-Injection Defenses as Control Protocols</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

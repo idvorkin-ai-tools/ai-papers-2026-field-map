@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Same Outputs, Different Scores: Auditing the Unchecked Graders of Multimodal LLM Benchmarks · AI papers 2026</title>
+<meta name="description" content="On identical saved answers, changing only what the scorer does when it can&#x27;t find an answer moved accuracy by up to 22 points." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 062</span><span class="mono">Evaluation</span></div>
+<h1>Same Outputs, Different Scores: Auditing the Unchecked Graders of Multimodal LLM Benchmarks</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2611.03377" target="_blank" rel="noopener">Read the paper <span>arXiv 2611.03377 &#8599;</span></a></p>
+<p class="who"><b>Ahmad Jarjis Hasan (independent), Jonathan Lwowski (Nebius)</b> · 2 November 2026 · <a href="https://github.com/ahmadhasan2k8/grader-audit" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">On identical saved answers, changing only what the scorer does when it can&#x27;t find an answer moved accuracy by up to 22 points.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>3</b></span><span class="sc"><i>Evidence</i> <b>4</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Scores that depend on what the scorer does with an unclear answer.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>A multiple-choice benchmark needs code that turns a model's reply into &quot;option B&quot;. What happens when the reply names no option? Some scorers guess at random. Some pick the option whose spelling looks closest. Some mark it wrong.</p>
+<p>The authors read the released scorers of eight published picture-question benchmarks. They ran five small open models once, saved the answers, and rescored the same text under different rules. People, who couldn't see the scores, also labelled what the model had really said.</p>
+<p>Models that reply with a clean letter are unaffected. For models that ramble, the scorer supplies a good part of the grade. In one example the question is whether a part is defective, the reply is &quot;The object is a nail&quot;, and the scorer records &quot;Yes&quot; and marks it correct.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>On MMAD, 1,670 items, guessing the closest option instead of abstaining added 21.2 points for Pixtral-12B and 22.0 for Llama-3.2-11B. The other three models moved by zero (Table 4).</li>
+<li>On 110 unclear MMAD replies, the model had committed to an answer 23% of the time; the scorer marked 72% correct (Section 5.2).</li>
+<li>MathVision had the most unparseable replies, 54% to 69%, and no distortion from the fallback, because it abstains (Table 4).</li>
+<li>ScienceQA's pattern rejects &quot;(X)&quot; where it wants &quot;X&quot;. Accepting both lifts Llama from 0.448 to 0.743 (Section 5.3).</li>
+<li>A reasoning model that always gave a letter still moved 9.5 points, depending on whether the scorer kept the first or last match (Section 5.3).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: the weakest point is reach. The 22 points come from two rambling models on one yes/no benchmark. Elsewhere the authors put the typical effect at 1 to 5 points, and they found no robust change in model ranking. All models are 7 to 12 billion parameters, compressed to 4 bits. No large commercial model was tested.</p>
+<p>The core result is hard to argue with, since it rescores the same text and needs no judge. The human part is smaller: 130 and 60 items, with one author among the two MMAD annotators. Agreement was high (kappa 0.91 between people on 40 items). The authors state these limits openly.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>In any eval you write, log how often the parser falls back, return &quot;no answer&quot; rather than a guess, and test which match wins when a reply names several options.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Fallback:</strong> what a scorer does when it finds no answer.</li>
+<li><strong>Kappa:</strong> agreement between two labellers beyond chance; 1 is perfect.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> The separate supplement was not read.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="071-keyholebench-reducing-evaluation-awareness-with-least.html"><i>Better scored</i>KeyholeBench: Reducing Evaluation Awareness with Least Privilege</a><a class="n" href="102-reward-misspecification-degrades-chain-of-thought.html"><i>Next</i>Reward Misspecification Degrades Chain-of-Thought Monitorability</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

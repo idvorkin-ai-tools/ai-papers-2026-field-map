@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>On the estimation and validity of AI time horizons: a statistical look at the METR plot · AI papers 2026</title>
+<meta name="description" content="On METR&#x27;s 228 tasks, those taking people 2 to 30 minutes are about equally hard for AI, so a jump from 3 to 30 minutes means less than one from 30 minutes to 5 hours." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 038</span><span class="mono">Evaluation</span></div>
+<h1>On the estimation and validity of AI time horizons: a statistical look at the METR plot</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2610.12466" target="_blank" rel="noopener">Read the paper <span>arXiv 2610.12466 &#8599;</span></a></p>
+<p class="who"><b>Drew T. Nguyen, William Fithian (UC Berkeley, Statistics)</b> · 8 October 2026</p>
+<p class="lead">On METR&#x27;s 228 tasks, those taking people 2 to 30 minutes are about equally hard for AI, so a jump from 3 to 30 minutes means less than one from 30 minutes to 5 hours.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>4</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Whether the time-horizon chart measures what it seems to.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>METR's famous chart measures AI by the length of job it can do. If a model solves half the tasks that take a person an hour, its &quot;time horizon&quot; is one hour. The chart climbs steeply.</p>
+<p>The method assumes that each doubling in human time makes a task harder for AI by the same amount. Two statisticians tested that using METR's own data on 26 AIs. They let the link between human time and difficulty bend where the data wanted it to.</p>
+<p>It's close to straight, with one flat stretch: a 30-minute task was barely harder for AI than a 2-minute one.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>The flat stretch runs from about 2 to 30 minutes, so a tenfold jump there is much easier than the same jump higher up (abstract, Section 3).</li>
+<li>Both new models beat the baseline on all 12 accuracy measures, on tasks held back from fitting (Section 2.5).</li>
+<li>Most of the gain comes from six older AIs with horizons of 2 to 15 minutes (Section 2.5).</li>
+<li>Repeat runs aren't independent: 83% of AI and task pairs gave the same result every time, against about 60% expected (Section 2.3).</li>
+<li>A plain ability score, with no human time in it, matches METR's chart almost exactly (R² 0.996, Section 3.4).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p><strong>Weakest point: it matters least where people look most.</strong> For the strongest AIs the old and new methods &quot;nearly coincide&quot;. The correction mostly redraws the GPT-4 era.</p>
+<p>The gains are point estimates. For most single AIs the uncertainty range includes no improvement at all, as the authors say. They also simply assume the harder questions away: whether the tasks resemble real work, and whether the human times are right. For 29% of tasks, that time is an expert's estimate.</p>
+<p>They don't dispute the exponential climb, so don't quote this as a debunking.</p>
+<p>Good: held-out testing by task family, METR's own best method as the rival, and careful wording. The warning about longer tasks is sound: nobody knows whether the line stays straight past a day.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>When you write about the METR chart, treat &quot;ten times longer&quot; as meaning different things at different points. For your own evals, five repeats of one task aren't five data points.</p>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> Charts seen only through their captions.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="139-its-just-a-small-weapon-what.html"><i>Better scored</i>&quot;It&#x27;s Just a Small Weapon&quot;: What Rewarding Misbehavior During RL Does to Character-Trained Models</a><a class="n" href="020-agent-evaluation-reliability-more-tasks-wont.html"><i>Next</i>Agent Evaluation Reliability: More Tasks Won&#x27;t (Always) Fix An Agent Leaderboard</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

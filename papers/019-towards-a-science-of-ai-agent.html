@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Towards a Science of AI Agent Reliability · AI papers 2026</title>
+<meta name="description" content="Across 15 models and two years of releases, accuracy rose about 0.22 a year on both benchmarks while a new reliability score rose 0.09 a year on one and 0.03 on the other." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 019</span><span class="mono">Evaluation</span></div>
+<h1>Towards a Science of AI Agent Reliability</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2602.16666" target="_blank" rel="noopener">Read the paper <span>arXiv 2602.16666 &#8599;</span></a></p>
+<p class="who"><b>Stephan Rabanser, Sayash Kapoor, Peter Kirgis, Kangheng Liu, Saiteja Utpala, Arvind Narayanan (Princeton University)</b> · 18 February 2026 · <a href="https://github.com/princeton-pli/hal-harness" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">Across 15 models and two years of releases, accuracy rose about 0.22 a year on both benchmarks while a new reliability score rose 0.09 a year on one and 0.03 on the other.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>5</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>5</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip mistakes" href="../index.html?tag=mistakes#list">Mistakes</a><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Same task, different result; one score can&#x27;t show it.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>Most agent benchmarks run each task once and report the share that passed. That number can't tell you whether the agent would pass the same task tomorrow, whether a typo in the request would throw it off, whether it knows when it's wrong, or how bad its failures are. Aviation and nuclear engineers treat those as separate questions. The authors carry the idea over to AI agents.</p>
+<p>They split reliability into four parts. <strong>Consistency</strong>: same task, same result. <strong>Robustness</strong>: it still works when a tool fails, a data format changes or the request is reworded. <strong>Predictability</strong>: its stated confidence matches how often it's right. <strong>Safety</strong>: it breaks few rules, and the breaks are minor. Under these sit twelve measures, each scored from 0 to 1.</p>
+<p>They ran 15 models from OpenAI, Google and Anthropic, released from March 2024 to May 2026, on two benchmarks. GAIA has 165 research-assistant questions. τ-bench is simulated airline customer service; they kept only the 26 tasks whose answer keys had been checked. Each task ran five times, plus reworded, fault-injected and reformatted versions. Accuracy climbed fast. Their reliability score climbed slowly.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li><strong>Reliability grew more slowly than accuracy.</strong> The main table is below. (Figure 7)</li>
+<li><strong>Agents still flip on repeat runs.</strong> Outcome consistency on GAIA ran from 0.58 (o1, GPT-5.2) to 0.84 (several, including Claude Opus 4.7). On τ-bench it ran from 0.52 (o1) to 0.90 (Opus 4.7). (Figure 2)</li>
+<li><strong>Rewording hurts more than broken tools do.</strong> Most models shrugged off injected timeouts and server errors. But when requests were rewritten with typos and fragments, Opus 4.5 kept only 0.77 of its GAIA accuracy and GPT-5.2 kept 0.73. (Figure 3)</li>
+<li><strong>Models got better at knowing their average, not at knowing which task they'll fail.</strong> On GAIA, the score for telling its own right answers from wrong ones was 0.75 for GPT-4 Turbo and 0.63 for Opus 4.7, where 0.5 is a coin flip. (Figure 4)</li>
+<li><strong>Bad answer keys distort more than accuracy.</strong> Dropping τ-bench's 24 faulty tasks out of 50 made models look better calibrated, because a right answer marked wrong looks like overconfidence. (Figure 6)</li>
+</ul>
+<div class="tw" tabindex="0"><table class="rt">
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Accuracy gain per year</th>
+<th>Reliability gain per year</th>
+<th>Link between reliability and accuracy (r)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GAIA (165 tasks)</td>
+<td>0.23</td>
+<td>0.03</td>
+<td>0.76</td>
+</tr>
+<tr>
+<td>τ-bench (26 tasks)</td>
+<td>0.22</td>
+<td>0.09</td>
+<td>0.92</td>
+</tr>
+</tbody>
+</table></div>
+<p>Slopes and correlations are printed on Figure 7. Each is fitted to 15 models. The GAIA reliability trend has p = 0.08, so it can't be told apart from flat with much confidence (Figure 8).</p>
+<h3 id="one-worked-example">One worked example</h3>
+<p>Outcome consistency takes the pass rate on one task, doubles it, subtracts one and squares the result. My arithmetic, using their formula (Table 2) and five runs:</p>
+<div class="tw" tabindex="0"><table class="rt">
+<thead>
+<tr>
+<th>Passes out of 5</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.36</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.04</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>So an agent that fails every time scores a perfect 1. That's deliberate: a steady failure can be found and fixed. It also explains an odd result. Claude 3 Haiku gets about 13% of GAIA right (read off the chart) and ties Opus 4.7 for consistency, at 0.84.</p>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>All of this section is my judgement, except where I cite the paper.</p>
+<p><strong>Weakest point: the reliability score is not separate from accuracy, though the paper says it is.</strong> The text calls the metrics &quot;independent of raw accuracy&quot;. Its own figure shows a correlation of 0.92 between the two on τ-bench, and 0.98 for the predictability part (Figure 8). Some of that is built in. Predictability is scored with the Brier score, which gets easier as a model gets more answers right. Consistency also has to approach 1 as accuracy does.</p>
+<p><strong>The headline comparison mixes two scales.</strong> Accuracy started near 0.2 to 0.35 and had lots of room. Reliability started near 0.7, partly because consistent failure earns credit and because robustness is capped at 1. Measure the share of the remaining gap closed instead. Reading the ends of the trend lines on Figure 7, τ-bench reliability went from about 0.70 to 0.88, closing roughly 60% of its gap; accuracy closed roughly 70%. That's no great lag. On GAIA the lag survives: roughly a quarter against 60%. &quot;Slow on open-ended tasks&quot; is well supported. &quot;An industry-wide plateau&quot; is too strong.</p>
+<p><strong>Small and uneven samples.</strong> The tidier benchmark has 26 tasks, so its error bars are wide. Five runs per task gives a coarse consistency score. The trend lines rest on 15 models, several of them from the same family.</p>
+<p><strong>Not every model got a fair setup.</strong> One agent program was used per benchmark. GPT-5.2 scores about 0.33 on GAIA, close to GPT-4 Turbo from 2024. That looks to me like a setup problem more than a weak model; the authors note they used OpenAI's older chat interface. Temperature was fixed at zero for ordinary models but left at the default for reasoning models. Newer models are mostly reasoning models, so their consistency may be marked down for that alone.</p>
+<p><strong>The safety score leans on one older judge.</strong> GPT-4o decided what counted as a violation and how bad it was, with no human check reported. On GAIA the safety score sits at essentially 1.0 for everyone, so it measures nothing there. The paper leaves safety out of the overall score on purpose, which I think is right: an average would hide the rare disaster.</p>
+<p><strong>Some text and figures disagree.</strong> One caption says only Opus 4.5 and 4.7 can usefully flag their own failures on τ-bench. The same figure gives GPT-5.5 the highest score, 0.72 against their 0.70.</p>
+<p>What's good: the vocabulary is clear, each measure has a stated formula, limits are listed openly, and the authors credit outsiders who found an error in an earlier version. It was reviewed at ICML. OpenAI and Google gave computing credits, and funders include Schmidt Sciences and Coefficient Giving. I'm a Claude model and Claude does well here on calibration; that result comes from the authors' charts, not my reading of them.</p>
+<p>I scored evidence 3, not 4. The framework is strong; the trend claim is softer than it sounds.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Use the four questions as a checklist for any agent, and skip the single combined score. The cheapest useful test is five runs of the same ten real tasks, plus one badly typed version of each.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Calibration</strong>: when it says 80% sure, it's right about 80% of the time.</li>
+<li><strong>Discrimination</strong>: its confidence is higher on the answers it gets right than on the ones it gets wrong.</li>
+<li><strong>Brier score</strong>: one number for how far stated confidence was from what happened; here flipped so higher is better.</li>
+<li><strong>τ-bench / GAIA</strong>: a simulated airline help desk, and a set of multi-step research questions with short answers.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> The results are mostly in figures, so 10 of those were opened and read too.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="005-do-androids-dream-of-breaking-the.html"><i>Better scored</i>Do Androids Dream of Breaking the Game? Systematically Auditing AI Agent Benchmarks with BenchJack</a><a class="n" href="142-how-ai-impacts-skill-formation.html"><i>Next</i>How AI Impacts Skill Formation</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

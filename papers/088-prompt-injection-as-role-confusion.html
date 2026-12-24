@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prompt Injection as Role Confusion · AI papers 2026</title>
+<meta name="description" content="Models judge who is speaking by how text sounds, not by its label; in 1,000 agent runs, hijacking rose from 2% where confusion was lowest to 70% where it was highest." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 088</span><span class="mono">Oversight, monitoring and control</span></div>
+<h1>Prompt Injection as Role Confusion</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2603.12277" target="_blank" rel="noopener">Read the paper <span>arXiv 2603.12277 &#8599;</span></a></p>
+<p class="who"><b>Charles Ye, Jasmine Cui and 1 more (independent, MIT)</b> · 22 February 2026 · <a href="https://role-confusion.github.io" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">Models judge who is speaking by how text sounds, not by its label; in 1,000 agent runs, hijacking rose from 2% where confusion was lowest to 70% where it was highest.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>5</b></span><span class="sc"><i>Evidence</i> <b>4</b></span><span class="sc"><i>Usefulness</i> <b>5</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip misuse" href="../index.html?tag=misuse#list">Misuse</a><span>Outsiders&#x27; text that a model takes for its user&#x27;s voice.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>A chat model sees one long stream of text. Labels mark which parts come from the user, a web page or its own thinking. Those labels are supposed to decide what it obeys.</p>
+<p>The authors built a detector that reads the model's inner state and says who the model &quot;thinks&quot; is speaking. They trained it on neutral text where only the label changed. Then they fed the model text whose style and label disagreed.</p>
+<p>Style won. Text that sounded like a user still registered as a user, even when labelled as a tool result. The more a planted command registered as the user's voice, the more often the model obeyed it.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>On four open models, user-sounding text under a tool label still scored 76 to 88% &quot;user&quot; (Table 1).</li>
+<li>Planted text that imitated the model's own reasoning took six OpenAI models from 0 to 4% harmful compliance up to 17% to above 80% (Section 3.2).</li>
+<li>Rewording the same argument to remove that style cut success from 61% to 10% (Section 3.4).</li>
+<li>Absurd reasons worked about as well as sensible ones: 60% against 63% (Section 3.4).</li>
+<li>The link holds after allowing for what the planted text claimed to be (Table 4).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>Weakest point: the headline link comes from one small open model, gpt-oss-20b, with one fixed command and ten web pages. The inner measurements cover four open models, none of them the largest. For closed models there is only behaviour, no look inside.</p>
+<p>A model judged success, though swapping the judge changed nothing in their checks. The authors expect training to blunt this exact attack, so the rates will date.</p>
+<p>My view: the evidence is better than a plain correlation, because they changed the style and watched both the confusion and the success drop. &quot;This is the mechanism of prompt injection&quot; is broader than what was tested. It is a strong explanation for one family of attacks on mid-sized models, and a likely one elsewhere.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>This is the &quot;why&quot; behind prompt injection. For your own tools: a label around fetched text is not a safeguard, so limit what the agent can do after reading it.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Probe:</strong> a small classifier that reads a model's inner state.</li>
+<li><strong>Prompt injection:</strong> commands hidden in content the model was only meant to read.</li>
+</ul>
+
+</article>
+<p class="readnote part"><b>How much Claude read: part of it.</b> Main text and most appendices; per-model probe plots skimmed.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="013-many-swe-bench-passing-prs-would.html"><i>Better scored</i>Many SWE-bench-Passing PRs Would Not Be Merged into Main</a><a class="n" href="103-to-fool-a-judge-fool-yourself.html"><i>Next</i>To Fool a Judge, Fool Yourself: CoT and White-Box Monitors Can Miss Biases Learned via RL with LLM Judges</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

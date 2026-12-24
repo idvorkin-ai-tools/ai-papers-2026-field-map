@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lessons from External Review of DeepMind&#x27;s Scheming Inability Safety Case · AI papers 2026</title>
+<meta name="description" content="Six outside reviewers spent about four person-months on Google DeepMind&#x27;s argument that Gemini 2.5 Pro cannot scheme, and found that its tests only weakly support that claim." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 146</span><span class="mono">Policy and safety cases</span></div>
+<h1>Lessons from External Review of DeepMind&#x27;s Scheming Inability Safety Case</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2604.21964" target="_blank" rel="noopener">Read the paper <span>arXiv 2604.21964 &#8599;</span></a></p>
+<p class="who"><b>Stephen Barrett, Francisco Javier Campos Zabala, Sean P. Fillingham, Umair Siddique, James Walpole, Robin Bloomfield, Henry Papadatos (Arcadia Impact AI Governance Taskforce; City St George&#x27;s, University of London; SaferAI)</b> · 23 April 2026</p>
+<p class="lead">Six outside reviewers spent about four person-months on Google DeepMind&#x27;s argument that Gemini 2.5 Pro cannot scheme, and found that its tests only weakly support that claim.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>3</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>3</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip misalignment" href="../index.html?tag=misalignment#list">Misalignment</a><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Whether the tests behind a &quot;can&#x27;t scheme&quot; claim support it.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>A safety case is a written argument, backed by evidence, that a system is safe enough to use. Google DeepMind published one in 2025. It said Gemini 2.5 Pro could not cause severe harm by secretly working against its makers, because it lacked the stealth and self-knowledge that would take.</p>
+<p>A volunteer-style team with safety engineering experience checked it the way a nuclear or aviation case is checked. They hunted for ways the argument could be false.</p>
+<p>They praise DeepMind for publishing, then find large gaps. &quot;Severe harm&quot; is never defined. Nor is the exact system covered, or how human oversight works.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>The claim that severe harm needs top human-level stealth is not established. CrowdStrike's faulty 2024 update hit 8.5 million machines with no stealth at all (Section 3.4.2).</li>
+<li>Nine of the 11 self-knowledge tasks are versions of one pattern: edit a config file to finish the job. So they are not 11 separate pieces of evidence (Appendix K).</li>
+<li>Only two of the five stealth tests give real support. Two others point weakly the other way (Appendix L).</li>
+<li>Overall, the tests moderately support narrow claims about the tasks and only weakly support the claim about real use (Section 3.4.3).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: the weakest point is that this is one team's judgement on one document, with no second team to check agreement. They tried a formal method for weighing evidence and say its outputs &quot;were not directly useful&quot;.</p>
+<p>They had little contact with DeepMind. Some &quot;gaps&quot; may be papers that exist but were not published. They also could not tell whether the case was used for a real decision or was only research, yet judged it as if it backed a deployment. For some reviewers this was their first safety case.</p>
+<p>The CrowdStrike example is good but proves less than it seems. It shows accidents can be severe, not that a <span class="term" data-term="scheming">scheming</span> AI could act without stealth.</p>
+<p>In its favour: the critique of the tests is concrete, and the authors say the gaps reflect the whole field.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>A useful habit for reading eval claims: count the distinct ideas in a test suite, not the tasks. Eleven tasks can be two.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Defeater:</strong> a doubt which, if true, breaks a step in the argument.</li>
+</ul>
+
+</article>
+<p class="readnote part"><b>How much Claude read: part of it.</b> All main sections; searched the appendices for the evidence review rather than reading them in full.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="140-rethinking-psychometric-evaluation-of-llms-when.html"><i>Better scored</i>Rethinking Psychometric Evaluation of LLMs: When and Why Self-Reports Predict Behavior</a><a class="n" href="116-introspection-adapters-training-llms-to-report.html"><i>Next</i>Introspection Adapters: Training LLMs to Report Their Learned Behaviors</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

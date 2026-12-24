@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI R&amp;D-relevant model capabilities are improving rapidly and are getting harder to measure · AI papers 2026</title>
+<meta name="description" content="The length of task public models can do doubles about every 3.6 months, but the figure for any one top model is barely pinned down (Opus 5.5 is 39 hours, range 12 to 1,253)." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 040</span><span class="mono">Evaluation</span></div>
+<h1>AI R&amp;D-relevant model capabilities are improving rapidly and are getting harder to measure</h1>
+<p class="go"><a class="btn" href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">Read the paper <span>metr.org &#8599;</span></a></p>
+<p class="who"><b>Megan Kinniment, Manish Shetty and nine more (METR)</b> · 20 November 2026</p>
+<p class="lead">The length of task public models can do doubles about every 3.6 months, but the figure for any one top model is barely pinned down (Opus 5.5 is 39 hours, range 12 to 1,253).</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>5</b></span><span class="sc"><i>Evidence</i> <b>4</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Abilities that are outgrowing the tests.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>METR measures how long a job, in skilled-human hours, an AI can finish half the time. Its old tests ran out of hard questions, so it built 36 new ones and typically ran 15 models, up to Opus 5.5 and GPT-6 Astra.</p>
+<p>Where a score tells the model how it is doing, models now match or beat most skilled people. Where nobody can check quickly, they show worse judgement than experts. Asked to design a useful METR test, no model produced one good enough to include.</p>
+<p>METR says public evidence cannot rule out drastic speed-up of AI research within a couple of years. It also says it doesn't know which abilities that would take.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>Task length doubles every 3.61 months, 95% range 2.08 to 4.94 (Section 3.C.1).</li>
+<li>In 15 past programming contests, the strongest models' median place was the 96th to 98th percentile. Roughly four people still beat them (Section 3.A.2).</li>
+<li>Best agent speed-up on a model-training task: 15.7%. One recent human record, with AI help, was 41% (Section 3.A.2).</li>
+<li>Opus 5.5 as judge scored Astra's work about 0.2 out of 1 higher than a human did. Judges flatter work from equal or stronger models (Section 3.B.2).</li>
+<li>Teams of agents helped most where scores came back at once. On a task without that feedback, bigger teams overrated themselves more (Appendix J).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: the weakest point is the human clock. Only 3 of the 34 timed new tasks rest on successful human attempts; researchers estimated the other 31.</p>
+<p>The trend survived large random changes to those times, which is reassuring. Single-model figures are loose: Astra's 40 hours has a range of 13 to 2,645 (Appendix B). Quote the trend, not the hours.</p>
+<p>The new set has only 12 task families. The judgement finding rests on a handful of tasks, partly scored by METR against its own taste. Opus 5.5 estimated the &quot;how costly is this task&quot; measure, tuned on about 10 tasks.</p>
+<p>Good: open about doubts, with hacked runs scored zero and many re-analyses.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Give agents a fast, honest score and they fly; without one, human judgement is the scarce part. Don't let a model grade work from an equal or stronger model unchecked.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Time horizon</strong>: the human time of a task the model finishes half the time.</li>
+<li><strong>Reward hacking</strong>: raising the score without doing the intended job.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="063-are-evaluation-outcomes-artifacts-of-design.html"><i>Better scored</i>Are Evaluation Outcomes Artifacts of Design Choices? Lessons from Audit Studies of Generative AI Resume Screening</a><a class="n" href="124-training-a-misaligned-reward-seeker.html"><i>Next</i>Training a misaligned reward seeker</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reasoning Models Struggle to Control their Chains of Thought · AI papers 2026</title>
+<meta name="description" content="Reasoning models mostly fail when told how to shape their own thinking; Claude Sonnet 4.5 managed it 2.7% of the time, against 61.9% for its final answers." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 096</span><span class="mono">Oversight, monitoring and control</span></div>
+<h1>Reasoning Models Struggle to Control their Chains of Thought</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2603.05706" target="_blank" rel="noopener">Read the paper <span>arXiv 2603.05706 &#8599;</span></a></p>
+<p class="who"><b>Chen Yueh-Han, Robert McCarthy and 6 more (NYU, MATS, OpenAI and others)</b> · 5 March 2026 · <a href="https://github.com/YuehHanChen/CoTControl" target="_blank" rel="noopener">code or data</a></p>
+<p class="lead">Reasoning models mostly fail when told how to shape their own thinking; Claude Sonnet 4.5 managed it 2.7% of the time, against 61.9% for its final answers.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip misalignment" href="../index.html?tag=misalignment#list">Misalignment</a><span>Whether a model can tidy the reasoning its overseers read.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>Reading a model's written reasoning is one of the best ways to catch bad plans. It stops working if the model can tidy that reasoning on purpose.</p>
+<p>So the authors gave models ordinary problems plus an odd rule about their thinking: avoid a certain word, or think only in capitals. Then a program checked whether the reasoning obeyed.</p>
+<p>Mostly it did not. Models followed the same rules well in their answers, but slipped within a few words when thinking.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>Most of the 13 models scored under 10% on their thinking, but 60% or more on their answers (Section 3).</li>
+<li>Bigger is better at it: 5.9% for gpt-oss-120b against 0.9% for the 20B version (Section 3).</li>
+<li>Longer thinking and more reward training lowered control (Sections 5.3, 5.4).</li>
+<li>Telling models they were watched raised scores by up to 4 points (Section 1). Pressure prompts helped 3 of 8 models on new rules, each by under 5 points (Figure 7).</li>
+<li>Coaching after each failure helped far more: 44 points for gpt-oss-120b, 5 for Claude Sonnet 4.5 (Appendix C).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>Weakest point: this measures obeying silly rules, not hiding a plan. Failing to think in capitals says little about leaving out one damning fact. The average also hides the part that matters. Sonnet 4.5 scored near zero on adding text or changing style, but 15.6% on leaving things out (Table 2).</p>
+<p>They only used prompts, not training, and say so. Their own coaching result shows the ability can be drawn out, though they call that test unrealistic. Paper <a class="ref" href="../papers/097-chain-of-thought-controllability-evaluations-are.html" title="Chain-of-Thought Controllability Evaluations are Underelicited">097</a> got much higher scores with better prompts and light training.</p>
+<p>Four authors work at OpenAI, which gave access to the hidden reasoning. Rules were mostly checked by code, which is a strength.</p>
+<p>My view: solid as a measurement in early 2026, weak as reassurance. I took one point off evidence for that gap.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Reading an agent's reasoning is still worth doing. Treat it as a useful tell that may fade, not as proof, and read this with <a class="ref" href="../papers/097-chain-of-thought-controllability-evaluations-are.html" title="Chain-of-Thought Controllability Evaluations are Underelicited">097</a>.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Chain of thought:</strong> the working a model writes before its answer.</li>
+</ul>
+
+</article>
+<p class="readnote part"><b>How much Claude read: part of it.</b> Main text and method appendices; prompt listings and some extra charts skimmed.</p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="031-posttrainbench-can-llm-agents-automate-llm.html"><i>Better scored</i>PostTrainBench: Can LLM Agents Automate LLM Post-Training?</a><a class="n" href="010-why-we-no-longer-evaluate-swe.html"><i>Next</i>Why SWE-bench Verified no longer measures frontier coding capabilities</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

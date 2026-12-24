@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Noisy but Valid: Robust Statistical Evaluation of LLMs with Imperfect Judges · AI papers 2026</title>
+<meta name="description" content="A recipe for saying &quot;the failure rate is below X&quot; with an AI judge, holding false approvals near a chosen 5%, though an existing method usually has more power." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" id="tolist" href="../index.html#list">All papers</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">PAPER 048</span><span class="mono">Evaluation</span></div>
+<h1>Noisy but Valid: Robust Statistical Evaluation of LLMs with Imperfect Judges</h1>
+<p class="go"><a class="btn" href="https://arxiv.org/abs/2601.20913" target="_blank" rel="noopener">Read the paper <span>arXiv 2601.20913 &#8599;</span></a></p>
+<p class="who"><b>Chen Feng, Minghe Shen, Ananth Balashankar and two more (Queen&#x27;s University Belfast, University College London, Google DeepMind)</b> · 28 January 2026</p>
+<p class="lead">A recipe for saying &quot;the failure rate is below X&quot; with an AI judge, holding false approvals near a chosen 5%, though an existing method usually has more power.</p>
+<div class="scores"><span class="sc"><i>Importance</i> <b>3</b></span><span class="sc"><i>Evidence</i> <b>3</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="tagline"><a class="chip measurement" href="../index.html?tag=measurement#list">Measurement</a><span>Statistics for a pass mark set by an imperfect judge.</span></div>
+
+<article>
+<h2 id="in-plain-words">In plain words</h2>
+<p>You want to ship a model only if it fails less than, say, 25% of the time. People can label 100 answers. An AI judge can label 10,000, but it makes mistakes. How do you use both without fooling yourself?</p>
+<p>The recipe: run the judge on the 100 human-labelled answers. Count how often it catches a real failure and how often it cries wolf. Use those two rates to move the pass mark, then move it further to allow for how rough the two rates are. Now test the 10,000 against the moved mark.</p>
+<p>The paper works out when this beats using the 100 human labels alone. With a poor judge, it doesn't.</p>
+<h2 id="what-they-found">What they found</h2>
+<ul>
+<li>False approvals stayed at about the chosen 5% level in made-up data and on three public data sets (Section 6; shown as graphs, with 1,000 repeats per setting).</li>
+<li>With a judge that catches 95% of failures, the method clearly beats human labels alone at a 5% false-alarm rate. At 50% it is no better or worse (Appendix H).</li>
+<li>Prediction-powered inference, an existing method, &quot;typically&quot; has more power than theirs (Sections 6.1 and 6.3).</li>
+<li>Not knowing the judge's true error rates costs a lot of power. More human labels shrink that cost (Section 5.2).</li>
+</ul>
+<h2 id="how-far-to-trust-it">How far to trust it</h2>
+<p>My view: the weakest point is that the paper's own graphs favour a rival. The authors argue theirs explains the judge better, which is fair but is not a win on results.</p>
+<p>&quot;Guarantee&quot; is also strong. The proof promises 5% plus an error term that shrinks with more labels, not 5% flat. Look at one of their own examples: with 25 labels the judge happened to make no mistakes, so its estimated error was zero and the allowance for that uncertainty vanished. Small label sets can make you overconfident.</p>
+<p>The models tested are tiny or old (0.5 to 7 billion parameters), and human labels count as truth. The results are only graphs, with no headline figure for the gain. The maths is clearly laid out and the assumptions are stated.</p>
+<h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
+<p>Use it to understand why a judge's two error rates matter more than its &quot;accuracy&quot;. For the actual sums, start with <a class="ref" href="../papers/050-from-judge-scores-to-assurance-evidence.html" title="From Judge Scores to Assurance Evidence: Correcting and Reporting LLM-as-a-Judge Metrics">050</a>, which is shorter. I scored importance and evidence 3, not 4.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Power</strong>: the chance a test approves a model that really is good enough.</li>
+</ul>
+
+</article>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 154 papers</p><a class="p" href="036-ai-evaluation-should-require-standardized-item.html"><i>Better scored</i>AI Evaluation Should Require Standardized Item-Level Data Releases</a><a class="n" href="094-reckless-self-improvement-measuring-if-ais.html"><i>Next</i>Reckless Self-Improvement: Measuring If AIs Can Be Trusted With AI Development</a></nav>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="../nav.js" defer></script>
+<script src="../papers.js" defer></script>
+<script src="../step.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

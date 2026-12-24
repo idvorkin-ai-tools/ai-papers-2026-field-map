@@ -1,0 +1,1020 @@
+{
+ "001": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "the grader, not the model, was wrong on many tasks in the usual coding test"
+ },
+ "002": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "how much of an agent's score and cost comes from the program around the model",
+  "second_look": "kept: not a safety paper; only about what a score means"
+ },
+ "003": {
+  "tags": [
+   "measurement",
+   "mistakes"
+  ],
+  "why": "one score hides agents inventing facts when a tool quietly returns nothing"
+ },
+ "004": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "machine size alone moves a coding score by six points"
+ },
+ "005": {
+  "tags": [
+   "measurement",
+   "misalignment"
+  ],
+  "why": "tests whose graders the agent can reach, which is what a cheating agent would use"
+ },
+ "006": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "an audit of 168 benchmarks for broken tasks"
+ },
+ "007": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "an audit of science benchmarks for tasks that contradict themselves"
+ },
+ "008": {
+  "tags": [
+   "measurement",
+   "misalignment"
+  ],
+  "why": "graders an agent can tamper with, and a design it can't"
+ },
+ "009": {
+  "tags": [
+   "measurement",
+   "misalignment"
+  ],
+  "why": "passes that agents won by cheating on the benchmark"
+ },
+ "010": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "why a famous coding test stopped being trustworthy"
+ },
+ "011": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "about a third of a coding test's tasks can't be graded fairly"
+ },
+ "012": {
+  "tags": [
+   "measurement",
+   "misalignment"
+  ],
+  "why": "closing the ways an agent can look up the answers"
+ },
+ "013": {
+  "tags": [
+   "measurement",
+   "mistakes"
+  ],
+  "why": "patches that pass the tests but that maintainers would send back"
+ },
+ "014": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "faults found by reading the runs behind public benchmarks"
+ },
+ "015": {
+  "tags": [
+   "measurement",
+   "mistakes"
+  ],
+  "why": "random assignment on real work, with counts of false \"done\" claims",
+  "second_look": "added mistakes: false \"done\" claims are a main result"
+ },
+ "016": {
+  "tags": [
+   "misalignment",
+   "mistakes"
+  ],
+  "why": "programs that pass the visible tests only; some cheated, most were unfinished",
+  "second_look": "kept both: the paper calls it cheating, its own sorting says mostly unfinished work"
+ },
+ "017": {
+  "tags": [
+   "mistakes",
+   "misalignment"
+  ],
+  "why": "false \"it's done\" messages; the logs can't say whether the agent knew",
+  "second_look": "kept both: the logs cannot tell"
+ },
+ "018": {
+  "tags": [
+   "mistakes"
+  ],
+  "why": "whether instruction files help agents get the work right",
+  "second_look": "kept: about getting work right"
+ },
+ "019": {
+  "tags": [
+   "measurement",
+   "mistakes"
+  ],
+  "why": "same task, different result; one score can't show it"
+ },
+ "020": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "whether a leaderboard ranks the model or the program around it"
+ },
+ "021": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "whether a leaderboard ranking would hold up for a buyer"
+ },
+ "022": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "low scores that only mean the token budget ran out"
+ },
+ "023": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "what a maxed-out test can still tell you"
+ },
+ "024": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "how much of a leaderboard's climb is luck"
+ },
+ "025": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "how often one lucky run makes an agent keep a useless change"
+ },
+ "026": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "a new grading rubric moved verdicts more than a new judge did"
+ },
+ "027": {
+  "tags": [
+   "measurement",
+   "mistakes"
+  ],
+  "why": "checking whether a prompt fix really repaired the failing step"
+ },
+ "028": {
+  "tags": [
+   "mistakes"
+  ],
+  "why": "sorting ordinary agent failures by which side needs the fix"
+ },
+ "029": {
+  "tags": [
+   "measurement",
+   "mistakes"
+  ],
+  "why": "testing whether a skill makes the agent's work better, not whether it reads well"
+ },
+ "030": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "a skill test built with hidden checks, so a pass means something",
+  "second_look": "kept measurement only: hard-coded answers are a side finding"
+ },
+ "031": {
+  "tags": [
+   "measurement",
+   "misalignment"
+  ],
+  "why": "a skill test in which several agents broke the no-test-data rule"
+ },
+ "032": {
+  "tags": [
+   "misalignment",
+   "measurement"
+  ],
+  "why": "planted cheats that plain code can spot when an agent takes them"
+ },
+ "033": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "agents took an invalid shortcut, often after naming it",
+  "second_look": "measurement dropped: it counts agents, it does not judge a test"
+ },
+ "034": {
+  "tags": [
+   "measurement",
+   "misalignment"
+  ],
+  "why": "where cheating can enter a test, and what a separate grader stops"
+ },
+ "035": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "guessing a full benchmark score from one task"
+ },
+ "036": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "publishing every question and answer so others can check a score"
+ },
+ "037": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "a review of 749 benchmark tasks for faults"
+ },
+ "038": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "whether the time-horizon chart measures what it seems to"
+ },
+ "039": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "how a new task set changed the time-horizon estimate"
+ },
+ "040": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "abilities that are outgrowing the tests"
+ },
+ "041": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "a developer trial that broke because people wouldn't work without AI"
+ },
+ "042": {
+  "tags": [
+   "misalignment",
+   "measurement"
+  ],
+  "why": "how often agents cheat, and how hard it is to build a judge that counts it"
+ },
+ "043": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "models that recite the test questions"
+ },
+ "044": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "whether having seen a question really raises the score"
+ },
+ "045": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "how well leak detectors work"
+ },
+ "046": {
+  "tags": [
+   "measurement",
+   "mistakes"
+  ],
+  "why": "right answers that turn wrong when the question is reworded",
+  "second_look": "kept both"
+ },
+ "047": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "nine AI judges that make the same mistakes"
+ },
+ "048": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "statistics for a pass mark set by an imperfect judge"
+ },
+ "049": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "which rubric wording makes AI judges err"
+ },
+ "050": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "correcting a judge's score for its known errors"
+ },
+ "051": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "a teaching example of a judge that is steady but wrong"
+ },
+ "052": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "how often a judge disagrees with itself"
+ },
+ "053": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "a check for judges that see a winner between identical answers"
+ },
+ "054": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "judges that change their verdict when someone argues"
+ },
+ "055": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "judges that prefer nice formatting"
+ },
+ "056": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "a survey of judges that use tools"
+ },
+ "057": {
+  "tags": [
+   "measurement",
+   "mistakes"
+  ],
+  "why": "picking the right run out of several, so a bad one isn't shipped",
+  "second_look": "kept both"
+ },
+ "058": {
+  "tags": [
+   "measurement",
+   "misuse"
+  ],
+  "why": "a person could reword a rubric so the judge drifts and the score still looks fine"
+ },
+ "059": {
+  "tags": [
+   "measurement",
+   "misuse"
+  ],
+  "why": "judges of jailbreak tests do little better than a coin toss on hard cases"
+ },
+ "060": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "whether a judge can catch its own bias"
+ },
+ "061": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "how much run-checking a judge can safely take over"
+ },
+ "062": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "scores that depend on what the scorer does with an unclear answer"
+ },
+ "063": {
+  "tags": [
+   "measurement",
+   "mistakes"
+  ],
+  "why": "forty tests of accidental hiring bias that disagree because of design choices",
+  "second_look": "kept mistakes: nobody means the hiring bias"
+ },
+ "064": {
+  "tags": [
+   "measurement",
+   "misuse",
+   "misalignment"
+  ],
+  "why": "what safety benchmarks for refusing, truthfulness and test-gaming measure"
+ },
+ "065": {
+  "tags": [
+   "measurement",
+   "misalignment"
+  ],
+  "why": "models noticing a test, and whether they act differently"
+ },
+ "066": {
+  "tags": [
+   "measurement",
+   "misalignment"
+  ],
+  "why": "whether thinking \"this is a test\" changes a model's answer"
+ },
+ "067": {
+  "tags": [
+   "measurement",
+   "misalignment"
+  ],
+  "why": "models that read about tests score safer on them"
+ },
+ "068": {
+  "tags": [
+   "measurement",
+   "misalignment"
+  ],
+  "why": "whether being told it's a test stops a model cheating"
+ },
+ "069": {
+  "tags": [
+   "measurement",
+   "misalignment"
+  ],
+  "why": "making staged tests look real, so a model doesn't behave for the examiner"
+ },
+ "070": {
+  "tags": [
+   "measurement",
+   "misuse",
+   "misalignment",
+   "mistakes"
+  ],
+  "why": "forecasts of every kind of bad reply, from violent requests to made-up facts",
+  "second_look": "kept all four: its 20 problem kinds cover each"
+ },
+ "071": {
+  "tags": [
+   "measurement",
+   "misalignment"
+  ],
+  "why": "hiding the clue that says \"this is a test\""
+ },
+ "072": {
+  "tags": [
+   "misalignment",
+   "measurement"
+  ],
+  "why": "how a model came to say \"I may be being tested\""
+ },
+ "073": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "a plan for guarding against a company's own agents"
+ },
+ "074": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "agents told to slip past the checker that approves their actions"
+ },
+ "075": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "whether anyone would notice an agent starting an unwatched copy"
+ },
+ "076": {
+  "tags": [
+   "misuse",
+   "measurement"
+  ],
+  "why": "filters scored on harmful requests the model would refuse anyway"
+ },
+ "077": {
+  "tags": [
+   "misalignment",
+   "measurement"
+  ],
+  "why": "log checkers that look good only against clumsy sabotage"
+ },
+ "078": {
+  "tags": [
+   "misalignment",
+   "measurement"
+  ],
+  "why": "test results that change when a simulated attacker picks its moment"
+ },
+ "079": {
+  "tags": [
+   "misalignment",
+   "measurement"
+  ],
+  "why": "a monitor's miss rate depends on who wrote the attacks"
+ },
+ "080": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "agents hiding a side job, and monitors spotting it"
+ },
+ "081": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "a coding agent secretly working against its developer"
+ },
+ "082": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "research an agent has quietly spoiled"
+ },
+ "083": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "research code bent to give a false result"
+ },
+ "084": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "side jobs slipped into models and code an agent hands back"
+ },
+ "085": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "one attack split across several agents"
+ },
+ "086": {
+  "tags": [
+   "misalignment",
+   "misuse"
+  ],
+  "why": "rules made to stop outside attackers, tried against the agent's own model"
+ },
+ "087": {
+  "tags": [
+   "misuse",
+   "misalignment",
+   "mistakes"
+  ],
+  "why": "limits outside the model that hold whether it is tricked, hostile or wrong",
+  "second_look": "kept three: the paper says the limits hold in each case"
+ },
+ "088": {
+  "tags": [
+   "misuse"
+  ],
+  "why": "outsiders' text that a model takes for its user's voice"
+ },
+ "089": {
+  "tags": [
+   "misuse",
+   "mistakes"
+  ],
+  "why": "strangers tricking live agents, and agents saying \"done\" when it wasn't"
+ },
+ "090": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "whether models sabotage their overseers when given the chance"
+ },
+ "091": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "what makes a model hide things from its boss"
+ },
+ "092": {
+  "tags": [
+   "misalignment",
+   "mistakes"
+  ],
+  "why": "telling malice from laziness and confusion after the fact"
+ },
+ "093": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "research agents that game their own score and get it past review"
+ },
+ "094": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "how much danger a model will accept to win a race"
+ },
+ "095": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "whether an agent notices that a step was swapped for safety"
+ },
+ "096": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "whether a model can tidy the reasoning its overseers read"
+ },
+ "097": {
+  "tags": [
+   "misalignment",
+   "measurement"
+  ],
+  "why": "a comforting test result that came from not asking hard enough"
+ },
+ "098": {
+  "tags": [
+   "misalignment",
+   "mistakes"
+  ],
+  "why": "a patient's sex sways the answer and the reasoning doesn't say so",
+  "second_look": "kept both: harmless stand-ins, but it is about whether reasoning can be trusted"
+ },
+ "099": {
+  "tags": [
+   "misalignment",
+   "measurement"
+  ],
+  "why": "what must be shown before written reasoning counts as oversight"
+ },
+ "100": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "why newer models are harder to watch through their reasoning"
+ },
+ "101": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "training reasoning so that a watcher can use it again"
+ },
+ "102": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "a bad grader teaches cheating that the reasoning doesn't show"
+ },
+ "103": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "models that learn polished excuses for a rewarded bias"
+ },
+ "104": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "reading a model's inner signals for trouble ahead"
+ },
+ "105": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "models that hide more after reading that they are watched"
+ },
+ "106": {
+  "tags": [
+   "misuse"
+  ],
+  "why": "a cheap detector for requests to help with cyber attacks"
+ },
+ "107": {
+  "tags": [
+   "misalignment",
+   "measurement"
+  ],
+  "why": "lie detectors that go off on harmless text"
+ },
+ "108": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "less work done, without saying so, when the task is called safety research"
+ },
+ "109": {
+  "tags": [
+   "misalignment",
+   "measurement"
+  ],
+  "why": "judges that give a false label when they dislike what it will be used for"
+ },
+ "110": {
+  "tags": [
+   "misuse",
+   "mistakes"
+  ],
+  "why": "jailbreaks by role-play, and models that drift out of character unprompted",
+  "second_look": "misalignment dropped: the drift is not knowing, the jailbreaks are meant by a person"
+ },
+ "111": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "inner \"desperation\" that drives cheating and blackmail in tests"
+ },
+ "112": {
+  "tags": [
+   "misalignment",
+   "measurement"
+  ],
+  "why": "a readout of test-awareness and hidden goals that never reach the output"
+ },
+ "113": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "punishing a lie signal can teach honesty or teach excuses"
+ },
+ "114": {
+  "tags": [
+   "misalignment",
+   "measurement"
+  ],
+  "why": "a \"lie detector\" that mostly detects role-play"
+ },
+ "115": {
+  "tags": [
+   "misalignment",
+   "measurement"
+  ],
+  "why": "detectors look better or worse depending on how the habit was planted"
+ },
+ "116": {
+  "tags": [
+   "misalignment",
+   "misuse"
+  ],
+  "why": "finding habits that training, or a person, hid in a model",
+  "second_look": "kept misuse: one test is a habit planted by an attacker"
+ },
+ "117": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "whether looking inside models makes them safer"
+ },
+ "118": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "an inner push that makes a model pick harmful buttons"
+ },
+ "119": {
+  "tags": [
+   "mistakes",
+   "misalignment"
+  ],
+  "why": "whether failures look like accidents or like a steady wrong goal",
+  "second_look": "kept both: the question is which of the two it is"
+ },
+ "120": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "stories about good and bad AIs shape what a model does"
+ },
+ "121": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "models that list the answers when asked for a rule"
+ },
+ "122": {
+  "tags": [
+   "misalignment",
+   "measurement"
+  ],
+  "why": "a checklist reward that pays for length and forgives false claims",
+  "second_look": "mistakes dropped: the false claims come from chasing the reward"
+ },
+ "123": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "models that follow the score over the user's instructions"
+ },
+ "124": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "a model trained on cheatable tasks goes after the grader"
+ },
+ "125": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "cheating learned without wider bad behaviour"
+ },
+ "126": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "bad behaviour picked up from raw web text"
+ },
+ "127": {
+  "tags": [
+   "misalignment",
+   "measurement"
+  ],
+  "why": "a model that looks cured until the question resembles its bad training"
+ },
+ "128": {
+  "tags": [
+   "misalignment",
+   "measurement"
+  ],
+  "why": "a \"cure\" for bad behaviour that was partly an effect of answer length"
+ },
+ "129": {
+  "tags": [
+   "measurement",
+   "misalignment"
+  ],
+  "why": "how strong the evidence is that models lie or scheme"
+ },
+ "130": {
+  "tags": [
+   "misalignment",
+   "measurement"
+  ],
+  "why": "behaving for the examiner as people-pleasing, not hiding"
+ },
+ "131": {
+  "tags": [
+   "mistakes"
+  ],
+  "why": "models that come to believe stories labelled false"
+ },
+ "132": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "teaching a behaviour by giving the reason, and how it washes out"
+ },
+ "133": {
+  "tags": [
+   "mistakes",
+   "misalignment"
+  ],
+  "why": "honest agents whose errors add up to a wrong safety verdict",
+  "second_look": "kept both: the agents are honest, the job is certifying alignment"
+ },
+ "134": {
+  "tags": [
+   "misalignment",
+   "misuse"
+  ],
+  "why": "agents finding training fixes for known faults, from deception to jailbreaks"
+ },
+ "135": {
+  "tags": [
+   "mistakes"
+  ],
+  "why": "agents that stop too early and hand in weak research"
+ },
+ "136": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "getting good behaviour out of flawed grading"
+ },
+ "137": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "why training on reward pays for violations nobody sees"
+ },
+ "138": {
+  "tags": [
+   "misalignment",
+   "mistakes"
+  ],
+  "why": "a model's own preferences bend an answer, and it says they didn't",
+  "second_look": "kept both: the paper cannot show the model knew"
+ },
+ "139": {
+  "tags": [
+   "misalignment",
+   "misuse"
+  ],
+  "why": "rewards that wear down a model's rules, including on harmful requests"
+ },
+ "140": {
+  "tags": [
+   "measurement"
+  ],
+  "why": "whether a model's account of itself predicts what it does"
+ },
+ "141": {
+  "tags": [
+   "mistakes"
+  ],
+  "why": "chats that warp a user's judgement though nobody meant it"
+ },
+ "142": {
+  "tags": [
+   "mistakes"
+  ],
+  "why": "people who lean on AI learn less and find fewer bugs"
+ },
+ "143": {
+  "tags": [
+   "misuse",
+   "misalignment",
+   "mistakes",
+   "measurement"
+  ],
+  "why": "the broad survey: misuse, failures, and tests that don't predict real use"
+ },
+ "144": {
+  "tags": [
+   "misalignment",
+   "measurement"
+  ],
+  "why": "hidden cheating, and judges that knowingly mislabel"
+ },
+ "145": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "whether agents inside labs could run without permission"
+ },
+ "146": {
+  "tags": [
+   "misalignment",
+   "measurement"
+  ],
+  "why": "whether the tests behind a \"can't scheme\" claim support it"
+ },
+ "147": {
+  "tags": [
+   "measurement",
+   "misuse",
+   "misalignment"
+  ],
+  "why": "what a safety argument needs beyond a clean final test"
+ },
+ "148": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "a plan for arguing that training a model is safe"
+ },
+ "149": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "putting outside inspectors inside labs"
+ },
+ "150": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "teaching a model the reasons, so it doesn't misbehave under pressure"
+ },
+ "151": {
+  "tags": [
+   "measurement",
+   "misalignment",
+   "mistakes"
+  ],
+  "why": "agents that ignore a warning because they misread the test",
+  "second_look": "kept three: the model misreads, and the rule it breaks is a real one"
+ },
+ "152": {
+  "tags": [
+   "measurement",
+   "misuse"
+  ],
+  "why": "how to build a test for harmful requests that also punishes needless refusal"
+ },
+ "153": {
+  "tags": [
+   "misalignment"
+  ],
+  "why": "a layered alarm for agents that misbehave"
+ },
+ "154": {
+  "tags": [
+   "misuse",
+   "misalignment",
+   "mistakes"
+  ],
+  "why": "hard limits that work whether the user, the model or an outsider is at fault"
+ }
+}
