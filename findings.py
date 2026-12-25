@@ -140,7 +140,7 @@ FINDINGS: list[dict[str, Any]] = [
             ("096", "Models look bad at shaping their thoughts on purpose. Claude Sonnet 4.5 managed it 2.7% of the time, against 61.9% for its answers."),
             ("097", "That may only mean nobody asked well. A tiny bit of training took one small model from 1% to 39% on rules it had never seen."),
             ("100", "In OpenAI’s own check, the model with more control over its thoughts was no better at slipping past a monitor."),
-            ("105", "At a realistic dose, with such documents 10% of the mix, the effect in this paper all but vanished."),
+            ("105", "At the smallest dose tested, with such documents 10% of the mix, the effect in this paper all but vanished."),
             ("101", "It can be trained back in part. One method raised the catch rate from 1.4% to 37.4%."),
         ],
         "read": "[[096]] and [[097]] measured the same skill and point opposite ways. The second asked harder. Watch actions, changes and logs first. Treat the reasoning as a bonus.",

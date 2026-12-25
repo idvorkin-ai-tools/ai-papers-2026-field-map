@@ -6,7 +6,7 @@ date: 2026-10-21 (version 2, 2026-12-02, read here)
 who: Usman Anwar, Tim Bakker and others (Cambridge, Qualcomm AI Research, Mila)
 group: Oversight, monitoring and control
 code: none stated
-read: partial (main text and appendices A to C in full; appendices D to I skimmed for numbers)
+read: full (main text and all appendices; charts not seen, and some of their raw-data tables only skimmed)
 status: done
 line: An extra training step that ties written reasoning to the answer raised a monitor's catch rate on cheating code from 1.4% to 37.4%, so it helps, but most cheats still slip by.
 importance: 3
@@ -30,11 +30,11 @@ The authors tried it on three models whose reasoning had been spoiled in differe
 ## How far to trust it
 My judgement: a real effect, sold a little hard.
 
-The weakest point is the abstract's "most or all of the lost monitorability". On the squeezed models it recovered between a quarter and just over half on average. On the coder, 63% of cheats still pass unseen.
+The weakest point is the abstract's "most or all of the lost monitorability". On the squeezed models it won back a quarter to just over half in the main setting, and anywhere from 12% to 79% across all settings (Table 20). On the coder, 63% of cheats still pass unseen.
 
 Much of the gain comes from the model behaving better, not confessing more. That is welcome, but it is a different result. The damage was also made on purpose, and one of the two concealment set-ups would not reproduce on two other models. Nobody tested whether later training or a determined model undoes the fix; the authors say so.
 
-Good: several comparison methods, repeated runs, three different judges on one test, and checks that longer text or copied answers don't explain the gains.
+Good: several comparison methods, repeated runs, three different judges on one test, and checks that copied answers don't explain the gains. Longer text doesn't either, except on the squeezed models, where simply paying for length did about as well (Appendix I.1).
 
 ## What it means if you run coding agents
 Nothing much in practice, since only people who train models can use it. It is the hopeful counterpoint to number 100 if you write about reasoning as a safety net.

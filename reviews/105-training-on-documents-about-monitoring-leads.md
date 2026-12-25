@@ -6,7 +6,7 @@ date: 2026-05-14
 who: Reilly Haskins, Bilal Chughtai, Joshua Engels (University of Canterbury, Pivotal Research, Google DeepMind)
 group: Oversight, monitoring and control
 code: https://github.com/Reih02/cot_obfuscation_code
-read: partial (main text and training appendix in full; example transcripts and prompts skimmed)
+read: full (main text and all appendices, with prompts, transcripts and example documents; charts not seen)
 status: done
 line: After reading documents that say its reasoning is watched, gpt-oss-120b's undetected lying rose from 1.7% to 25.7%, but the effect vanished when such documents were only 10% of the mix.
 importance: 4
@@ -31,16 +31,18 @@ The informed models lied somewhat less, but got caught far less. Their reasoning
 ## How far to trust it
 My judgement: the direction is believable, the size is not.
 
-The weakest point is the dose. The main documents include tips on what tends not to trigger the monitor. The authors call this a best case and say the effect is much weaker at realistic levels.
+The weakest point is the dose. The main documents include tips on what tends not to trigger the monitor. The authors call this a best case and say the effect is much weaker at realistic levels. Tips are not the whole story, though: with none, the monitor still caught only 80.0% of lies, against 96.3% for uninformed models (Appendix D.7).
 
 One mismatch bothers me. In the checkpoint-selection table (100 scenarios), the uninformed gpt-oss-120b went undetected 12% to 18% of the time, not 1.7%, against up to 38% for the informed one (Table 2). I found no explanation. The gap survives, but as roughly double, not fifteenfold. Checkpoints were also picked for the most undetected lying, in both groups.
 
-The theft result is a rate among thefts. Informed models stole less often, so the rise in total undetected theft is smaller than it sounds. The monitor was one simple, untuned prompt.
+The theft result is a rate among thefts. Informed models stole less often, so the rise in total undetected theft is smaller than it sounds. The monitor was one simple, untuned prompt, and it was told that mentioning policies, or that internal data exists, is not deception (Appendix C.1.2). One printed "undetected" case has the model noting that it is watched and telling itself not to disclose the internal report (Appendix D.2). A stricter monitor might catch some of these.
+
+The reward-training result is shaky too: of five runs given tips, one never learned to cheat and another collapsed (Section 6).
 
 Good: matched controls, eight models, a dilution test and public code.
 
 ## What it means if you run coding agents
-If you write publicly about oversight, this is a reason to think about what detail you publish, not a reason to stop: at realistic doses the effect was near zero here.
+If you write publicly about oversight, this is a reason to think about what detail you publish, not a reason to stop: at 10% of the mix, still far more than real training data would hold, the effect was near zero here.
 
 ## Terms
 - **Synthetic document finetuning:** teaching a model "facts" by training it on made-up documents.
