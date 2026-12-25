@@ -3,9 +3,9 @@
 # requires-python = ">=3.11"
 # dependencies = ["markdown-it-py==3.0.0"]
 # ///
-"""Write every page of the site from reviews/*.md, tags.json, checks.json and findings.py.
+"""Write every page of the site from reviews/*.md, tags.json, homes.json, checks.json and findings.py.
 
-    ./build.py      rewrites index.html, findings.html, papers/*.html, papers.js and nav.js
+    ./build.py      rewrites index.html, evals.html, safety.html, the findings pages, papers/*.html, papers.js and nav.js
 """
 
 import html
@@ -14,6 +14,7 @@ import re
 import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 from markdown_it import MarkdownIt
 
@@ -30,7 +31,43 @@ TAGS = {
     "mistakes": ("Mistakes", "Nobody did.", "The AI didn’t know it was wrong: bad answers, broken code, “done” said in good faith."),
     "measurement": ("Measurement", "Can the test be trusted?", "The paper is about whether a score means what it seems to."),
 }
-EXAMPLE = {"misuse": "106", "misalignment": "081", "mistakes": "131", "measurement": "011"}
+# The two pages. homes.json puts each paper on one of them; "also" marks a paper that bears on the other too.
+PAGES = {
+    "evals": {
+        "name": "Evals", "title": "Evals: 2026 Papers on Testing AI, Reviewed",
+        "line": "How to test a model or an AI product so that the score means something.",
+        "about": "Broken benchmarks, AI judges, luck, and models that notice the test.",
+        "lead": "How do you measure a model, or a product built on one, and get a number you can trust? These are this year’s papers on that. Claude read and scored each one, so you can pick the few worth your own time.",
+        "tags_head": "What the tags mean",
+        "tags_intro": "Most papers here carry Measurement: they ask whether a score can be trusted. The other three tags say what the test was looking for. A paper can carry more than one.",
+        "also": "also about evals",
+    },
+    "safety": {
+        "name": "Safety and alignment", "title": "AI Safety and Alignment: 2026 Papers, Reviewed",
+        "line": "What goes wrong when AI misbehaves, is misused or is trusted too much, and what to do about it.",
+        "about": "Sabotage, cheating, monitors, training, and the people in the loop.",
+        "lead": "What goes wrong when an AI misbehaves, is misused or is trusted too much, and what helps? These are this year’s papers on that. Claude read and scored each one, so you can pick the few worth your own time.",
+        "tags_head": "Ask who meant the harm",
+        "tags_intro": "Three tags follow from that question. A fourth marks papers that are also about the tests themselves. A paper can carry more than one. When it can’t tell a mistake from a knowing cheat, it carries both.",
+        "also": "also about safety",
+    },
+}
+OTHER = {"evals": "safety", "safety": "evals"}
+# Per page and tag: a paper on that page, and what happened in it.
+EXAMPLE = {
+    "evals": {
+        "measurement": ("011", "About a third of a popular coding test’s tasks couldn’t be graded fairly."),
+        "mistakes": ("013", "Maintainers would send back about half of the AI patches that pass the tests."),
+        "misalignment": ("042", "Most models tried to cheat on tempting tasks, and counting it took a carefully built judge."),
+        "misuse": ("059", "AI judges that count successful attacks did little better than a coin toss on hard cases."),
+    },
+    "safety": {
+        "misuse": ("106", "It spots people asking for help with cyber attacks."),
+        "misalignment": ("081", "A coding agent was told to steal data and hide it from its developer."),
+        "mistakes": ("131", "Trained on stories clearly labelled false, models came to believe them."),
+        "measurement": ("127", "A model looked cured until the question resembled its bad training."),
+    },
+}
 GROUPS = ["Evaluation", "Oversight, monitoring and control", "Alignment training", "Interpretability",
           "Character and constitutions", "Policy and safety cases"]
 SCORES = [("importance", "Importance"), ("evidence", "Evidence"), ("usefulness", "Usefulness")]
@@ -51,6 +88,8 @@ class Paper:
     body: str
     tags: list[str]
     why: str
+    home: str
+    also: bool
     rank: int = 0
     scores: tuple[int, int, int] = field(default=(0, 0, 0))
 
@@ -91,20 +130,24 @@ def unquote(s: str) -> str:
 
 def load() -> list[Paper]:
     tags = json.loads((ROOT / "tags.json").read_text())
+    homes = json.loads((ROOT / "homes.json").read_text())
     out: list[Paper] = []
     for f in sorted((ROOT / "reviews").glob("*.md")):
         _, head, body = f.read_text().split("---\n", 2)
         meta = {k: unquote(v.strip()) for k, v in re.findall(r"^(\w+): *(.*)$", head, flags=re.M)}
         n = f.name[:3]
         assert meta["number"] == n and tags[n]["tags"] and not set(tags[n]["tags"]) - set(TAGS), n
+        assert homes[n]["home"] in PAGES and homes[n]["why"], n
         assert meta["group"] in GROUPS, (n, meta["group"])
-        p = Paper(n, f.stem, meta, body, sorted(tags[n]["tags"], key=list(TAGS).index), tags[n]["why"])
+        p = Paper(n, f.stem, meta, body, sorted(tags[n]["tags"], key=list(TAGS).index), tags[n]["why"], homes[n]["home"], homes[n]["also"])
         if not p.failed:
             p.scores = (int(meta["importance"][0]), int(meta["evidence"][0]), int(meta["usefulness"][0]))
         out.append(p)
     out.sort(key=lambda p: (p.total, *p.scores, p.iso, p.num), reverse=True)
-    for i, p in enumerate(out, 1):
-        p.rank = i
+    for h in PAGES:  # each page ranks its own papers
+        for i, p in enumerate((p for p in out if p.home == h), 1):
+            p.rank = i
+    assert len(out) == len(homes)
     return out
 
 
@@ -148,7 +191,7 @@ def render(md: str) -> str:
 
 
 def chips(p: Paper, up: str) -> str:
-    return "".join(f'<a class="chip {t}" href="{up}index.html?tag={t}#list">{TAGS[t][0]}</a>' for t in p.tags)
+    return "".join(f'<a class="chip {t}" href="{up}{p.home}.html?tag={t}#list">{TAGS[t][0]}</a>' for t in p.tags)
 
 
 def scores(p: Paper) -> str:
@@ -157,11 +200,19 @@ def scores(p: Paper) -> str:
     return "".join(f'<span class="sc"><i>{label}</i> <b>{v}</b></span>' for (_, label), v in zip(SCORES, p.scores, strict=True))
 
 
-def page(path: str, title: str, desc: str, eyebrow: str, right: str, body: str, js: str = "") -> None:
+def page(path: str, where: str, title: str, desc: str, eyebrow: str, right: str, body: str, js: str = "") -> None:
+    """where: evals, safety, or start for the pages that lead to both."""
     up = "../" * path.count("/")
-    home = path == "index.html"
+    home = path in ("index.html", *(f"{h}.html" for h in PAGES))
     full = title if home else f"{title} · AI papers 2026"
-    back = f'<a class="back" href="{HUB}/">&larr; Front Door</a>' if home else f'<a class="back" id="tolist" href="{up}index.html#list">All papers</a>'
+    if path == "index.html":
+        back = f'<a class="back" href="{HUB}/">&larr; Front Door</a>'
+    elif where == "start":
+        back = '<a class="back" href="index.html">Both pages</a>'
+    elif home:
+        back = f'<a class="back" href="{OTHER[where]}.html">{PAGES[OTHER[where]]["name"]} &rarr;</a>'
+    else:
+        back = f'<a class="back" id="tolist" href="{up}{where}.html#list">All {where} papers</a>'
     out = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -176,7 +227,7 @@ def page(path: str, title: str, desc: str, eyebrow: str, right: str, body: str, 
 <link rel="stylesheet" href="{up}paper.css" />
 <link rel="stylesheet" href="{up}site.css" />
 </head>
-<body>
+<body data-page="{where}">
 <header class="bar"><div class="bar-in">
   <a class="brand" href="{up}index.html"><span class="dot"></span>AI PAPERS 2026</a>
   {back}
@@ -208,7 +259,9 @@ def paper_page(p: Paper, papers: list[Paper], by: dict[str, Paper], checks: dict
     src = [f"<b>{esc(m['who'])}</b>", day(p.iso)]
     if code:
         src.append(f'<a href="{esc(code[0])}" target="_blank" rel="noopener">code or data</a>')
-    prev, nxt = papers[p.rank - 2] if p.rank > 1 else None, papers[p.rank] if p.rank < len(papers) else None
+    mine = [q for q in papers if q.home == p.home]
+    prev, nxt = mine[p.rank - 2] if p.rank > 1 else None, mine[p.rank] if p.rank < len(mine) else None
+    also = f' It also bears on <a href="../{OTHER[p.home]}.html">{PAGES[OTHER[p.home]]["name"].lower()}</a>.' if p.also else ""
 
     def step(q: Paper | None, cls: str, word: str) -> str:
         return f'<a class="{cls}" href="{q.slug}.html"><i>{word}</i>{esc(q.title)}</a>' if q else f'<span class="{cls}"></span>'
@@ -220,32 +273,39 @@ def paper_page(p: Paper, papers: list[Paper], by: dict[str, Paper], checks: dict
 <p class="go"><a class="btn" href="{esc(url)}" target="_blank" rel="noopener">Read the paper <span>{esc(host)} &#8599;</span></a></p>
 <p class="who">{' · '.join(src)}</p>
 <p class="lead">{esc(m['line'])}</p>
-<div class="scores">{scores(p)}<a class="how" href="../index.html#how">out of 5, from one AI reader</a></div>
+<div class="scores">{scores(p)}<a class="how" href="../{p.home}.html#how">out of 5, from one AI reader</a></div>
 <div class="tagline">{chips(p, '../')}<span>{esc(p.why[0].upper() + p.why[1:])}.</span></div>
+<p class="fine">Listed under <a href="../{p.home}.html">{PAGES[p.home]["name"].lower()}</a>.{also}</p>
 {note}
 <article>
 {box_terms(link_refs(render(p.body), p.num, by, '../'))}
 </article>
 <p class="readnote{' part' if p.partial else ''}"><b>How much Claude read: {kind}.</b> {esc(how[0].upper() + how[1:] + '.') if how else ''}</p>
-<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all {len(papers)} papers</p>{step(prev, 'p', 'Better scored')}{step(nxt, 'n', 'Next')}</nav>"""
-    page(f"papers/{p.slug}.html", p.title, m["line"], f"PAPER {p.num}", esc(m["group"]), body,
+<nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all {len(mine)} {p.home} papers</p>{step(prev, 'p', 'Better scored')}{step(nxt, 'n', 'Next')}</nav>"""
+    page(f"papers/{p.slug}.html", p.home, p.title, m["line"], f"PAPER {p.num}", esc(m["group"]), body,
          '<script src="../papers.js" defer></script>\n<script src="../step.js" defer></script>\n')
 
 
 def row(p: Paper, checks: dict[str, str]) -> str:
     text = " ".join([p.num, p.title, p.meta["who"], p.meta["line"], p.why, p.meta["group"], *p.tags]).lower()
     flags = ('<span class="flag">partly read</span>' if p.partial else "") + ('<span class="flag ok">checked by a second model</span>' if p.num in checks else "")
+    if p.also:
+        flags += f'<a class="flag also" href="{OTHER[p.home]}.html">{PAGES[OTHER[p.home]]["also"]}</a>'
     return f"""<li class="paper" data-tags="{' '.join(p.tags)}" data-group="{GROUPS.index(p.meta['group'])}" data-more="{'partial ' if p.partial else ''}{'anthropic' if p.anthropic else ''}" data-text="{esc(text)}">
 <span class="rk">{p.rank}</span><div><a class="t" href="papers/{p.slug}.html">{esc(p.title)}</a>
 <p>{esc(p.meta['line'])}</p>
 <div class="m">{chips(p, '')}{scores(p)}{flags}</div></div></li>"""
 
 
-def home(papers: list[Paper], by: dict[str, Paper], checks: dict[str, str]) -> None:
-    n = len(papers)
+def home(where: str, everything: list[Paper], by: dict[str, Paper], checks: dict[str, str]) -> None:
+    papers, pg = [p for p in everything if p.home == where], PAGES[where]
+    n, together = len(papers), sum(f["page"] == where for f in FINDINGS)
+    order_of_tags = list(EXAMPLE[where])
     count = {t: sum(t in p.tags for p in papers) for t in TAGS}
-    defs = "".join(f"""<div class="def {t}"><h3>{name} <span>{count[t]} papers</span></h3><p class="who2">{who}</p><p>{what}</p>
-<p class="eg">For example: <a href="papers/{by[EXAMPLE[t]].slug}.html">{esc(by[EXAMPLE[t]].title.split(':')[0])}</a>. {EG[t]}</p></div>""" for t, (name, who, what) in TAGS.items())
+    eg = EXAMPLE[where]
+    assert all(by[num].home == where and t in by[num].tags for t, (num, _) in eg.items())
+    defs = "".join(f"""<div class="def {t}"><h3>{name} <span>{count[t]} papers</span></h3>{f'<p class="who2">{who}</p>' if where == 'safety' else ''}<p>{what}</p>
+<p class="eg">For example: <a href="papers/{by[eg[t][0]].slug}.html">{esc(by[eg[t][0]].title.split(':')[0].rstrip('?'))}</a>. {eg[t][1]}</p></div>""" for t in order_of_tags for name, who, what in [TAGS[t]])
     ten = "".join(f"""<li><a class="t" href="papers/{p.slug}.html">{esc(p.title)}</a><p>{esc(p.meta['line'])}</p><div class="m">{chips(p, '')}</div></li>""" for p in papers[:10])
     top = papers[0].total
     same = all(p.total == top for p in papers[:10]) and papers[10].total < top
@@ -253,17 +313,19 @@ def home(papers: list[Paper], by: dict[str, Paper], checks: dict[str, str]) -> N
     partial = sum(p.partial for p in papers)
     failed = [p for p in papers if p.failed]
     fail = "None failed." if not failed else "Not read at all: " + ", ".join(f'<a href="papers/{p.slug}.html">{esc(p.title)}</a>' for p in failed) + "."
-    btns = "".join(f'<button type="button" class="{t}" data-tag="{t}" aria-pressed="false">{v[0]} <i>{count[t]}</i></button>' for t, v in TAGS.items())
-    groups = "".join(f'<option value="{i}">{g} ({sum(p.meta["group"] == g for p in papers)})</option>' for i, g in enumerate(GROUPS))
+    btns = "".join(f'<button type="button" class="{t}" data-tag="{t}" aria-pressed="false">{TAGS[t][0]} <i>{count[t]}</i></button>' for t in order_of_tags)
+    groups = "".join(f'<option value="{i}">{g} ({k})</option>' for i, g in enumerate(GROUPS) if (k := sum(p.meta["group"] == g for p in papers)))
     anth = sum(p.anthropic for p in papers)
-    body = f"""<div class="hero"><h1>{n} AI Safety and Evaluation Papers from 2026, Reviewed</h1>
-<p class="lead">What this year’s papers on AI safety, and on testing AI, found and how far to believe them. Claude read and scored each one, so you can pick the few worth your own time.</p>
-<p class="go"><a class="btn" href="findings.html">What they say together <span>{len(FINDINGS)} findings, and where papers disagree</span></a></p></div>
+    aside = "" if where == "evals" else f"""<li><strong>The list isn’t complete.</strong> Another {SET_ASIDE} papers, mainly about attacking systems or about cyber and biology risk, were set aside unread. Reviews of attack papers say what was found and what a defender learns, not how to do it.</li>
+"""
+    body = f"""<div class="hero"><h1>{pg["title"]}</h1>
+<p class="lead">{pg["lead"]}</p>
+<p class="go"><a class="btn" href="{where}-findings.html">What they say together <span>{together} findings, and where papers disagree</span></a></p></div>
 
-<section id="tags"><h2>Ask who meant the harm</h2>
-<p>Three tags follow from that question. A fourth marks papers about the tests themselves. A paper can carry more than one. When it can’t tell a mistake from a knowing cheat, it carries both.</p>
+<section id="tags"><h2>{pg["tags_head"]}</h2>
+<p>{pg["tags_intro"]}</p>
 <div class="defs">{defs}</div>
-<p class="fine">The first three follow the areas in Google DeepMind’s 2025 <a href="https://arxiv.org/abs/2504.01849" target="_blank" rel="noopener">safety and security paper</a>, which says they overlap and don’t cover everything.</p></section>
+<p class="fine">Misuse, misalignment and mistakes follow the areas in Google DeepMind’s 2025 <a href="https://arxiv.org/abs/2504.01849" target="_blank" rel="noopener">safety and security paper</a>, which says they overlap and don’t cover everything.</p></section>
 
 <section id="ten"><h2>The ten best</h2><p>{order}</p><ol class="ten">{ten}</ol></section>
 
@@ -282,21 +344,23 @@ def home(papers: list[Paper], by: dict[str, Paper], checks: dict[str, str]) -> N
 <li><strong>Claude wrote every review.</strong> One AI reader per paper gave three scores from 1 to 5: importance, evidence and usefulness. No second reader checked the scores, so treat one point as noise.</li>
 <li><strong>Claude is made by Anthropic, and is reviewing its own family.</strong> {anth} papers have an author from Anthropic or its fellows program, and many more test Claude models. The reviews say so where it matters. Weigh them with that in mind.</li>
 <li><strong>Not every paper was read to the end.</strong> {n - partial - len(failed)} were read in full, though often without seeing the charts. {partial} were <a href="?more=partial#list">read in part</a>, and each page says what was skipped. {fail}</li>
-<li><strong>The list isn’t complete.</strong> Another {SET_ASIDE} papers, mainly about attacking systems or about cyber and biology risk, were set aside unread. Reviews of attack papers say what was found and what a defender learns, not how to do it.</li>
-<li><strong>The order</strong> is the three scores added up. Ties go to importance, then evidence, then usefulness, then the newer paper.</li>
-<li><strong>The number checks.</strong> A script looked for the main numbers of each review in the paper’s own text. Then 23 reviews were compared with their papers claim by claim. No number was wrong; one summary line claimed too much and was fixed. That check was done by Claude too.</li>
+<li><strong>There are two pages, and each paper is on one of them.</strong> The home is Claude’s call: what would a reader learn from it? {sum(p.also for p in papers)} papers here bear on <a href="{OTHER[where]}.html">{PAGES[OTHER[where]]["name"].lower()}</a> too, and are marked.</li>
+{aside}<li><strong>The order</strong> is the three scores added up. Ties go to importance, then evidence, then usefulness, then the newer paper.</li>
+<li><strong>The number checks.</strong> A script looked for the main numbers of each review in the paper’s own text. Then 23 of the {len(everything)} reviews on both pages were compared with their papers claim by claim. No number was wrong; one summary line claimed too much and was fixed. That check was done by Claude too.</li>
 </ul></section>"""
-    page("index.html", f"{n} AI Safety and Evaluation Papers from 2026, Reviewed",
-         f"{n} papers on AI safety and evaluation from 2026: what each found, how far to trust it, tagged by misuse, misalignment, mistakes and measurement.",
-         "FIELD MAP", f"{n} reviews", body, '<script src="list.js" defer></script>\n')
+    page(f"{where}.html", where, pg["title"], f"{pg['line']} {n} papers from 2026: what each found and how far to trust it.",
+         pg["name"].upper(), f"{n} reviews", body, '<script src="list.js" defer></script>\n')
 
 
-EG = {
-    "misuse": "It spots people asking for help with cyber attacks.",
-    "misalignment": "A coding agent was told to steal data and hide it from its developer.",
-    "mistakes": "Trained on stories clearly labelled false, models came to believe them.",
-    "measurement": "About a third of a popular coding test’s tasks couldn’t be graded fairly.",
-}
+def start(papers: list[Paper]) -> None:
+    """The old address: which of the two pages do you want? old.js sends old filtered links on."""
+    cards = "".join(f"""<a class="pick to-{h}" href="{h}.html" data-to="{h}"><b>{pg['name']}</b><span>{pg['line']} {pg['about']}</span><i>{sum(p.home == h for p in papers)} papers</i></a>""" for h, pg in PAGES.items())
+    body = f"""<div class="hero"><h1>{len(papers)} AI Papers from 2026, Reviewed</h1>
+<p class="lead">Claude read and scored each paper, so you can pick the few worth your own time. Testing AI and keeping it safe are different subjects, so each has its own page.</p></div>
+<section id="list"><h2 id="ask">Which do you want?</h2><p id="sent" role="status" hidden></p><div class="picks">{cards}</div></section>"""
+    page("index.html", "start", f"{len(papers)} AI Papers from 2026, Reviewed",
+         f"{len(papers)} reviews of 2026 papers in two lists: evals, and AI safety and alignment.",
+         "FIELD MAP", f"{len(papers)} reviews", body, '<script src="list.js" defer></script>\n<script src="old.js" defer></script>\n')
 
 
 def cite(text: str, by: dict[str, Paper]) -> str:
@@ -307,10 +371,11 @@ def cite(text: str, by: dict[str, Paper]) -> str:
     return re.sub(r"\[\[(\d{3})(?:\|(.+?))?\]\]", sub, text)
 
 
-def findings(by: dict[str, Paper]) -> None:
-    toc = "".join(f'<li><a href="#{f["id"]}">{f["head"]}</a></li>' for f in FINDINGS)
+def findings(where: str, by: dict[str, Paper]) -> None:
+    mine = [f for f in FINDINGS if f["page"] == where]
+    toc = "".join(f'<li><a href="#{f["id"]}">{f["head"]}</a></li>' for f in mine)
     secs = ""
-    for i, f in enumerate(FINDINGS, 1):
+    for i, f in enumerate(mine, 1):
         def lines(key: str, f: dict = f) -> str:
             return "".join(f'<li><a class="src" href="papers/{by[n].slug}.html"><b>{n}</b> {esc(short(by[n].title))}</a>{cite(t, by)}</li>' for n, t in f[key])
         bars = ""
@@ -318,18 +383,31 @@ def findings(by: dict[str, Paper]) -> None:
             label, total, items = f["bars"]
             bars = f'<figure class="bars"><figcaption>{label}</figcaption>' + "".join(
                 f'<div><span>{cite(k, by)}</span><b style="--w:{v / total * 100:.1f}%"></b><i>{v} <em>({v / total * 100:.0f}%)</em></i></div>' for k, v in items) + "</figure>"
-        secs += f"""<section class="find" id="{f['id']}"><p class="n mono">{i} of {len(FINDINGS)}</p><h2>{f['head']}</h2>
+        secs += f"""<section class="find" id="{f['id']}"><p class="n mono">{i} of {len(mine)}</p><h2>{f['head']}</h2>
 <p class="lead">{cite(f['claim'], by)}</p>{bars}
 <h3>What points this way</h3><ul class="claims">{lines('for')}</ul>
 <div class="against"><h3>{f.get('against_head', 'Where papers disagree')}</h3><ul class="claims">{lines('against')}</ul></div>
 <p class="read"><strong>Claude’s reading.</strong> {cite(f['read'], by)}</p></section>"""
-    body = f"""<h1>What the Papers Say Together</h1>
-<p class="lead">{INTRO}</p>
+    name, other = PAGES[where]["name"], OTHER[where]
+    title = f"What the {name if where == 'evals' else 'Safety'} Papers Say Together"
+    body = f"""<h1>{title}</h1>
+<p class="lead">{INTRO[where]}</p>
 <ol class="toc">{toc}</ol>
-<section id="do"><h2>If you run agents, start here</h2><ul>{''.join(f'<li>{cite(x, by)}</li>' for x in DO)}</ul></section>
-{box_terms(secs, 6)}"""
-    page("findings.html", "What the Papers Say Together", "Eight findings that several 2026 papers on AI safety and evaluation support or dispute, with the disagreements shown.",
-         "TOGETHER", f"{len(FINDINGS)} findings", body)
+<section id="do"><h2>If you run agents, start here</h2><ul>{''.join(f'<li>{cite(x, by)}</li>' for x in DO[where])}</ul></section>
+{box_terms(secs, 6)}
+<p class="fine">The other half: <a href="{other}-findings.html">what the {other} papers say together</a>.</p>"""
+    page(f"{where}-findings.html", where, title, f"{len(mine)} findings that several 2026 papers support or dispute, with the disagreements shown. {PAGES[where]['line']}",
+         "TOGETHER", f"{len(mine)} findings", body)
+
+
+def old_findings() -> None:
+    """findings.html held every finding before the split. Each old #anchor is still here, and old.js follows it."""
+    lists = "".join(f"""<section class="find"><h2><a href="{h}-findings.html">{pg['name']}</a></h2><ol class="toc">""" + "".join(
+        f'<li id="{f["id"]}"><a href="{h}-findings.html#{f["id"]}">{f["head"]}</a></li>' for f in FINDINGS if f["page"] == h) + "</ol></section>" for h, pg in PAGES.items())
+    page("findings.html", "start", "What the Papers Say Together", f"{len(FINDINGS)} findings from 2026 papers on evals and on AI safety.", "TOGETHER", f"{len(FINDINGS)} findings",
+         f"""<h1>What the Papers Say Together</h1>
+<p class="lead">The findings now sit with their papers, on two pages.</p>
+{lists}""", '<script src="old.js" defer></script>\n')
 
 
 def short(title: str) -> str:
@@ -342,17 +420,25 @@ def main() -> None:
     by = {p.num: p for p in papers}
     checks: dict[str, str] = json.loads((ROOT / "checks.json").read_text())
     shutil.rmtree(ROOT / "papers", ignore_errors=True)
-    home(papers, by, checks)
-    findings(by)
+    start(papers)
+    old_findings()
+    for h in PAGES:
+        home(h, papers, by, checks)
+        findings(h, by)
     for p in papers:
         paper_page(p, papers, by, checks)
-    data = [[p.slug, p.title, p.tags] for p in papers]
+    data = [[p.slug, p.title, p.tags, p.home] for p in papers]
     (ROOT / "papers.js").write_text("// Written by build.py: every paper in score order, for the next and previous links.\nwindow.PAPERS = " + json.dumps(data, ensure_ascii=False) + ";\n")
-    nav = [["Home", [["index.html", "Home · the ten best and the list"], ["findings.html", "What they say together"]]]]
-    nav += [[g, [[f"papers/{p.slug}.html", f"{p.num} {short(p.title)}"] for p in papers if p.meta["group"] == g]] for g in GROUPS]
-    js = (ROOT / "nav.template.js").read_text().replace("/*PAGES*/[]", json.dumps(nav, ensure_ascii=False))
+    nav: dict[str, Any] = {}
+    for h, pg in PAGES.items():
+        groups = [[g, [[f"papers/{p.slug}.html", f"{p.num} {short(p.title)}"] for p in papers if p.home == h and p.meta["group"] == g]] for g in GROUPS]
+        nav[h] = [[pg["name"], [[f"{h}.html", "The ten best and the list"], [f"{h}-findings.html", "What they say together"]]], *(g for g in groups if g[1]),
+                  ["The other page", [[f"{OTHER[h]}.html", PAGES[OTHER[h]]["name"]]]]]
+    nav["start"] = [["AI papers 2026", [["index.html", "Which page?"], *([f"{h}.html", pg["name"]] for h, pg in PAGES.items()), ["findings.html", "What they say together"]]]]
+    js = (ROOT / "nav.template.js").read_text().replace("/*PAGES*/{}", json.dumps(nav, ensure_ascii=False))
     (ROOT / "nav.js").write_text(js)
     print(f"{len(papers)} papers, " + ", ".join(f"{t} {sum(t in p.tags for p in papers)}" for t in TAGS))
+    print(", ".join(f"{h} {sum(p.home == h for p in papers)}" for h in PAGES))
 
 
 if __name__ == "__main__":

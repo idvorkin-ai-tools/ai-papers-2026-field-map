@@ -1,5 +1,12 @@
 // The list's filters. They live in the address (?tag=misuse,mistakes&group=1&more=partial&q=judge), so a view can be linked.
+// Shared with old.js: does this row match these tags, words, group and "more"?
+window.paperMatches = function (r, tags, words, group, more) {
+  var mine = r.dataset.tags.split(' ');
+  return tags.every(function (t) { return mine.indexOf(t) >= 0; }) && (!group || r.dataset.group === group) &&
+    (!more || r.dataset.more.split(' ').indexOf(more) >= 0) && words.every(function (w) { return r.dataset.text.indexOf(w) >= 0; });
+};
 (function () {
+  if (!document.getElementById('rows')) return;
   var rows = [].slice.call(document.querySelectorAll('#rows .paper'));
   var q = document.getElementById('q'), group = document.getElementById('group'), more = document.getElementById('more');
   var btns = [].slice.call(document.querySelectorAll('.tb button')), clear = document.getElementById('clear');
@@ -15,9 +22,7 @@
   function show() {
     var tags = on(), words = q.value.toLowerCase().split(/\s+/).filter(Boolean), n = 0;
     rows.forEach(function (r) {
-      var mine = r.dataset.tags.split(' ');
-      var ok = tags.every(function (t) { return mine.indexOf(t) >= 0; }) && (!group.value || r.dataset.group === group.value) &&
-        (!more.value || r.dataset.more.split(' ').indexOf(more.value) >= 0) && words.every(function (w) { return r.dataset.text.indexOf(w) >= 0; });
+      var ok = window.paperMatches(r, tags, words, group.value, more.value);
       r.hidden = !ok; if (ok) n++;
       var a = r.querySelector('.t'); // the paper's own next and previous follow the tags picked here
       a.href = a.getAttribute('href').split('?')[0] + (tags.length ? '?tag=' + tags.join(',') : '');

@@ -1,11 +1,12 @@
-# 154 AI Safety and Evaluation Papers from 2026, Reviewed
+# 154 AI Papers from 2026, Reviewed
 
-One page per paper, a list you can filter and link to, and a page of what the papers say together. Claude wrote the reviews; each page links the paper first.
+One page per paper, in two lists you can filter and link to: **evals** (how to test a model or an AI product well) and **safety and alignment** (what goes wrong and what to do about it). Each list has a page of what its papers say together. Claude wrote the reviews; each page links the paper first.
 
 - `reviews/*.md`: one review per paper, the source of every paper page.
 - `tags.json`: tags for each paper with the reason. `checks.json`: reviews a second model checked.
-- `findings.py`: the text of the findings page.
-- `./build.py`: rewrites every page. Run it after any change to the files above. Don't edit `index.html`, `findings.html`, `papers/`, `papers.js` or `nav.js` by hand.
-- `site.css`, `list.js`, `step.js`, `nav.template.js`: edited by hand. `paper.css` is the look shared with the other field maps.
+- `homes.json`: which of the two pages lists the paper, with the reason. `also` marks a paper that bears on the other page too. A home goes by what a reader would learn, not by the tags.
+- `findings.py`: the text of the findings pages; `page` says which one a finding is on.
+- `./build.py`: rewrites every page. Run it after any change to the files above. Don't edit any `.html` file, `papers.js` or `nav.js` by hand.
+- `site.css`, `list.js`, `step.js`, `old.js`, `nav.template.js`: edited by hand. `paper.css` is the look shared with the other field maps.
 
-Links to a filtered list look like `?tag=misuse,mistakes&q=judge#list`.
+Links to a filtered list look like `safety.html?tag=misuse,mistakes&q=judge#list`. Links from before the split (`index.html?tag=…`, `findings.html#judges`) are sent on by `old.js`.

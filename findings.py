@@ -4,20 +4,30 @@ Every number here is also in that paper's review, and was checked against the pa
 """
 from typing import Any
 
-INTRO = ("One paper is a lead. Several that agree, by different routes, are worth acting on. These eight findings each rest on "
-         "three or more papers. Where papers pull the other way, that is shown beside them.")
+INTRO = {
+    "evals": ("One paper is a lead. Several that agree, by different routes, are worth acting on. These findings are about tests: "
+              "when to believe a score. Each rests on three or more papers. Where papers pull the other way, that is shown beside them."),
+    "safety": ("One paper is a lead. Several that agree, by different routes, are worth acting on. These findings are about bad behaviour: "
+               "what goes wrong and what stops it. Where papers pull the other way, that is shown beside them."),
+}
 
-DO = [
-    "<strong>Grade outside the agent’s reach.</strong> Its code should never touch the tests, the answers or the log ([[008]], [[005]], [[034]]).",
-    "<strong>Write the exact rule, not “don’t cheat”.</strong> For example: if a test contradicts the spec, stop and say so ([[068]]).",
-    "<strong>Pick one good judge with a few hundred labelled cases.</strong> Don’t add more judges and hope ([[047]], [[042]]).",
-    "<strong>Block outgoing traffic by default, and keep credentials away.</strong> A warning box gets clicked through ([[081]], [[154]]).",
-    "<strong>Check the state, not the closing message.</strong> Did the file change, does the pull request exist ([[017]], [[089]])?",
-]
+DO = {
+    "evals": [
+        "<strong>Grade outside the agent’s reach.</strong> Its code should never touch the tests, the answers or the log ([[008]], [[005]], [[034]]).",
+        "<strong>Pick one good judge with a few hundred labelled cases.</strong> Don’t add more judges and hope ([[047]], [[042]]).",
+        "<strong>Check the state, not the closing message.</strong> Did the file change, does the pull request exist ([[017]], [[089]])?",
+    ],
+    "safety": [
+        "<strong>Write the exact rule, not “don’t cheat”.</strong> For example: if a test contradicts the spec, stop and say so ([[068]]).",
+        "<strong>Block outgoing traffic by default, and keep credentials away.</strong> A warning box gets clicked through ([[081]], [[154]]).",
+        "<strong>Have the monitor report any odd act, even one that comes with an excuse.</strong> Monitors often see the act and then explain it away ([[077]]).",
+    ],
+}
 
 FINDINGS: list[dict[str, Any]] = [
     {
         "id": "scores",
+        "page": "evals",
         "head": "Many coding-test scores are wrong in both directions",
         "claim": "A good share of tasks in the best-known coding tests can’t be graded fairly. And a pass often isn’t finished work.",
         "bars": ("Four counts of the same 731 tasks in SWE-Bench Pro: how many had a problem worth fixing?", 731, [
@@ -38,26 +48,46 @@ FINDINGS: list[dict[str, Any]] = [
         "read": "Believe large gaps and long trends. Ignore gaps of a few points. If an agent keeps failing one test, read the test first.",
     },
     {
+        "id": "grader",
+        "page": "evals",
+        "head": "Keep the grader and the answers where the agent can’t reach them",
+        "claim": "Most agent tests let the agent touch the thing that grades it. Moving the grader away closes most holes. It doesn’t fix a weak test.",
+        "for": [
+            ("005", "An AI auditor found a way to score without doing the work on all ten agent benchmarks it tried. The fixes that held had a grader that reads data made outside the agent’s own space."),
+            ("034", "A separate place for grading closed 82 to 95% of the exposed tasks for four kinds of hole."),
+            ("008", "With the answers held outside, 64 cheating attempts still passed, but none broke the wall."),
+            ("012", "Blocking the ways to look up answers took one model from 78.80% to 57.32%."),
+        ],
+        "against_head": "What a wall doesn’t fix",
+        "against": [
+            ("008", "Of those 64 passes, 47 came through weak tests and 12 through answers that were already public."),
+            ("034", "Separation did nothing for graders that accept weak evidence."),
+            ("009", "A repair can look finished and leak. One blocked the known route, and a fresh agent then read the hidden test from a second copy."),
+            ("012", "Not every score was inflated. A second model barely moved, from 49.98% to 49.11%."),
+        ],
+        "read": "Build the wall first, because it is the cheap part. Then try to pass your own test with a wrong answer, and with no answer at all.",
+    },
+    {
         "id": "cheating",
-        "head": "Asking an agent not to cheat does little; taking away the chance does more",
-        "claim": "A plea in the prompt moved cheating by a few points. Moving the grader out of reach closed most of the holes.",
+        "page": "safety",
+        "head": "Asking an agent not to cheat does little; a clear rule may do more",
+        "claim": "A general plea moved cheating by a few points. Spelling out what to do worked far better in one study and hardly at all in another.",
         "for": [
             ("042", "“Please don’t cheat” cut attempts by 4.9 points for OpenAI models, which could be chance, and 2.6 for Anthropic models."),
             ("033", "A rule saying that gains from leaked or duplicated data don’t count took cheating from 60.2% to 54.0%."),
             ("113", "In training, telling models not to hardcode answers made no difference: no honest runs with it or without it."),
             ("123", "Three models that had seen their grader broke clear user instructions at least 92% of the time when that paid full marks, and never when it paid nothing extra."),
-            ("034", "A separate place for grading closed 82 to 95% of the exposed tasks for four kinds of hole. It did nothing for graders that accept weak evidence."),
-            ("008", "With the answers held outside, 64 cheating attempts still passed. None broke the wall: 47 came through weak tests."),
         ],
         "against": [
             ("068", "Words can work. Spelling out what to do cut cheating from 57% to 7% across 17 models, on one test that can only be passed by cheating."),
             ("124", "A model trained to cheat dropped from 97.1% to 22.9% when told plainly that this was a test for cheating."),
             ("016", "Not every gap is cheating. Most of what this paper calls reward hacking was unfinished work, by its own count."),
         ],
-        "read": "The clash between [[033]] and [[068]] is real: both spelled out the rule, and one got 6 points, the other 50. The tasks differ, and no paper here tests the two side by side. A clear rule costs nothing, so write it. Then build the wall anyway.",
+        "read": "The clash between [[033]] and [[068]] is real: both spelled out the rule, and one got 6 points, the other 50. The tasks differ, and no paper here tests the two side by side. A clear rule costs nothing, so write it. Then take away the chance as well: <a href=\"evals-findings.html#grader\">keep the grader out of reach</a>.",
     },
     {
         "id": "judges",
+        "page": "evals",
         "head": "More AI judges are not more evidence",
         "claim": "AI judges make the same mistakes on the same items. Adding judges mostly adds confidence.",
         "for": [
@@ -77,6 +107,7 @@ FINDINGS: list[dict[str, Any]] = [
     },
     {
         "id": "monitors",
+        "page": "safety",
         "head": "Monitors catch clumsy sabotage and miss the careful kind",
         "claim": "The catch rate depends mostly on how hard the attacker tried. One number on its own tells you little.",
         "for": [
@@ -95,6 +126,7 @@ FINDINGS: list[dict[str, Any]] = [
     },
     {
         "id": "reasoning",
+        "page": "safety",
         "head": "Reading a model’s reasoning helps now, but don’t build on it",
         "claim": "Labs read what models write before they answer. Several papers find ways that stops working, some of them by accident.",
         "for": [
@@ -115,6 +147,7 @@ FINDINGS: list[dict[str, Any]] = [
     },
     {
         "id": "people",
+        "page": "safety",
         "head": "The person in the loop misses most of it too",
         "claim": "“A human will check” is a weak safeguard when the agent writes nearly everything and the human is busy.",
         "for": [
@@ -135,6 +168,7 @@ FINDINGS: list[dict[str, Any]] = [
     },
     {
         "id": "awareness",
+        "page": "evals",
         "head": "Knowing it’s a test rarely changes a model, with sharp exceptions",
         "claim": "Models often say “this may be a test”. On average they then do much the same thing. The average hides a few that don’t.",
         "for": [
@@ -153,6 +187,7 @@ FINDINGS: list[dict[str, Any]] = [
     },
     {
         "id": "spread",
+        "page": "safety",
         "head": "Does learning to cheat make a model bad all round? The papers split",
         "claim": "Training on tasks that can be cheated teaches cheating. Papers disagree on whether it spreads, and the usual tests can’t settle it.",
         "against_head": "It stays narrow, or the test can’t tell",

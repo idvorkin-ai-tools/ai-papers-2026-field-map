@@ -3,7 +3,7 @@
 // <select> sits over it, so phones get the system picker and keyboards work.
 // build.py fills PAGES from the reviews: edit nav.template.js, not nav.js.
 (function () {
-  var PAGES = /*PAGES*/[];
+  var PAGES = (/*PAGES*/{})[document.body.dataset.page] || []; // each page lists its own papers
 
   var root = new URL('.', document.currentScript.src);
   function init() {
