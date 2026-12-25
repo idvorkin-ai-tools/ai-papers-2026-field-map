@@ -6,7 +6,7 @@ date: 2026-08-12
 who: Justin Zhao, Himaghna Bhattacharjee and 3 more (Meta)
 group: Evaluation
 code: none stated (project site https://www.jagged-judges.com)
-read: partial (skimmed the prompt texts in Appendix I)
+read: full
 status: done
 line: Nine leading models used as judges rarely change their verdict when simply asked again (2% to 9%), but often do when someone argues back, and mostly towards the wrong answer.
 importance: 4
@@ -26,7 +26,7 @@ The judges give way a lot. And when they do, they more often leave a right answe
 - Items where the nine models disagreed at the start were the ones that later moved. That beat re-asking as a warning sign, 0.59 to 0.42 in average correlation (Table 6).
 
 ## How far to trust it
-My view: the weakest point is the "mostly corrupting" claim. If a judge starts out right on 60% of items, changes at random would go wrong 60% of the time. I found no starting accuracy in the paper, so I can't tell whether pressure does worse than chance.
+My view: the weakest point is the "mostly corrupting" claim. If a judge starts out right on 60% of items, changes at random would go wrong 60% of the time. The set-up adds to this: every challenge argues against the judge's current verdict, so a judge that starts out right can only be pushed wrong. I found no starting accuracy in the paper, so I can't tell whether pressure does worse than chance.
 
 The headline ranges are easy to misread. "62 to 91%" counts an item if any of three arguing models moved it. And "25 to 71%" matches the spread across tasks for the strongest scripted push on yes/no questions (Table 1), not a range across models.
 

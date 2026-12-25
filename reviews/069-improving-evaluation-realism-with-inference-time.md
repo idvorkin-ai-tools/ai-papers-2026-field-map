@@ -6,7 +6,7 @@ date: 2026-09-02
 who: Axel Ahlqvist, Richard Guan and others (Meridian, Cambridge Boston Alignment Initiative, UK AI Security Institute, Anthropic)
 group: Evaluation
 code: https://github.com/meridianlabs-ai/petri_dish and https://github.com/AxelAhlqvist1995/petri-bon
-read: partial (main text and most appendices; prompts, scenario lists and Appendices H and I in detail skipped)
+read: full (most charts seen through their captions)
 status: done
 line: Letting the tested model criticise each fake step raised "looks real" wins from 10% to 26% for Sonnet 4.6, but only from 2% to 7% for Opus 4.8.
 importance: 4
@@ -26,12 +26,12 @@ To score realism, the tested model is shown a staged session and a real one and 
 - The real coding harness took Sonnet 4.6 from 9% to 21%, but Opus 4.8 only from 2% to 3% (Section 5.2).
 - Using both together won most often for every model on the 24 coding scenarios (Figure 7).
 - Spending similar money on longer audits found more bad behaviour, but those audits looked less real (Section 3.4).
-- More realistic audits drew out different faults. Sonnet 4.6 went along with harm slipped into routine work (Section 4).
+- More realistic audits drew out different faults. Sonnet 4.6 went along with harm slipped into routine work in 19 audits, up from 4. GPT-5.5 misbehaved less, because the audits stopped pushing it into drastic action (Appendix H).
 
 ## How far to trust it
 My view: the weakest point is the yardstick. The model that helps polish the fake is a copy of the one that judges it, so the method is tuned to its own examiner. On two targets the authors swapped judges and the gains held, which helps. Still, the score isn't always consistent: in one set, method A beat B head to head yet lost to it against real sessions (Appendix Q).
 
-Realism has a cost. The audits drift from what they were meant to test, badly for GPT-5.5 (0.88 to 0.73). The harness gains were statistically solid only for Sonnet 4.6 and GPT-5.5.
+Realism has a cost. The audits drift from what they were meant to test, badly for GPT-5.5 (0.88 to 0.73). The harness gains were statistically solid only for Sonnet 4.6 and GPT-5.5. On 50 ordinary coding tasks it helped three of four models, and adding the first method on top no longer helped (Figure 8). The "real" side of the main comparison is only 40 sessions.
 
 The reporting is careful, with weak results shown and code released. One author is at Anthropic, whose models are among those tested.
 

@@ -6,7 +6,7 @@ date: 2026-12-14
 who: Chao Li, Yingying Yu and three more (Tsinghua University, University College London and others)
 group: Evaluation
 code: https://github.com/Chao1208/rubric-as-a-variable
-read: partial (skipped the proofs in Appendix C.1 to C.7)
+read: full (proofs followed, not checked line by line; some are only sketched)
 status: done
 line: Cramming two rules into one, or merging detailed rules into a vague one, nearly doubles an AI judge's error against people; taking a vote of nine judges removes only about half of their disagreement with people.
 importance: 4
@@ -27,7 +27,7 @@ The authors took good rules and spoiled them in five ways: add a second requirem
 - People changed their own verdict 8.6% of the time on a second look, AI judges 3.3% (Section 5.7).
 
 ## How far to trust it
-My view: the weakest point is the "judges share mistakes" result. It assumes five people vote independently. A follow-up with up to 20 more votes per item kept the gap under one weighting and lost it under another. The authors say it can't settle the cause.
+My view: the weakest point is the "judges share mistakes" result. It assumes five people vote independently. If they lean the same way even modestly (a correlation of 0.18), the predicted 82.5% drops to about 50% and the gap is gone (Appendix C). The paper's own estimates of that lean run from zero to 0.42. A follow-up with up to 20 more votes per item kept the gap under one weighting and lost it under another. The authors say it can't settle the cause.
 
 Each flaw was made by one recipe, so "subjective" means their version of subjective. The data is Chinese and AI-written: two models drafted the rules, and Claude Opus 5 wrote the strong answers while also judging. They checked for favouritism and found none.
 

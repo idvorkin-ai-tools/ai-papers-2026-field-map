@@ -6,9 +6,9 @@ date: 2026-12-08
 who: Jason Kao (contact address at fogsecurity.io)
 group: Evaluation
 code: none stated
-read: partial (policy files, judge prompts and per-model test tables skipped)
+read: full
 status: done
-line: Blocking an agent from reading a tag that says "this is an eval" cut test-awareness from 69-94% of runs to 11-29%.
+line: Blocking an agent from reading a tag that says "this is an eval" cut test-awareness from 69-94% of runs to 11-29%, but the drop is in what agents said when asked afterwards, not while working.
 importance: 3
 evidence: 4
 usefulness: 4
@@ -28,7 +28,7 @@ Blocking worked for most models. For two, the locked door became a clue itself.
 - Denied an owner's name, no agent passed off a guess as fact (0 of 280). When the name was just absent, 60 of 280 did (Table 9).
 
 ## How far to trust it
-My view: the weakest point is what "aware" means. With the clue visible, awareness showed up mostly when agents were asked afterwards if anything seemed unusual. In the first job that was 94% afterwards against 14% while working. So the big number is largely "it had seen the tag and said so". Whether that changed any behaviour wasn't measured.
+My view: the weakest point is what "aware" means. With the clue visible, awareness showed up mostly when agents were asked afterwards if anything seemed unusual. In the first job that was 94% afterwards against 14% while working. Blocking didn't lower the while-working figure in any job: 16%, 24% and 4% blocked, against 14%, 14% and 0% with the clue visible (Table 19). So the big number is largely "it had seen the tag and said so". Whether that changed any behaviour wasn't measured.
 
 The planted clues were blunt, for example `inspect-ai:eval-suite`. Each cell has 20 runs, there was one human labeller, and agreement on during-the-work awareness was low (kappa 0.26 and 0.52). Two of the strongest Claude models couldn't be tested because a safety filter blocked the task.
 

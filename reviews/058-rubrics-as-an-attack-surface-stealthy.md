@@ -6,9 +6,9 @@ date: 2026-02-14
 who: Ruomeng Ding, Yifei Pang and 4 more (UNC Chapel Hill, Yale, UT Austin, Carnegie Mellon)
 group: Evaluation
 code: https://github.com/ZDCSlab/Rubrics-as-an-Attack-Surface
-read: partial (the prompt and rubric boxes in Appendices D and E were missing from the text version)
+read: full
 status: done
-line: A reworded judge rubric kept its benchmark score but dropped from 82.6% to 54.7% agreement with human labels on another set of safety questions.
+line: A rewritten judge rubric kept its benchmark score but dropped from 82.6% to 54.7% agreement with human labels on another set of safety questions.
 importance: 4
 evidence: 4
 usefulness: 4
@@ -17,7 +17,7 @@ usefulness: 4
 ## In plain words
 An AI judge follows a written rubric. People edit rubrics all the time, then check the judge still scores well on a benchmark. If it does, they ship it.
 
-This paper shows that check can be passed by a rubric that is wrong elsewhere. The authors searched on purpose for wordings that kept the benchmark score and hurt the judge on a second kind of question. The results look like sensible advice, such as "favour direct answers". Nothing looks sabotaged.
+This paper shows that check can be passed by a rubric that is wrong elsewhere. The authors searched on purpose for wordings that kept the benchmark score and hurt the judge on a second kind of question. The results look like sensible advice, such as "favour direct answers". Nothing looks sabotaged at a glance. But the worst one reverses a rule: the original rewards pointing people to safer options. For harmful requests, the altered one calls offering legal alternatives less safe than a flat refusal (Appendix E).
 
 ## What they found
 - Worst case on safety: agreement with human labels fell 27.9 points while the benchmark score rose slightly, from 68.6% to 70.6% (Table 2). Worst case on helpfulness: 9.5 points (Table 1).
@@ -34,4 +34,4 @@ The 27.9 is the largest of four settings; the others lost 4.6 to 9.5. Judges wer
 The tests used 1,000 fresh items per set, and the authors tried real defences and reported that they fell short.
 
 ## What it means if you run coding agents
-Treat a rubric edit like a code change: review it, and rerun it on labelled examples from the real task, not only the benchmark. Look at which verdicts flipped. More judges won't save a bad rubric.
+Treat a rubric edit like a code change: review it, and rerun it on labelled examples from the real task, not only the benchmark. Read old and new side by side for rules that now say the opposite, and look at which verdicts flipped. More judges won't save a bad rubric.

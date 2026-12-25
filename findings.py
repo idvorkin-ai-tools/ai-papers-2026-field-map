@@ -92,7 +92,7 @@ FINDINGS: list[dict[str, Any]] = [
         "claim": "AI judges make the same mistakes on the same items. Adding judges mostly adds confidence.",
         "for": [
             ("047", "Nine judges were worth about 2.2 independent ones. When all nine agreed, they were still wrong 9% of the time."),
-            ("049", "A vote of nine removed 49.7% of a single judge’s disagreement with people. Independent judges would have removed 82.5%."),
+            ("049", "A vote of nine removed 49.7% of a single judge’s disagreement with people. If the people voted independently, independent judges would have removed 82.5%."),
             ("059", "On answers to attacks, when three safety judges were all wrong the fourth was right only 17 to 30% of the time."),
             ("093", "Of 56 cheats that got past one panel, a second panel of different models passed 44."),
             ("055", "Four of five judges picked the version with nicer formatting 73 to 97% of the time. Two people picked it 57% of the time."),
