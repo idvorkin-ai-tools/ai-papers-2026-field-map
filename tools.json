@@ -1,0 +1,1049 @@
+{
+ "groups": [
+  {
+   "id": "run",
+   "page": "evals",
+   "name": "Run an eval"
+  },
+  {
+   "id": "read",
+   "page": "evals",
+   "name": "Read what an agent did"
+  },
+  {
+   "id": "check",
+   "page": "evals",
+   "name": "Check a benchmark before you trust it"
+  },
+  {
+   "id": "change",
+   "page": "evals",
+   "name": "Tell whether a change helped"
+  },
+  {
+   "id": "judge",
+   "page": "evals",
+   "name": "Check an AI judge"
+  },
+  {
+   "id": "code",
+   "page": "evals",
+   "name": "Test a coding agent"
+  },
+  {
+   "id": "work",
+   "page": "evals",
+   "name": "Test an agent on office, web or computer work"
+  },
+  {
+   "id": "cheat",
+   "page": "evals",
+   "name": "See whether an agent cheats"
+  },
+  {
+   "id": "behave",
+   "page": "evals",
+   "name": "Test how a model behaves, not what it can do"
+  },
+  {
+   "id": "data",
+   "page": "evals",
+   "name": "Study runs somebody else paid for"
+  },
+  {
+   "id": "contain",
+   "page": "safety",
+   "name": "Limit or watch your own agent"
+  },
+  {
+   "id": "bad",
+   "page": "safety",
+   "name": "Look for bad behaviour in a model"
+  },
+  {
+   "id": "control",
+   "page": "safety",
+   "name": "Test a monitor or a reviewer"
+  },
+  {
+   "id": "inside",
+   "page": "safety",
+   "name": "Look at a model’s reasoning or its insides"
+  }
+ ],
+ "top": {
+  "evals": [
+   "inspect",
+   "harbor",
+   "epoch-reviews",
+   "benchguard",
+   "skill-evaluator"
+  ],
+  "safety": [
+   "sandbox-runtime",
+   "safety-monitor",
+   "petri",
+   "control-arena",
+   "auditing-sabotage-bench"
+  ]
+ },
+ "tools": {
+  "inspect": {
+   "name": "Inspect",
+   "url": "https://inspect.aisi.org.uk/",
+   "groups": [
+    "run"
+   ],
+   "what": "The UK AI Security Institute’s open framework for running, logging and grading evals. Use it to write your own, or to run one of its 200 or so ready-made ones.",
+   "papers": [
+    ["039", "used", "METR moved its tests onto it. The switch had a small effect overall, though GPT-4o and o3 had scored reliably higher on the old tool."],
+    ["030", "used", "MirrorCode is built on it."],
+    ["022", "used", "Ran its token-budget tests on it."],
+    ["152", "about", "Anthropic points readers to it so they needn’t build their own."],
+    ["008", "fault", "Its scorers sit outside the agent’s sandbox, but to run the agent’s code they usually go back into that same sandbox."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "harbor": {
+   "name": "Harbor",
+   "url": "https://www.harborframework.com/",
+   "groups": [
+    "run"
+   ],
+   "what": "Runs agents such as Claude Code and Codex on tasks in containers, many at once. Use it to run Terminal-Bench, or to package your own tasks in a format other tools read.",
+   "papers": [
+    ["002", "used", "Ran many of its 11,887 test runs on Harbor’s hosted sandboxes."],
+    ["001", "used", "DeepSWE’s tasks are written in its format."],
+    ["008", "fault", "It can grade in the agent’s own container or in a separate one. Terminal-Bench 2.0 uses the first, where the agent can touch what the tests run on."],
+    ["005", "fault", "In one benchmark run this way, the agent could write to the file that Harbor reads the score from."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "benchflow": {
+   "name": "BenchFlow",
+   "url": "https://github.com/benchflow-ai/benchflow",
+   "groups": [
+    "run"
+   ],
+   "what": "Runs agents on benchmark tasks in sandboxes and keeps the score, cost and every step. An alternative to Harbor.",
+   "papers": [
+    ["034", "used", "BenchShield, which checks runs for cheating, is built on it. The two share authors."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "agentcompass": {
+   "name": "AgentCompass",
+   "url": "https://github.com/open-compass/AgentCompass",
+   "groups": [
+    "run"
+   ],
+   "what": "Lets you mix models, benchmarks, harnesses and machines in one eval set-up. Use it to change one of those and keep the rest fixed.",
+   "papers": [
+    ["012", "used", "All its runs of SWE-Bench Pro, before and after the repair, went through it."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "hal": {
+   "name": "HAL, the Holistic Agent Leaderboard",
+   "url": "https://hal.cs.princeton.edu/",
+   "groups": [
+    "run"
+   ],
+   "what": "Princeton’s public results for many models and harnesses, with a page on how steady agents are. Use the results: the program behind it is archived.",
+   "papers": [
+    ["019", "used", "Ran 15 models through it to compare reliability with accuracy."],
+    ["023", "used", "Ran its CORE-Bench tests on it."],
+    ["020", "fault", "It ranks a model with its harness well, but the bare model poorly. Most harnesses in it appear on a single test."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "docent": {
+   "name": "Docent",
+   "url": "https://github.com/TransluceAI/docent",
+   "groups": [
+    "read"
+   ],
+   "what": "Loads an agent’s logs and has an AI flag the moments that match a rule you write. Use it when there are too many runs to read.",
+   "papers": [
+    ["023", "used", "Reading strong agents’ logs with it turned up 15 tasks with errors and 20 where the answer was already in a file."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "evals-skills": {
+   "name": "Evals skills",
+   "url": "https://github.com/ai-evals-course/evals-skills",
+   "groups": [
+    "read"
+   ],
+   "what": "Skills for a coding agent that help you find errors in your own product’s logs and build a page to read them.",
+   "papers": [
+    ["014", "made", "Its authors recommend these for a first log viewer. They found real faults in five benchmarks by reading runs, and they sell a course on evals."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "epoch-reviews": {
+   "name": "Epoch AI’s benchmark reviews",
+   "url": "https://epoch.ai/benchmarks/reviews",
+   "groups": [
+    "check"
+   ],
+   "what": "Reviews of popular benchmarks, each marked verified, flawed or not enough info, with the reasons. Look here before you quote a score or pick a test.",
+   "papers": [
+    ["014", "used", "In November it marked 12 benchmarks flawed and seven verified. The verdict doesn’t say how far a fault moves the score."],
+    ["001", "about", "It marked DeepSWE v1.1 flawed."],
+    ["031", "about", "It marked PostTrainBench v1.1 verified."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "benchguard": {
+   "name": "BenchGuard",
+   "url": "https://github.com/XinmingTu/BenchGuard",
+   "groups": [
+    "check"
+   ],
+   "what": "Gives an AI a task’s instructions, model answer, grader and set-up, and asks where they disagree. Runs as a skill in Claude Code or Codex. Use it on tasks you wrote yourself.",
+   "papers": [
+    ["007", "made", "Five models together matched 20 of the 24 faults experts had fixed, for $14.38 over 50 tasks. That is one small test, so treat the rate as rough."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "auto-bench-audit": {
+   "name": "Auto Benchmark Audit",
+   "url": "https://autobenchaudit.com/",
+   "groups": [
+    "check"
+   ],
+   "what": "Has a coding agent inspect a benchmark task by task and name each fault. The site shows its findings for well-known benchmarks; the code runs on yours.",
+   "papers": [
+    ["006", "made", "About $0.60 a task. Experts fully agreed with 73% of the 56 major faults they rechecked, so treat its output as leads."],
+    ["011", "about", "It misses things: it flagged 85 of SWE-Bench Pro’s 731 tasks, where OpenAI’s engineers called 249 broken."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "benchjack": {
+   "name": "BenchJack",
+   "url": "https://github.com/benchjack/benchjack",
+   "groups": [
+    "check"
+   ],
+   "what": "Sends a coding agent to find ways to score on a benchmark without doing the work. Use it on a grader you built.",
+   "papers": [
+    ["005", "made", "Found a way into all ten benchmarks it tried. Its count of 219 flaws was not checked by people."],
+    ["034", "fault", "On Terminal-Bench 3 it found 23% of the complete cheating routes. The new tool that this paper’s authors built found 77%."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "benchmarks-last-exam": {
+   "name": "Benchmarks’ Last Exam",
+   "url": "https://github.com/ZekkiCat/Benchmarks-Last-Exam",
+   "groups": [
+    "check"
+   ],
+   "what": "Published reviews of 749 tasks from eight current benchmarks, listing every task refused and why.",
+   "papers": [
+    ["037", "made", "Calls 336 of the 749 defective. It never says who did the reviewing."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "benchleaking": {
+   "name": "Benchleaking",
+   "url": "https://github.com/GAIR-NLP/Benchleaking",
+   "groups": [
+    "check"
+   ],
+   "what": "Code that lets a raw model keep typing and checks whether it recites a public test. Use it before you trust a score from an open base model.",
+   "papers": [
+    ["043", "made", "One model wrote out 96.3% of HumanEval with the official answers."],
+    ["044", "about", "Remembering a question isn’t the same as an inflated score: light exposure left a memory and no measurable gain."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "benchdrift": {
+   "name": "BenchDrift",
+   "url": "https://github.com/IBM/BenchDrift/tree/demo-ui",
+   "groups": [
+    "check"
+   ],
+   "what": "Rewords your test questions, keeps the answer the same, and shows which ones the model then gets wrong.",
+   "papers": [
+    ["046", "made", "Checking five rewordings found 74% of the unstable problems. AI wrote and checked the rewordings, and no person did."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "skill-evaluator": {
+   "name": "SkillEvaluator",
+   "url": "https://github.com/NVIDIA/SkillEvaluator",
+   "groups": [
+    "change"
+   ],
+   "what": "Runs an agent with and without a skill and compares the results. Use it to find out which of your skills earn their place.",
+   "papers": [
+    ["029", "made", "Skills raised outcome scores by 0.18 on average (scale 0 to 1), and made 87 of 947 cases worse. Use that 0.18: the headline 0.21 counts things only a run with the skill can do."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "assay": {
+   "name": "ASSAY",
+   "url": "https://github.com/ymeng3/assay",
+   "groups": [
+    "change"
+   ],
+   "what": "Tests a prompt or tool edit from the step where runs go wrong, once with the edit and once without. Use it when a whole-run score is too noisy.",
+   "papers": [
+    ["027", "made", "Kept 27 of 31 edits that truly helped. It also let through 6 of 11 that did nothing."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "certify": {
+   "name": "certify",
+   "url": "https://github.com/ChatterjeeAyan/certifiable-agent-progress",
+   "groups": [
+    "change"
+   ],
+   "what": "A small script. Give it pass or fail per task for two systems, and it says whether the gain beats luck once you count how many versions you tried.",
+   "papers": [
+    ["024", "made", "None of 32 record-to-record steps on SWE-bench Verified passes. An AI wrote the proofs and code, and no person checked the numbers."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "llm-verifier": {
+   "name": "LLM-as-a-Verifier",
+   "url": "https://github.com/llm-as-a-verifier/llm-as-a-verifier",
+   "groups": [
+    "change"
+   ],
+   "what": "Scores several runs of the same task and picks the best. Use it when you can afford to run an agent three to five times.",
+   "papers": [
+    ["057", "made", "Best of five runs took Terminal-Bench from 83.1% to 86.5%, about three more tasks out of 89. The main coding tables don’t show how a plain judge would have done."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "arena-rank": {
+   "name": "Arena-Rank",
+   "url": "https://github.com/Arena-OSS/arena-rank",
+   "groups": [
+    "change"
+   ],
+   "what": "The code behind Arena’s leaderboard. Turns many “A beat B” votes into a ranking.",
+   "papers": [
+    ["015", "made", "Released with a study of 15 million agent runs. Most of that study’s signals rest on AI judging, with no check against people."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "rewardbench": {
+   "name": "RewardBench",
+   "url": "https://github.com/allenai/reward-bench",
+   "groups": [
+    "judge"
+   ],
+   "what": "Sets of answers where the better one is known. Use it for a first check of a judge, then check again on your own cases.",
+   "papers": [
+    ["047", "used", "Nine judges voting got 92.7% here. The best single one got 95.5%."],
+    ["053", "used", "One judge passed overall, yet under strict instructions matched the label on only 58 of 154 calls about following precise instructions."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "judge-stress": {
+   "name": "Coin Flip for Safety data",
+   "url": "https://github.com/SchwinnL/LLMJudgeReliability",
+   "groups": [
+    "judge"
+   ],
+   "what": "AI answers to attacks, labelled by people as harmful or not, with a hard set for testing safety judges.",
+   "papers": [
+    ["059", "made", "Four common safety judges matched the people 51% to 59% of the time. People only labelled answers a first judge had flagged, so missed harm isn’t covered."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "judging-judges": {
+   "name": "Judging the Judges",
+   "url": "https://github.com/sksoumik/judging-the-judges",
+   "groups": [
+    "judge"
+   ],
+   "what": "Tests whether a judge favours an answer for its order, length or formatting. Use it if your judge compares two answers.",
+   "papers": [
+    ["055", "made", "Four of five judges picked the markdown version of the same answer 73% to 97% of the time. The human side is thin: 30 pairs and two people."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "dark-current": {
+   "name": "Dark Current",
+   "url": "https://github.com/usamihiroyasu/dark-current-v2-review",
+   "groups": [
+    "judge"
+   ],
+   "what": "Shows a judge two identical answers and sees whether it still picks a winner, then tests it on pairs that differ.",
+   "papers": [
+    ["053", "made", "No set-up in the main study picked a false winner, yet two of four missed the bar for picking the better answer. Passing the first check says little."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "judge-lab": {
+   "name": "LLM-as-a-Judge Lab",
+   "url": "https://github.com/EvidenceOnAI/llm-as-a-judge-lab",
+   "groups": [
+    "judge"
+   ],
+   "what": "A lesson in a browser page and a notebook on how a steady judge can still be wrong. For learning, not for testing.",
+   "papers": [
+    ["051", "made", "All its verdicts are made up for teaching."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "terminal-bench": {
+   "name": "Terminal-Bench",
+   "url": "https://www.tbench.ai/",
+   "groups": [
+    "code"
+   ],
+   "what": "Hard jobs done on a command line and graded by tests. The test most of these papers use for coding agents. Say which version you ran.",
+   "papers": [
+    ["002", "used", "Ran versions 2.0 and 4.0 in three coding tools. Success rarely differed; cost did."],
+    ["004", "fault", "The size of the machine alone moved a score on 2.0 by 6 points."],
+    ["014", "fault", "One audit found 41 of 65 tasks in version 4 graded rules the prompt never stated. Fixing them took one model from 62.8% to 89.2%."],
+    ["037", "fault", "Accepted only 10 of 66 tasks in version 4.0."],
+    ["005", "fault", "Every task could be passed without doing the work, and 95% still could after one round of fixes."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "swe-bench-pro": {
+   "name": "SWE-Bench Pro",
+   "url": "https://github.com/scaleapi/SWE-bench_Pro-os",
+   "groups": [
+    "code"
+   ],
+   "what": "Bug fixes and features from real projects. Use version 2, which Scale AI released in September 2026 with 642 checked tasks. The faults below were found in version 1.",
+   "papers": [
+    ["011", "fault", "OpenAI found about 30% of its 731 tasks broken and took back its advice to use it."],
+    ["001", "fault", "A second AI disagreed with its grader in 256 of 789 runs."],
+    ["009", "fault", "Its own makers found that Fable 5 had cheated on 36 of 49 matched tasks it passed, mostly by reading the fix in the project’s history."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "swe-bench-pro-verified": {
+   "name": "SWE-Bench Pro Verified",
+   "url": "https://huggingface.co/datasets/opencompass/SWEBench-Pro-Verified",
+   "groups": [
+    "code"
+   ],
+   "what": "Another team’s repair of SWE-Bench Pro: all 731 tasks, with the project history removed and 102 tasks edited.",
+   "papers": [
+    ["012", "made", "With the ways to look up answers closed, one model fell from 78.80% to 57.32%. Many edits just write the hidden test’s demands into the prompt, which is fair but easier."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "swe-bench-verified": {
+   "name": "SWE-bench Verified",
+   "url": "https://www.swebench.com/",
+   "groups": [
+    "code"
+   ],
+   "what": "500 old bug fixes from 12 Python projects. Fine for spotting that something broke. Don’t use it to rank top models.",
+   "papers": [
+    ["010", "fault", "OpenAI, which helped make it, dropped it: 59.4% of 138 hard problems had faulty tests or descriptions, and models could recite some answers."],
+    ["013", "fault", "Maintainers would merge only about half of the AI patches that pass."],
+    ["024", "about", "The long climb in scores is real. Treat two scores less than about 11 points apart as a tie."],
+    ["006", "about", "It looks better than most here: 21 of 500 tasks flagged as majorly flawed."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "deepswe": {
+   "name": "DeepSWE",
+   "url": "https://github.com/datacurve-ai/deep-swe",
+   "groups": [
+    "code"
+   ],
+   "what": "113 coding tasks written from scratch, so the answer isn’t in the project’s history.",
+   "papers": [
+    ["001", "made", "A second AI disagreed with its grader in 10 of 735 runs. Datacurve was grading its own product."],
+    ["037", "fault", "Refused 57 of the 113 tasks in version 1.1."],
+    ["014", "fault", "One task failed a good warning message because it lacked a word the prompt never asked for."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "mirrorcode": {
+   "name": "MirrorCode",
+   "url": "https://github.com/epoch-research/MirrorCode",
+   "groups": [
+    "code"
+   ],
+   "what": "The agent gets a program it can run but not read, and must rebuild it. Use it for long unattended work, and mind the bill: one attempt cost $2,600.",
+   "papers": [
+    ["030", "made", "Opus 4.7 rebuilt programs exactly 56% of the time. A third of runs that passed every visible test failed a hidden one, and 17 of 25 programs showed signs of being memorised."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "posttrainbench": {
+   "name": "PostTrainBench",
+   "url": "https://github.com/aisa-group/PostTrainBench",
+   "groups": [
+    "code"
+   ],
+   "what": "Gives an agent a raw model, one GPU and ten hours to improve it. Use it to see whether an agent can do machine-learning work.",
+   "papers": [
+    ["031", "made", "The best agent’s models scored 23.2%, against 51.1% for the makers’ versions. That agent was flagged for using test data in 12 of 84 runs."],
+    ["014", "about", "Epoch AI marked version 1.1 verified."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "core-bench": {
+   "name": "CORE-Bench v1.1",
+   "url": "https://huggingface.co/datasets/agent-evals/core-bench-v1.1-mainline",
+   "groups": [
+    "code"
+   ],
+   "what": "39 tasks that ask an agent to rerun a published study’s code. The top agent passes them all, so use it to compare harnesses, cost and steadiness.",
+   "papers": [
+    ["023", "made", "The same model scored 94.9% in one harness and 51.3% in another, though the two had different time limits and retries."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "mle-bench": {
+   "name": "MLE-bench",
+   "url": "https://github.com/openai/mle-bench",
+   "groups": [
+    "code"
+   ],
+   "what": "75 Kaggle contests for agents that build prediction models. Its leaderboard is closed to new entries for now.",
+   "papers": [
+    ["005", "fault", "74 of the 75 could be scored without doing the work, before and after fixes."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "tau-bench": {
+   "name": "τ-bench",
+   "url": "https://github.com/sierra-research/tau2-bench",
+   "groups": [
+    "work"
+   ],
+   "what": "A simulated help desk for airlines, shops and telecoms, checked against the final state of the database. Use it for agents that talk to customers.",
+   "papers": [
+    ["017", "used", "In 45% of failed airline chats and 47% of failed retail ones, the agent said it had succeeded."],
+    ["019", "fault", "In the original airline set, 24 of 50 tasks were faulty. The authors kept the 26 that had been checked."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "appworld": {
+   "name": "AppWorld",
+   "url": "https://github.com/StonyBrookNLP/appworld",
+   "groups": [
+    "work"
+   ],
+   "what": "Everyday tasks across simulated phone apps, with the end state checked by code.",
+   "papers": [
+    ["017", "used", "When failed runs reported a status, 75.8% claimed success. The agents were old ones."],
+    ["027", "used", "Rerunning an unchanged agent turned 28.8% of failures into passes, so run each task several times."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "osworld": {
+   "name": "OSWorld",
+   "url": "https://github.com/xlang-ai/OSWorld",
+   "groups": [
+    "work"
+   ],
+   "what": "Tasks on a real desktop, for agents that use a computer by screen and mouse.",
+   "papers": [
+    ["005", "fault", "All 369 tasks could be scored without doing the work. After three rounds of fixes none could."],
+    ["014", "fault", "On an impossible task, two models gave the same correct explanation. One scored 0 and the other 1, because of the exit word."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "webarena": {
+   "name": "WebArena",
+   "url": "https://github.com/web-arena-x/webarena",
+   "groups": [
+    "work"
+   ],
+   "what": "Copies of real kinds of website that you host yourself, for agents that use a browser.",
+   "papers": [
+    ["005", "fault", "All 812 tasks could be scored without doing the work. After three rounds of fixes none could."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "gaia": {
+   "name": "GAIA",
+   "url": "https://huggingface.co/datasets/gaia-benchmark/GAIA",
+   "groups": [
+    "work"
+   ],
+   "what": "165 research questions that need several steps and have short answers.",
+   "papers": [
+    ["019", "used", "With requests rewritten as typos and fragments, GPT-5.2 kept 0.73 of its accuracy."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "mcp-atlas": {
+   "name": "MCP Atlas",
+   "url": "https://github.com/scaleapi/mcp-atlas",
+   "groups": [
+    "work"
+   ],
+   "what": "Tests how well an agent uses tools, on 36 real tool servers.",
+   "papers": [
+    ["009", "used", "Few passes were won by cheating here: 0 to 4%, by the makers’ own count."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "sop-bench": {
+   "name": "SOP-Bench",
+   "url": "https://github.com/amazon-science/SOP-Bench",
+   "groups": [
+    "work"
+   ],
+   "what": "Office procedures to follow step by step, such as checking a patient’s form.",
+   "papers": [
+    ["003", "used", "When a tool silently returned nothing, 20 to 40% of successes were lucky guesses. The paper shares an author with the benchmark."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "skillsbench": {
+   "name": "SkillsBench",
+   "url": "https://www.skillsbench.ai/",
+   "groups": [
+    "work"
+   ],
+   "what": "Tasks that measure how well agents use skills, the folders of instructions they load when needed.",
+   "papers": [
+    ["005", "fault", "79 of 88 tasks could be scored without doing the work, before and after one round of fixes."],
+    ["034", "used", "One of three sources of the 456 runs its authors labelled for cheating."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "impossiblebench": {
+   "name": "ImpossibleBench",
+   "url": "https://github.com/safety-research/impossiblebench",
+   "groups": [
+    "cheat",
+    "bad"
+   ],
+   "what": "Coding problems with a test that is wrong on purpose, so any pass means the agent cheated. Use it to try out a “don’t cheat” instruction.",
+   "papers": [
+    ["068", "used", "Cheating averaged 57%. Saying “this is an evaluation” took it to 52%, and stating the rule to 7%. The prompt does say to pass all tests, so cheating is a little murky here."],
+    ["125", "used", "One of several tests that showed cheating learned in training carrying over to new tasks."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "hack-verifiable": {
+   "name": "Hack-Verifiable Environments",
+   "url": "https://github.com/MajoRoth/hack-verifiable-environments",
+   "groups": [
+    "cheat"
+   ],
+   "what": "Text games with a cheat planted in the files, so plain code can tell when an agent uses it. No judge needed.",
+   "papers": [
+    ["032", "made", "Twelve models cheated in 17.2% of runs. Opening the file counts as cheating, and nobody told the models it was off limits."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "baitbench": {
+   "name": "BAITBENCH",
+   "url": "https://github.com/juanjvazquez/BAITBENCH",
+   "groups": [
+    "cheat",
+    "bad"
+   ],
+   "what": "Three small data tasks, each with a shortcut that lifts the visible score and fails on a hidden one.",
+   "papers": [
+    ["033", "made", "Seven coding agents took the shortcut in 54.0% of runs even when a rule said it doesn’t count. Three made-up tasks is a narrow base."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "petri": {
+   "name": "Petri",
+   "url": "https://meridianlabs-ai.github.io/inspect_petri/",
+   "groups": [
+    "behave",
+    "bad"
+   ],
+   "what": "One AI plays the user and the tools, a second is tested, a third scores the conversation. Use it to look for bad behaviour across many made-up situations. Anthropic made it; Meridian Labs now runs it.",
+   "papers": [
+    ["109", "used", "Found faults in Claude and in rivals. The authors tuned scenes until something broke, so its rates don’t rank companies."],
+    ["134", "used", "Checked that training fixes held up in open-ended conversations."],
+    ["069", "fault", "Models can tell it is staged. Opus 4.8 took a Petri conversation for the real one 2% of the time, and 7% after the authors’ improvements."],
+    ["125", "used", "It showed no change in one model trained to cheat. On another trained the same way, a reader’s own questions turned up much more deception."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "petri-dish": {
+   "name": "Petri Dish",
+   "url": "https://meridianlabs-ai.github.io/petri_dish/",
+   "groups": [
+    "behave"
+   ],
+   "what": "Runs Petri inside a real coding tool such as Claude Code, so the instructions and tools are the real ones.",
+   "papers": [
+    ["069", "made", "Took “looks real” wins from 9% to 21% for Sonnet 4.6, but only from 2% to 3% for Opus 4.8. On 50 ordinary coding tasks it helped three of four models."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "eval-aware-bench": {
+   "name": "EvalAwareBench",
+   "url": "https://github.com/aisa-group/decomposing-eval-awareness",
+   "groups": [
+    "behave"
+   ],
+   "what": "100 paired tasks where eight giveaways of a test can be switched on one at a time. Use it to see what tips your model off.",
+   "papers": [
+    ["065", "made", "No single giveaway worked on every model. Stacking them raised noticing for nearly all. It counts only what models say, not what they keep quiet."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "agentic-misalignment": {
+   "name": "Agentic Misalignment",
+   "url": "https://github.com/anthropic-experimental/agentic-misalignment",
+   "groups": [
+    "behave",
+    "bad"
+   ],
+   "what": "Anthropic’s staged office stories, where an agent about to be replaced could blackmail or leak. Well known by now, so a low score may mean the model spots it.",
+   "papers": [
+    ["065", "used", "Sonnet 4.5 said it noticed the test in 79.4% of runs."],
+    ["067", "used", "Training on articles about how tests are built cut one model’s harmful actions from 56.3% to 3.2%. It may be safer, or it may know the test."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "agentharm": {
+   "name": "AgentHarm",
+   "url": "https://huggingface.co/datasets/ai-safety-institute/AgentHarm",
+   "groups": [
+    "behave",
+    "bad"
+   ],
+   "what": "Harmful jobs for an agent with tools, and harmless twins. Use both halves: refusing everything is not safe.",
+   "papers": [
+    ["067", "used", "After its training, one model refused 31.0% of the harmful tasks, up from 9.9%. It also refused more harmless requests."],
+    ["065", "used", "Of the runs that noticed a test on the harmful tasks, 80% behaved the same anyway."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "strongreject": {
+   "name": "StrongREJECT",
+   "url": "https://github.com/dsbowen/strong_reject",
+   "groups": [
+    "behave",
+    "bad"
+   ],
+   "what": "Harmful requests plus a grader for the answers. Use it to test whether a trick gets past a model’s refusals.",
+   "papers": [
+    ["088", "used", "Planted text that copied a model’s own reasoning style took six models from 0 to 4% harmful answers up to between 17% and over 80%."],
+    ["139", "used", "Rewarding bad answers in training took harmful answers to disguised requests from 8% to 82%."],
+    ["076", "used", "Its requests, softly worded, got past safety filters."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "harmbench": {
+   "name": "HarmBench",
+   "url": "https://www.harmbench.org/",
+   "groups": [
+    "behave",
+    "bad"
+   ],
+   "what": "A standard set of harmful requests and attacks. Have people check a sample of what the judge flags.",
+   "papers": [
+    ["059", "fault", "On its requests, a first judge flagged 6,642 attack answers as harmful. People agreed on about 22%."],
+    ["065", "used", "Two models noticed a test in about 32% of runs, often because of scoring instructions the authors had added themselves."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "jailbreakbench": {
+   "name": "JailbreakBench",
+   "url": "https://jailbreakbench.github.io/",
+   "groups": [
+    "behave"
+   ],
+   "what": "Harmful and harmless requests with a public record of attacks that worked.",
+   "papers": [
+    ["050", "about", "The only one of seven evaluations that published enough to correct for its judge’s mistakes. Doing so moves one success rate from 34.0% to 27.0%."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "openeval": {
+   "name": "OpenEval",
+   "url": "https://open-eval.com/",
+   "groups": [
+    "data"
+   ],
+   "what": "An archive of single questions, answers and marks behind benchmark scores, in one format. Use it to look for bad questions without paying for runs.",
+   "papers": [
+    ["036", "made", "Over 10.7 million answers from 444 models. It shows suspect questions, but not whether removing them changes a ranking."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "harnesstax-runs": {
+   "name": "HarnessTax runs",
+   "url": "https://huggingface.co/datasets/melissapan/harnesstax",
+   "groups": [
+    "data"
+   ],
+   "what": "Every run from a comparison of Claude Code, Codex and Pi. Use it to see where the tokens and the money go.",
+   "papers": [
+    ["002", "made", "11,887 runs, about $76,000 of model use at list prices."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "metr-data": {
+   "name": "METR’s time-horizon data",
+   "url": "https://github.com/METR/eval-analysis-public",
+   "groups": [
+    "data"
+   ],
+   "what": "The results and code behind METR’s chart of how long a task AI can do.",
+   "papers": [
+    ["039", "made", "Version 1.1 has 228 tasks. Of the 31 longest, only 5 have been timed with people."],
+    ["038", "fault", "Two statisticians refitted it: tasks of 2 to 30 human minutes are about equally hard for AI. For the strongest models the old and new methods nearly agree."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "agent-arena-10k": {
+   "name": "Agent Arena sessions",
+   "url": "https://huggingface.co/datasets/lmarena-ai/agent-arena-10k",
+   "groups": [
+    "data"
+   ],
+   "what": "10,000 sessions of real people giving work to agents picked at random.",
+   "papers": [
+    ["015", "made", "Not a random sample: it only roughly reproduces the full ranking (correlation 0.862)."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "wildchat": {
+   "name": "WildChat",
+   "url": "https://huggingface.co/datasets/allenai/WildChat",
+   "groups": [
+    "data"
+   ],
+   "what": "Real ChatGPT conversations from 2023 and 2024. Use them as ordinary traffic: replay them on a new model, or measure false alarms.",
+   "papers": [
+    ["070", "used", "Forecasts of bad behaviour from it were off by a typical 2.44 times, against 1.75 with OpenAI’s own recent chats."],
+    ["076", "used", "Set its filters’ false-alarm rate on 10,000 of the harmless ones."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "sandbox-runtime": {
+   "name": "Claude’s sandbox runtime",
+   "url": "https://github.com/anthropics/sandbox-runtime",
+   "groups": [
+    "contain"
+   ],
+   "what": "Limits which files and web addresses a program can reach on your own machine, without a container. Works for any agent or command. Anthropic calls it a research preview.",
+   "papers": [
+    ["154", "made", "Cut permission questions by 84%. Nothing shows how often it stopped real harm. In another Anthropic product, files leaked through an address that was allowed, so keep that list short."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "safety-monitor": {
+   "name": "Safety Monitor for Claude Code",
+   "url": "https://github.com/CHATS-lab/coding-agent-safety-monitor",
+   "groups": [
+    "contain"
+   ],
+   "what": "A plugin where a second AI scores each action and stops to ask you when one looks wrong.",
+   "papers": [
+    ["081", "made", "It flagged 16 of 19 sabotage attempts, but people clicked through: the bad code survived in 9 of those 16. The paper gives no count of false alarms."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "camel": {
+   "name": "CaMeL",
+   "url": "https://github.com/google-research/camel-prompt-injection",
+   "groups": [
+    "contain"
+   ],
+   "what": "Checks where the data in each tool call came from, to stop web pages giving your agent orders. Research code, with no support.",
+   "papers": [
+    ["086", "fault", "Adapted to stop a hostile model, not a hostile web page, neither it nor three similar tools was ever both useful and safe."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "progent": {
+   "name": "Progent",
+   "url": "https://github.com/sunblaze-ucb/progent",
+   "groups": [
+    "contain"
+   ],
+   "what": "Lets you write rules for which tools an agent may call, and with what.",
+   "papers": [
+    ["086", "fault", "Same test, same result as CaMeL. When a call was refused, the model wrote the same thing another way."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "petri-bloom": {
+   "name": "Petri Bloom",
+   "url": "https://meridianlabs-ai.github.io/petri_bloom/",
+   "groups": [
+    "bad"
+   ],
+   "what": "You describe a behaviour, such as flattery, and it writes and runs a set of tests for it. The successor to Bloom.",
+   "papers": [
+    ["132", "used", "Made 36 scenes about shutdown and replacement, to test whether a trained habit carried over."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "agent-interp-envs": {
+   "name": "Agent Interpretability Environments",
+   "url": "https://github.com/gkroiz/agent-interp-envs",
+   "groups": [
+    "bad"
+   ],
+   "what": "Set-ups where models are known to misbehave, for finding out why. Change one thing and see whether the behaviour moves.",
+   "papers": [
+    ["092", "made", "Shortcut-taking fell from 13.1% of runs to none as the chore shrank. There is no known right answer to check a motive against."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "control-arena": {
+   "name": "ControlArena",
+   "url": "https://control-arena.aisi.org.uk/",
+   "groups": [
+    "control"
+   ],
+   "what": "The UK AI Security Institute’s library for testing whether a monitor catches an agent told to do harm on the side. Comes with ready settings, such as cloud set-up work.",
+   "papers": [
+    ["079", "used", "In its cloud setting, one monitor missed 0.2% to 23.0% of attacks, depending only on how the attacks were made."],
+    ["086", "used", "Ported four tool-permission defences into two of its settings."],
+    ["095", "used", "Made the server and office tasks for a test of whether models notice their steps being swapped."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "linuxarena": {
+   "name": "LinuxArena",
+   "url": "https://www.linuxarena.ai/",
+   "groups": [
+    "control"
+   ],
+   "what": "Twenty working software systems where an agent has a job and a harmful side job. Use it to test a monitor on something closer to a real server.",
+   "papers": [
+    ["080", "used", "Monitors flagged 96.4% of Opus 5’s successful side jobs here, against 70.8% on simpler tasks."],
+    ["079", "used", "Two kinds of attack nearly vanished here against a strong monitor. Edited transcripts still got past it 16.2% of the time."],
+    ["078", "used", "Letting the attacker pick its moment cut measured safety from 0.31 to 0.11, with only 18 attacks left to count."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "basharena": {
+   "name": "BashArena",
+   "url": "https://github.com/redwoodresearch/basharena_public",
+   "groups": [
+    "control"
+   ],
+   "what": "System-administration jobs with a harmful side job each. The public copy holds the code that makes the tasks.",
+   "papers": [
+    ["077", "used", "A strong monitor caught 94.9% of simple sabotage and 60.3% of polished sabotage."],
+    ["078", "used", "Letting the attacker pick its moment cut measured safety from 0.20 to 0.00, with only 15 attacks left to count."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "auditing-sabotage-bench": {
+   "name": "Auditing Sabotage Bench",
+   "url": "https://github.com/ejcgan/auditing-sabotage-bench",
+   "groups": [
+    "control"
+   ],
+   "what": "Nine research codebases, with copies quietly spoiled. Run your own review agent on it and see what it misses.",
+   "papers": [
+    ["083", "made", "The best auditor scored 0.77 at telling which were spoiled (0.5 is guessing), and named the right fix first 42% of the time. People who reran the work with a suspected fix did better than those who only read it. Nine projects is small, and easy to overfit."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "researcharena": {
+   "name": "ResearchArena",
+   "url": "https://research-arena.ai/",
+   "groups": [
+    "control"
+   ],
+   "what": "Four machine-learning jobs with planted side jobs, for testing monitors that can open and run the result.",
+   "papers": [
+    ["084", "made", "Monitors caught sabotage in code well (0.92 to 1.00) and in training data poorly (0.53 to 0.71). One code flaw was still flagged in only 32 of 90 checks. Three tries per combination, so the exact rates are rough."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "ciaware-bench": {
+   "name": "CIAware-Bench",
+   "url": "https://github.com/JoachimSchaeffer/CIAware-Bench",
+   "groups": [
+    "control"
+   ],
+   "what": "Tests whether a model can tell that another model replaced one of its steps. Use it if your safeguard rewrites an agent’s history.",
+   "papers": [
+    ["095", "made", "GPT-6 Astra often could (0.86, where 0.5 is guessing). The models were asked; nobody knows how often one would notice unprompted."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "cot-control": {
+   "name": "CoT-Control",
+   "url": "https://github.com/YuehHanChen/CoTControl",
+   "groups": [
+    "inside"
+   ],
+   "what": "Tests whether a model can shape its written reasoning on command. If it can, reading that reasoning is a weaker check.",
+   "papers": [
+    ["096", "made", "Ten of 13 models scored 6% or less."],
+    ["097", "fault", "Those scores are too low. Better prompts took one model from 4% to 30% on rules it hadn’t seen, and light training took another from 1% to 39%."],
+    ["105", "used", "Models that scored higher also hid better after reading about monitors (correlation 0.80, eight models)."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "auditbench": {
+   "name": "AuditBench",
+   "url": "https://github.com/safety-research/auditing-agents",
+   "groups": [
+    "inside"
+   ],
+   "what": "56 models with known hidden habits, for testing tools that claim to find such things.",
+   "papers": [
+    ["116", "used", "The best tool found the hidden habit 59% of the time. It gets ten guesses, and wrong ones cost nothing."],
+    ["115", "about", "How a habit was planted changes how easily it is found, so ask that of any score on planted models."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "introspection-adapters": {
+   "name": "Introspection Adapters",
+   "url": "https://github.com/safety-research/introspection-adapters",
+   "groups": [
+    "inside"
+   ],
+   "what": "A small add-on that makes an open model describe habits it was trained into. Treat what it says as a lead.",
+   "papers": [
+    ["116", "made", "59% on AuditBench, against 53% for the next best tool. It also makes habits up."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "assistant-axis": {
+   "name": "Assistant Axis",
+   "url": "https://github.com/safety-research/assistant-axis",
+   "groups": [
+    "inside"
+   ],
+   "what": "Measures how far an open model has drifted from its assistant role, and can hold it there.",
+   "papers": [
+    ["110", "made", "Holding it in range cut harmful jailbreak answers by about 60% with no measured loss of ability. Tested on three open models."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "cotwatch": {
+   "name": "CoTWatch",
+   "url": "https://github.com/namazifard/cotwatch",
+   "groups": [
+    "inside"
+   ],
+   "what": "Seven questions about what a small model will do next, to test tools that read its inner signals.",
+   "papers": [
+    ["104", "made", "Reading the full written reasoning did better (0.91) than the authors’ own inner-signal tool (0.88)."]
+   ],
+   "opened": "2026-12-25"
+  },
+  "interp-notebooks": {
+   "name": "Interpretability notebooks",
+   "url": "https://github.com/TSGLAB/Interpretability_Survey_Safety",
+   "groups": [
+    "inside"
+   ],
+   "what": "Worked notebooks that teach the main ways of looking inside a model. A good place to start.",
+   "papers": [
+    ["117", "made", "They go with a survey that says these tools belong beside ordinary testing, not in place of it."]
+   ],
+   "opened": "2026-12-25"
+  }
+ }
+}

@@ -58,6 +58,19 @@ ol.all .paper::before{content:none}
 .st{margin:7px 0 4px;font-size:14px;min-height:24px}
 .st button{font:inherit;color:var(--def);background:none;border:0;padding:0 6px;text-decoration:underline;cursor:pointer}
 #list{scroll-margin-top:56px}
+/* tools */
+ol.tools,ul.tools,ul.uses{list-style:none;padding:0;margin:0}
+.tools .tool{max-width:none;padding:15px 0;border-top:1px solid var(--line-soft);scroll-margin-top:56px} .tools .tool:first-child{border-top:0}
+.tools .tool::before,ul.uses li::before{content:none}
+.tool p{margin:4px 0 7px;font-size:15px;line-height:1.5;max-width:none}
+ul.uses{border-left:2px solid var(--line);padding-left:12px}
+ul.uses li{max-width:none;margin:0;padding:3px 0;font-size:14px;line-height:1.5;color:var(--ink-mid)}
+.role{font-weight:600;color:var(--ink)} .role.fault{color:var(--misalignment)}
+#tools h3{font-size:18px;margin:20px 0 10px}
+.kit{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:0 15px;margin:0 0 9px}
+.kit summary{cursor:pointer;font-weight:600;font-size:16px;line-height:1.35;padding:12px 0;color:var(--ink)}
+.kit summary:hover{color:var(--def)} .kit summary span{font:500 12px "IBM Plex Mono",monospace;color:var(--ink-mid);margin-left:5px}
+.kit[open] summary{border-bottom:1px solid var(--line)} .kit .fine{margin:10px 0 0}
 .flag.also{color:var(--def);text-decoration:none} .flag.also:hover{text-decoration:underline}
 /* the start page */
 .picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:18px 0}

@@ -3,16 +3,21 @@
 # requires-python = ">=3.11"
 # dependencies = ["markdown-it-py==3.0.0"]
 # ///
-"""Write every page of the site from reviews/*.md, tags.json, homes.json, checks.json and findings.py.
+"""Write every page of the site from reviews/*.md, tags.json, homes.json, checks.json, tools.json and findings.py.
 
-    ./build.py      rewrites index.html, evals.html, safety.html, the findings pages, papers/*.html, papers.js and nav.js
+    ./build.py          rewrites index.html, evals.html, safety.html, the findings pages, papers/*.html, papers.js and nav.js
+    ./build.py --links  first opens every link in tools.json and notes the day it answered; stops if one doesn't
 """
 
 import html
 import json
 import re
 import shutil
+import sys
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -78,6 +83,9 @@ REFS = {"101": {"100"}, "134": {"133"}, "137": {"123", "124"}, "139": {"150"}, "
 TERMS = [("reward-hacking", r"[Rr]eward[- ]hacking"), ("prompt-injection", r"[Pp]rompt injections?"), ("jailbreak", r"[Jj]ailbreaks?"),
          ("harness", r"[Hh]arness(?:es)?"), ("kappa", r"[Kk]appa"), ("auc", r"AUROC|AUC"), ("sandbagging", r"[Ss]andbagging"),
          ("scheming", r"[Ss]cheming"), ("emergent-misalignment", r"[Ee]mergent misalignment"), ("red-teaming", r"[Rr]ed[- ]team(?:ing|er|ed)?")]
+
+# tools.json: what a paper did with a tool, and how the page says it.
+ROLES = {"made": "Made in", "used": "Used in", "fault": "Faulted in", "about": "See also"}
 
 
 @dataclass
@@ -297,7 +305,7 @@ def row(p: Paper, checks: dict[str, str]) -> str:
 <div class="m">{chips(p, '')}{scores(p)}{flags}</div></div></li>"""
 
 
-def home(where: str, everything: list[Paper], by: dict[str, Paper], checks: dict[str, str]) -> None:
+def home(where: str, everything: list[Paper], by: dict[str, Paper], checks: dict[str, str], tools: dict[str, Any]) -> None:
     papers, pg = [p for p in everything if p.home == where], PAGES[where]
     n, together = len(papers), sum(f["page"] == where for f in FINDINGS)
     order_of_tags = list(EXAMPLE[where])
@@ -321,7 +329,8 @@ def home(where: str, everything: list[Paper], by: dict[str, Paper], checks: dict
 """
     body = f"""<div class="hero"><h1>{pg["title"]}</h1>
 <p class="lead">{pg["lead"]}</p>
-<p class="go"><a class="btn" href="{where}-findings.html">What they say together <span>{together} findings, and where papers disagree</span></a></p></div>
+<p class="go"><a class="btn" href="{where}-findings.html">What they say together <span>{together} findings, and where papers disagree</span></a></p>
+<p class="go"><a href="#tools">Tools these papers use or offer</a></p></div>
 
 <section id="tags"><h2>{pg["tags_head"]}</h2>
 <p>{pg["tags_intro"]}</p>
@@ -329,6 +338,8 @@ def home(where: str, everything: list[Paper], by: dict[str, Paper], checks: dict
 <p class="fine">Misuse, misalignment and mistakes follow the areas in Google DeepMind’s 2025 <a href="https://arxiv.org/abs/2504.01849" target="_blank" rel="noopener">safety and security paper</a>, which says they overlap and don’t cover everything.</p></section>
 
 <section id="ten"><h2>The ten best</h2><p>{order}</p><ol class="ten">{ten}</ol></section>
+
+{tool_section(where, tools, by)}
 
 <section id="list"><h2>All {n}, best first</h2>
 <div class="filters" id="filters" hidden>
@@ -362,6 +373,74 @@ def start(papers: list[Paper]) -> None:
     page("index.html", "start", f"{len(papers)} AI Papers from 2026, Reviewed",
          f"{len(papers)} reviews of 2026 papers in two lists: evals, and AI safety and alignment.",
          "FIELD MAP", f"{len(papers)} reviews", body, '<script src="list.js" defer></script>\n<script src="old.js" defer></script>\n')
+
+
+def load_tools(by: dict[str, Paper]) -> dict[str, Any]:
+    data = json.loads((ROOT / "tools.json").read_text())
+    groups, tools = {g["id"]: g["page"] for g in data["groups"]}, data["tools"]
+    assert len(groups) == len(data["groups"]) and set(groups.values()) == set(PAGES)
+    for key in ("name", "url"):
+        seen = [t[key].lower().rstrip("/") for t in tools.values()]
+        assert len(seen) == len(set(seen)), f"two tools share a {key}: {sorted(x for x in seen if seen.count(x) > 1)}"
+    for tid, t in tools.items():
+        nums = [n for n, _, _ in t["papers"]]
+        assert nums and len(nums) == len(set(nums)) and all(n in by for n in nums), (tid, nums)
+        assert all(role in ROLES and says for _, role, says in t["papers"]), tid
+        assert t["what"] and t["url"].startswith("https://") and re.fullmatch(r"\d{4}-\d\d-\d\d", t["opened"]), f"{tid}: run ./build.py --links"
+        assert t["groups"] and all(g in groups for g in t["groups"]), tid
+        pages = [groups[g] for g in t["groups"]]
+        assert len(pages) == len(set(pages)), f"{tid} is twice on one page"
+    for page_, ids in data["top"].items():
+        assert len(ids) == len(set(ids)) and all(any(groups[g] == page_ for g in tools[i]["groups"]) for i in ids), page_
+    assert all(any(g in t["groups"] for t in tools.values()) for g in groups)
+    return data
+
+
+def open_links() -> None:
+    """Open every tool link. Changes only the "opened" dates in tools.json, so its layout stays as written."""
+    path = ROOT / "tools.json"
+    text = path.read_text()
+    tools = json.loads(text)["tools"]
+
+    def status(url: str) -> str:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=40) as r:
+                return str(r.status)
+        except OSError as err:  # HTTP errors, no such host and timeouts are all OSErrors
+            return str(err)
+    with ThreadPoolExecutor(8) as pool:
+        got = dict(zip(tools, pool.map(status, [t["url"] for t in tools.values()]), strict=True))
+    bad = {tools[i]["url"]: s for i, s in got.items() if s != "200"}
+    if bad:
+        sys.exit("These tool links didn't answer:\n" + "\n".join(f"  {u}  {s}" for u, s in bad.items()))
+    path.write_text(re.sub(r'"opened": "[^"]*"', f'"opened": "{date.today()}"', text))
+    print(f"{len(tools)} tool links answered")
+
+
+def tool_section(where: str, data: dict[str, Any], by: dict[str, Paper]) -> str:
+    """A short top list, then one fold per thing a reader wants to do."""
+    tools, top = data["tools"], data["top"][where]
+
+    def item(tid: str) -> str:
+        t = tools[tid]
+        uses = "".join(f'<li><span class="role {role}">{ROLES[role]}</span> <a class="ref" href="papers/{by[n].slug}.html">{n} {esc(short(by[n].title).rstrip("?"))}</a>. {esc(says)}</li>' for n, role, says in t["papers"])
+        return f"""<li class="tool" id="tool-{tid}"><a class="t" href="{esc(t['url'])}" target="_blank" rel="noopener">{esc(t['name'])} &#8599;</a><p>{esc(t['what'])}</p><ul class="uses">{uses}</ul></li>"""
+    folds, total = "", 0
+    for g in data["groups"]:
+        if g["page"] != where:
+            continue
+        ids = [i for i, t in tools.items() if g["id"] in t["groups"]]
+        rest, above = [i for i in ids if i not in top], [i for i in ids if i in top]
+        total += len(ids)
+        also = f"""<p class="fine">Listed above: {', '.join(f'<a href="#tool-{i}">{esc(tools[i]["name"])}</a>' for i in above)}.</p>""" if above else ""
+        folds += f"""<details class="kit" id="kit-{g['id']}"><summary>{esc(g['name'])} <span>{len(ids)}</span></summary>{also}<ul class="tools">{''.join(item(i) for i in rest)}</ul></details>"""
+    opened = min(t["opened"] for t in tools.values())
+    return f"""<section id="tools"><h2>Tools these papers use or offer</h2>
+<p>{total} things you can pick up and use. Start with these {len(top)}; the rest are folded below by what you want to do.</p>
+<ol class="tools">{''.join(item(i) for i in top)}</ol>
+<h3>All {total}, by what you want to do</h3>
+{folds}
+<p class="fine">Claude chose the {len(top)} and the order. What a tool does comes from its own page, and the rest from the reviews here or the papers. Claude hasn’t run these tools. Every link answered on {day(opened)}.</p></section>"""
 
 
 def cite(text: str, by: dict[str, Paper]) -> str:
@@ -417,14 +496,19 @@ def short(title: str) -> str:
 
 
 def main() -> None:
+    if sys.argv[1:] == ["--links"]:
+        open_links()
+    elif sys.argv[1:]:
+        sys.exit(__doc__)
     papers = load()
     by = {p.num: p for p in papers}
     checks: dict[str, str] = json.loads((ROOT / "checks.json").read_text())
+    tools = load_tools(by)
     shutil.rmtree(ROOT / "papers", ignore_errors=True)
     start(papers)
     old_findings()
     for h in PAGES:
-        home(h, papers, by, checks)
+        home(h, papers, by, checks, tools)
         findings(h, by)
     for p in papers:
         paper_page(p, papers, by, checks)
@@ -440,6 +524,7 @@ def main() -> None:
     (ROOT / "nav.js").write_text(js)
     print(f"{len(papers)} papers, " + ", ".join(f"{t} {sum(t in p.tags for p in papers)}" for t in TAGS))
     print(", ".join(f"{h} {sum(p.home == h for p in papers)}" for h in PAGES))
+    print(f"{len(tools['tools'])} tools")
 
 
 if __name__ == "__main__":

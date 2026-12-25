@@ -5,6 +5,7 @@ One page per paper, in two lists you can filter and link to: **evals** (how to t
 - `reviews/*.md`: one review per paper, the source of every paper page.
 - `tags.json`: tags for each paper with the reason. `checks.json`: reviews a second model checked.
 - `homes.json`: which of the two pages lists the paper, with the reason. `also` marks a paper that bears on the other page too. A home goes by what a reader would learn, not by the tags.
+- `tools.json`: the tools section of both pages: what each tool does, and what the papers here did with it (`made`, `used`, `fault` or `about`). `top` is the short list. The build stops on an unknown paper, a tool listed twice, or a link nobody opened; `./build.py --links` opens them all.
 - `findings.py`: the text of the findings pages; `page` says which one a finding is on.
 - `./build.py`: rewrites every page. Run it after any change to the files above. Don't edit any `.html` file, `papers.js` or `nav.js` by hand.
 - `site.css`, `list.js`, `step.js`, `old.js`, `nav.template.js`: edited by hand. `paper.css` is the look shared with the other field maps.
