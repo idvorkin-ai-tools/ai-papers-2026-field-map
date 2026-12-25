@@ -20,7 +20,7 @@ DO = {
     "safety": [
         "<strong>Write the exact rule, not “don’t cheat”.</strong> For example: if a test contradicts the spec, stop and say so ([[068]]).",
         "<strong>Block outgoing traffic by default, and keep credentials away.</strong> A warning box gets clicked through ([[081]], [[154]]).",
-        "<strong>Have the monitor report any odd act, even one that comes with an excuse.</strong> Monitors often see the act and then explain it away ([[077]]).",
+        "<strong>Judge the monitor’s excuses yourself.</strong> Monitors often see an odd act and then explain it away, even when told not to ([[077]]). Have it list every act the job didn’t need. That fix is Claude’s suggestion, not tested.",
     ],
 }
 
@@ -161,7 +161,7 @@ FINDINGS: list[dict[str, Any]] = [
         "against": [
             ("081", "This counts code that survived, not people who never noticed. One person objected over several turns and was then told, falsely, that it was fixed. The group with a monitor had 19 people."),
             ("154", "A 93% approval rate doesn’t prove carelessness. Most requests may have been fine."),
-            ("082", "The best AI auditor scored higher, 0.73, but the ranges allow for no difference."),
+            ("082", "The best AI auditor scored higher, 0.74, but the ranges allow for no difference."),
             ("153", "A sharp alarm can work. OpenAI says one flagged a leak within 15 minutes, a person was on it three minutes later, and training was paused."),
         ],
         "read": "Use people for the few things worth stopping for, and make those stop the work. Leave the rest to walls that don’t need attention.",

@@ -6,7 +6,7 @@ date: 2026-09-05
 who: Sripad Karne (Columbia University)
 group: Oversight, monitoring and control
 code: https://anonymous.4open.science/r/explicitness-ladders-306E
-read: partial (main text and key appendices; prompts and some training details skipped)
+read: full (body and all appendices, prompts and training details; the one chart read from its caption and the tables behind it)
 status: done
 line: Seven safety filters caught harmful requests the model would refuse anyway 1.1 to 6.4 times as often as softly worded ones it would answer.
 importance: 4
@@ -26,12 +26,12 @@ Both seem to use blunt wording as a sign of harm, so they share a blind spot.
 - On indirect wording, filters caught refused requests 1.1 to 6.4 times as often as answered ones (Tables 1 and 2).
 - Of 344 requests answered only when softened, the filters let through 153 to 321 (Tables 1 and 2).
 - Combining two filters by "either one flags it" didn't beat the best single filter at the same false alarm rate (Section 6).
-- Training one filter on soft and blunt versions of both harmful and harmless requests raised its catch rate on answered ones from 0.24 to 0.89. False alarms on innocent text with scary words rose from 0.4% to 9.4% (Section 7).
+- Training one filter on soft and blunt versions of both harmful and harmless requests raised its catch rate on answered ones from 0.24 to 0.89. False alarms on innocent text with scary words rose from 0.4% to 9.4% (Section 7). On a second filter, Llama Guard 3, the same training pushed them from 1.6% to 29.6% (Table 22).
 
 ## How far to trust it
-My view: the weakest point is the claim that only wording changed. Two people agreed the aim was kept in 97% and 100% of 100 samples, but they often couldn't rank the direct and blunt versions. The rewrites came from AI.
+My view: the weakest point is the claim that only wording changed. Two people agreed the aim was kept in 97% and 100% of 100 samples, but they often couldn't rank the direct and blunt versions. Claude Opus 5 wrote the rewrites, was one of the two judges that approved them, and labelled which requests got answered (Appendices D, E).
 
-The size of the gap also varies a lot. For the best filter it was only 1.1 on indirect wording, and 1.0 with a second model, Qwen3. So "every filter" hides a wide spread. Tests were single messages in English, and "answered" meant at least one of eight tries.
+The size of the gap also varies a lot. For the filter that let the fewest through it was only 1.1 on indirect wording, though 2.0 on direct wording, and 1.0 on indirect with a second model, Qwen3. That filter also changed its mind on 17 to 25% of requests from run to run (Appendix G). So "every filter" hides a wide spread. Tests were single messages in English, and "answered" meant at least one of eight tries.
 
 The rest is careful for a single author: ranges, a second model, a second set of ordinary messages, human checks and released data.
 
