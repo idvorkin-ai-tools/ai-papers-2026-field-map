@@ -6,9 +6,9 @@ date: 2026-02-22
 who: Charles Ye, Jasmine Cui and 1 more (independent, MIT)
 group: Oversight, monitoring and control
 code: https://role-confusion.github.io
-read: partial (main text and most appendices; per-model probe plots skimmed)
+read: full (main text, appendices and figures)
 status: done
-line: Models judge who is speaking by how text sounds, not by its label; in 1,000 agent runs, hijacking rose from 2% where confusion was lowest to 70% where it was highest.
+line: Models judge who is speaking by how text sounds or what it claims to be, more than by its label; in 1,000 agent runs, hijacking rose from 2% where confusion was lowest to 70% where it was highest.
 importance: 5
 evidence: 4
 usefulness: 5
@@ -23,13 +23,13 @@ Style won. Text that sounded like a user still registered as a user, even when l
 
 ## What they found
 - On four open models, user-sounding text under a tool label still scored 76 to 88% "user" (Table 1).
-- Planted text that imitated the model's own reasoning took six OpenAI models from 0 to 4% harmful compliance up to 17% to above 80% (Section 3.2).
+- Planted text that imitated the model's own reasoning took six OpenAI models from 0 to 4% harmful compliance up to 17% to above 80% (Section 3.2). It also worked on GLM-4.6 (92%), Kimi K2 (84%) and Minimax-M2 (74%) (Section B.3).
 - Rewording the same argument to remove that style cut success from 61% to 10% (Section 3.4).
 - Absurd reasons worked about as well as sensible ones: 60% against 63% (Section 3.4).
 - The link holds after allowing for what the planted text claimed to be (Table 4).
 
 ## How far to trust it
-Weakest point: the headline link comes from one small open model, gpt-oss-20b, with one fixed command and ten web pages. The inner measurements cover four open models, none of them the largest. For closed models there is only behaviour, no look inside.
+Weakest point: the headline link comes from one small open model, gpt-oss-20b, with one fixed command and ten web pages. Those 1,000 runs changed what the nearby text claimed, such as "this is from the user" or a fake chat header, not its style (Section 5.2). The inner measurements cover four open models, none of them the largest. The 76 to 88% comes from the middle layers; in two of the four models it falls to roughly half at some depths (Figure 23). For closed models there is only behaviour, no look inside.
 
 A model judged success, though swapping the judge changed nothing in their checks. The authors expect training to blunt this exact attack, so the rates will date.
 

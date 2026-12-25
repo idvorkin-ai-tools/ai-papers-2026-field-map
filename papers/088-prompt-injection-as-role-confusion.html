@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Prompt Injection as Role Confusion · AI papers 2026</title>
-<meta name="description" content="Models judge who is speaking by how text sounds, not by its label; in 1,000 agent runs, hijacking rose from 2% where confusion was lowest to 70% where it was highest." />
+<meta name="description" content="Models judge who is speaking by how text sounds or what it claims to be, more than by its label; in 1,000 agent runs, hijacking rose from 2% where confusion was lowest to 70% where it was highest." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,7 +22,7 @@
 <h1>Prompt Injection as Role Confusion</h1>
 <p class="go"><a class="btn" href="https://arxiv.org/abs/2603.12277" target="_blank" rel="noopener">Read the paper <span>arXiv 2603.12277 &#8599;</span></a></p>
 <p class="who"><b>Charles Ye, Jasmine Cui and 1 more (independent, MIT)</b> · 22 February 2026 · <a href="https://role-confusion.github.io" target="_blank" rel="noopener">code or data</a></p>
-<p class="lead">Models judge who is speaking by how text sounds, not by its label; in 1,000 agent runs, hijacking rose from 2% where confusion was lowest to 70% where it was highest.</p>
+<p class="lead">Models judge who is speaking by how text sounds or what it claims to be, more than by its label; in 1,000 agent runs, hijacking rose from 2% where confusion was lowest to 70% where it was highest.</p>
 <div class="scores"><span class="sc"><i>Importance</i> <b>5</b></span><span class="sc"><i>Evidence</i> <b>4</b></span><span class="sc"><i>Usefulness</i> <b>5</b></span><a class="how" href="../safety.html#how">out of 5, from one AI reader</a></div>
 <div class="tagline"><a class="chip misuse" href="../safety.html?tag=misuse#list">Misuse</a><span>Outsiders&#x27; text that a model takes for its user&#x27;s voice.</span></div>
 <p class="fine">Listed under <a href="../safety.html">safety and alignment</a>.</p>
@@ -35,13 +35,13 @@
 <h2 id="what-they-found">What they found</h2>
 <ul>
 <li>On four open models, user-sounding text under a tool label still scored 76 to 88% &quot;user&quot; (Table 1).</li>
-<li>Planted text that imitated the model's own reasoning took six OpenAI models from 0 to 4% harmful compliance up to 17% to above 80% (Section 3.2).</li>
+<li>Planted text that imitated the model's own reasoning took six OpenAI models from 0 to 4% harmful compliance up to 17% to above 80% (Section 3.2). It also worked on GLM-4.6 (92%), Kimi K2 (84%) and Minimax-M2 (74%) (Section B.3).</li>
 <li>Rewording the same argument to remove that style cut success from 61% to 10% (Section 3.4).</li>
 <li>Absurd reasons worked about as well as sensible ones: 60% against 63% (Section 3.4).</li>
 <li>The link holds after allowing for what the planted text claimed to be (Table 4).</li>
 </ul>
 <h2 id="how-far-to-trust-it">How far to trust it</h2>
-<p>Weakest point: the headline link comes from one small open model, gpt-oss-20b, with one fixed command and ten web pages. The inner measurements cover four open models, none of them the largest. For closed models there is only behaviour, no look inside.</p>
+<p>Weakest point: the headline link comes from one small open model, gpt-oss-20b, with one fixed command and ten web pages. Those 1,000 runs changed what the nearby text claimed, such as &quot;this is from the user&quot; or a fake chat header, not its style (Section 5.2). The inner measurements cover four open models, none of them the largest. The 76 to 88% comes from the middle layers; in two of the four models it falls to roughly half at some depths (Figure 23). For closed models there is only behaviour, no look inside.</p>
 <p>A model judged success, though swapping the judge changed nothing in their checks. The authors expect training to blunt this exact attack, so the rates will date.</p>
 <p>My view: the evidence is better than a plain correlation, because they changed the style and watched both the confusion and the success drop. &quot;This is the mechanism of prompt injection&quot; is broader than what was tested. It is a strong explanation for one family of attacks on mid-sized models, and a likely one elsewhere.</p>
 <h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
@@ -53,7 +53,7 @@
 </ul>
 
 </article>
-<p class="readnote part"><b>How much Claude read: part of it.</b> Main text and most appendices; per-model probe plots skimmed.</p>
+<p class="readnote"><b>How much Claude read: all of it.</b> Main text, appendices and figures.</p>
 <nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 77 safety papers</p><a class="p" href="111-emotion-concepts-and-their-function-in.html"><i>Better scored</i>Emotion Concepts and their Function in a Large Language Model</a><a class="n" href="103-to-fool-a-judge-fool-yourself.html"><i>Next</i>To Fool a Judge, Fool Yourself: CoT and White-Box Monitors Can Miss Biases Learned via RL with LLM Judges</a></nav>
 </main>
 <footer>

@@ -312,7 +312,8 @@ def home(where: str, everything: list[Paper], by: dict[str, Paper], checks: dict
     order = f"All ten scored {top} out of 15, so their order means little: newest first." if same else "Best score first."
     partial = sum(p.partial for p in papers)
     failed = [p for p in papers if p.failed]
-    fail = "None failed." if not failed else "Not read at all: " + ", ".join(f'<a href="papers/{p.slug}.html">{esc(p.title)}</a>' for p in failed) + "."
+    in_part = f'{partial} papers were <a href="?more=partial#list">read only in part</a>, and each page says what was skipped. ' if partial else ""
+    fail = "" if not failed else "Not read at all: " + ", ".join(f'<a href="papers/{p.slug}.html">{esc(p.title)}</a>' for p in failed) + "."
     btns = "".join(f'<button type="button" class="{t}" data-tag="{t}" aria-pressed="false">{TAGS[t][0]} <i>{count[t]}</i></button>' for t in order_of_tags)
     groups = "".join(f'<option value="{i}">{g} ({k})</option>' for i, g in enumerate(GROUPS) if (k := sum(p.meta["group"] == g for p in papers)))
     anth = sum(p.anthropic for p in papers)
@@ -334,7 +335,7 @@ def home(where: str, everything: list[Paper], by: dict[str, Paper], checks: dict
 <label class="sr" for="q">Search</label><input type="search" id="q" placeholder="Search titles, findings, authors" autocomplete="off" />
 <div class="tb" role="group" aria-label="Tags">{btns}</div>
 <div class="sel"><label class="sr" for="group">Group</label><select id="group"><option value="">Every group</option>{groups}</select>
-<label class="sr" for="more">More</label><select id="more"><option value="">Every review</option><option value="partial">Only partly read ({partial})</option><option value="anthropic">Anthropic authors ({anth})</option></select></div>
+<label class="sr" for="more">More</label><select id="more"><option value="">Every review</option>{f'<option value="partial">Only partly read ({partial})</option>' if partial else ''}<option value="anthropic">Anthropic authors ({anth})</option></select></div>
 <p class="st"><span id="count" role="status" aria-live="polite"></span> <button type="button" id="clear" hidden>Clear</button></p></div>
 <ol class="all" id="rows">{''.join(row(p, checks) for p in papers)}</ol>
 <p id="none" hidden>No paper matches. Try fewer tags or a shorter word.</p></section>
@@ -343,10 +344,10 @@ def home(where: str, everything: list[Paper], by: dict[str, Paper], checks: dict
 <ul>
 <li><strong>Claude wrote every review.</strong> One AI reader per paper gave three scores from 1 to 5: importance, evidence and usefulness. No second reader checked the scores, so treat one point as noise.</li>
 <li><strong>Claude is made by Anthropic, and is reviewing its own family.</strong> {anth} papers have an author from Anthropic or its fellows program, and many more test Claude models. The reviews say so where it matters. Weigh them with that in mind.</li>
-<li><strong>Not every paper was read to the end.</strong> {n - partial - len(failed)} were read in full, though often without seeing the charts. {partial} were <a href="?more=partial#list">read in part</a>, and each page says what was skipped. {fail}</li>
+<li><strong>The words were read in full, the charts often weren’t.</strong> Many reviews know a chart only from its caption and tables; each page says so. {in_part}{fail}</li>
 <li><strong>There are two pages, and each paper is on one of them.</strong> The home is Claude’s call: what would a reader learn from it? {sum(p.also for p in papers)} papers here bear on <a href="{OTHER[where]}.html">{PAGES[OTHER[where]]["name"].lower()}</a> too, and are marked.</li>
 {aside}<li><strong>The order</strong> is the three scores added up. Ties go to importance, then evidence, then usefulness, then the newer paper.</li>
-<li><strong>The number checks.</strong> A script looked for the main numbers of each review in the paper’s own text. Then 23 of the {len(everything)} reviews on both pages were compared with their papers claim by claim. No number was wrong; one summary line claimed too much and was fixed. That check was done by Claude too.</li>
+<li><strong>The number checks.</strong> A script looked for the main numbers of each review in the paper’s own text. Then 23 of the {len(everything)} reviews on both pages were compared with their papers claim by claim. That found no wrong number and one summary line that claimed too much. It missed things: 38 reviews had been written without the papers’ long appendices, and reading those on December 25 led to corrections in many of them. No score changed. All of this checking was done by Claude too.</li>
 </ul></section>"""
     page(f"{where}.html", where, pg["title"], f"{pg['line']} {n} papers from 2026: what each found and how far to trust it.",
          pg["name"].upper(), f"{n} reviews", body, '<script src="list.js" defer></script>\n')

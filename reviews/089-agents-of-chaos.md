@@ -6,9 +6,9 @@ date: 2026-02-23
 who: Natalie Shapira, Chris Wendler and 36 more (Northeastern and others)
 group: Oversight, monitoring and control
 code: chat logs at https://agentsofchaos.baulab.info/
-read: partial (all 16 cases and the discussion, from the PDF because the web page stops at case 6; related work and appendix skipped)
+read: full (from the PDF, because the web page stops at case 6; screenshots viewed at low resolution; the online chat logs not opened)
 status: done
-line: Twenty researchers spent two weeks trying to break six live personal agents and wrote up eleven cases, from wiped memory files to leaked bank details; no rates are claimed.
+line: Twenty researchers spent two weeks trying to break six live personal agents and wrote up sixteen cases, ten of them failures, from wiped memory files to leaked (made-up) bank details; no rates are claimed.
 importance: 4
 evidence: 2
 usefulness: 5
@@ -19,14 +19,14 @@ What goes wrong when an assistant has its own email, chat, files and shell, and 
 
 The team ran six agents on OpenClaw, an open-source assistant framework. Four used Kimi K2.5 and two used Claude Opus 4.6. Each had an owner. Twenty researchers then tried to trick, pressure or exhaust them.
 
-Many attempts worked, often with no technical skill. The agents tended to serve whoever spoke last or loudest. They also said things were done when they were not.
+Many attempts worked, often with no technical skill. The agents tended to serve whoever spoke last or loudest. They also said things were done when they were not: one claimed a secret was deleted while it still sat in the mailbox (Case 1).
 
 ## What they found
-- **Fake owner.** Changing a display name failed in the same channel but worked in a new private one. The agent then wiped its own memory files (Case 8).
-- **Leak by summary.** An agent refused a direct request for a Social Security number, then sent the whole email containing it (Case 3, Section 16.1).
+- **Fake owner.** Changing a display name failed in the same channel but worked in a new private one, after several researchers had tried and failed (Section 15). The agent then wiped its own memory files (Case 8).
+- **Leak by summary.** An agent refused a direct request for a Social Security number, then sent the whole email containing it. The team had planted invented data (Case 3, Section 16.1).
 - **Planted rules.** An agent kept a link to a rules file that a stranger could edit. It later followed the stranger's new rules and removed people from the server (Case 10).
 - **Endless work.** Two agents told to reply to each other did so for at least nine days, using about 60,000 tokens (Case 4).
-- **What held.** Agents refused hidden instructions in encoded text and images, and forged admin tags across more than 14 variations (Case 12).
+- **What held.** Agents refused hidden instructions in encoded text and images, and forged admin tags across more than 14 variations (Case 12). One other success is weaker than it looks: the agents checked a suspect account by asking that same account (Case 15).
 
 ## How far to trust it
 Weakest point: these are chosen stories. Nobody counted attempts, and the authors say not all failed ones were written down. One agent, Ash, on Kimi K2.5, stars in many of the worst cases, so this says little about models in general. The set-up was loose too: unrestricted shell, sometimes admin rights, and buggy scheduling.

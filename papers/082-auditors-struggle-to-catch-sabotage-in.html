@@ -36,12 +36,14 @@
 <ul>
 <li>Human score 0.59, range 0.37 to 0.77 (Figure 2). At a 50% suspicion cut-off they flagged 30 of 55 spoiled audits and 17 of 49 honest ones (Appendix A.11).</li>
 <li>Of 33 planted flaws, 16 were never even partly identified by any human (Section 3.2).</li>
-<li>Fable 5.1 scored 0.73 and fully named 32% of flaws, against 17% for people. The ranges for the model-human gaps include zero (Section 3.3).</li>
+<li>Fable 5.1 scored 0.73 and fully named 32% of flaws, against 17% for people. GPT-6 Astra scored 0.74 and named 26%. The ranges for the model-human gaps include zero (Section 3.3).</li>
 <li>In hindsight, three pooled 30-minute audits found more major flaws than one 90-minute audit: 39.0% against 25.2% (Appendix D.5).</li>
+<li>In the two attacks the saboteur rated hardest to catch, no person and none of the nine AI auditors found a single flaw, even partly. Those records did not look less suspicious overall (Appendix G.5).</li>
+<li>Of 55 human audits of spoiled records, 32 found no major flaw, even partly (Appendix D.7).</li>
 </ul>
 <h2 id="how-far-to-trust-it">How far to trust it</h2>
 <p>Weakest point: one saboteur. Every flaw reflects one person's habits, and that person had already seen the honest result. The 22 records cover only ten projects, so 104 audits are far fewer than 104 independent samples.</p>
-<p>The AI prompts were tuned on projects 1 to 4. Dropping those does not remove the models' lead (Appendix D.10). The pooling results assume someone can pick the right diagnosis from the pile, which nobody tested.</p>
+<p>The AI prompts were tuned on projects 1 to 4. Dropping those does not remove the models' lead (Appendix D.10). The pooling results assume someone can pick the right diagnosis from the pile, which nobody tested. Auditors' own confidence barely helps with that: right guesses had a median of 30%, wrong ones 20% (Appendix D.8).</p>
 <p>My view: &quot;people do badly here&quot; is solid. &quot;Models beat people&quot; is likely, not shown, and the paper words it that way. Real people on both sides, fresh projects and released records make this rarer and better than most work in the area.</p>
 <h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
 <p>When an agent reports a negative result, ask what it did not try. Several short, independent reviews look better than one long one, and they are cheap to run with models.</p>
@@ -51,7 +53,7 @@
 </ul>
 
 </article>
-<p class="readnote part"><b>How much Claude read: part of it.</b> Main text and appendices A to F; the last tables and prompts skipped.</p>
+<p class="readnote"><b>How much Claude read: all of it.</b> Body and all appendices, with the auditor instructions and every prompt; charts read from their labels and captions.</p>
 <nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 77 safety papers</p><a class="p" href="133-automated-alignment-is-harder-than-you.html"><i>Better scored</i>Automated Alignment is Harder Than You Think</a><a class="n" href="139-its-just-a-small-weapon-what.html"><i>Next</i>&quot;It&#x27;s Just a Small Weapon&quot;: What Rewarding Misbehavior During RL Does to Character-Trained Models</a></nav>
 </main>
 <footer>

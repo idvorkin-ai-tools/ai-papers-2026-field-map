@@ -43,8 +43,8 @@
 <h2 id="how-far-to-trust-it">How far to trust it</h2>
 <p>My judgement: useful engineering, with claims that run ahead of the table.</p>
 <p>The weakest point is the &quot;better than language models&quot; line. Figure 1's caption and Section 5.1 say probes beat the models. Table 3 shows Flash and Pro with lower error than every probe. Only the combination wins, and the authors warn that most error bars overlap.</p>
-<p>The single score depends on chosen weights: false alarms on ordinary traffic count ten times as much as missed attacks. The main text says 8% of cases go to the bigger model, while Appendix E says about 3%. The data is private, much of it is synthetic, and some test groups are small. Only requests are checked, not the model's replies.</p>
-<p>Good: nine separate tests, 100 training runs per design, a second check on public data, and a plain statement that determined attackers still get through.</p>
+<p>The single score depends on chosen weights: false alarms on ordinary traffic count ten times as much as missed attacks. The authors changed those weights once after seeing results. Under the first set, the best probes beat Flash and Pro (0.87% against 1.32% and 0.94%), while missing about 70% of the story-style attacks (Appendix K, Table 9). So who wins depends on the weights. The main text says 8% of cases go to the bigger model, while Appendix E says about 3%. The data is private, much of it is synthetic, and some test groups are small. Appendix B lists 1,718 long attacks in the test, but the percentages in Table 3 fit about 231 (my arithmetic). Only requests are checked, not the model's replies.</p>
+<p>Good: nine separate tests, 100 training runs per design, a second check on public data (where the new designs did no better than the standard attention probe, Table 5), and a plain statement that determined attackers still get through.</p>
 <h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
 <p>Copy the two-stage pattern. Let a cheap check handle clear cases and spend the expensive judge on the doubtful middle. Tune the two cut-offs on your own data.</p>
 <h2 id="terms">Terms</h2>
@@ -54,7 +54,7 @@
 </ul>
 
 </article>
-<p class="readnote part"><b>How much Claude read: part of it.</b> All but the last appendices on red teaming, infrastructure and metric weights.</p>
+<p class="readnote"><b>How much Claude read: all of it.</b> Main text and all appendices; charts not seen.</p>
 <nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 77 safety papers</p><a class="p" href="096-reasoning-models-struggle-to-control-their.html"><i>Better scored</i>Reasoning Models Struggle to Control their Chains of Thought</a><a class="n" href="089-agents-of-chaos.html"><i>Next</i>Agents of Chaos</a></nav>
 </main>
 <footer>

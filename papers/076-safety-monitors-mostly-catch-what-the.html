@@ -38,11 +38,11 @@
 <li>On indirect wording, filters caught refused requests 1.1 to 6.4 times as often as answered ones (Tables 1 and 2).</li>
 <li>Of 344 requests answered only when softened, the filters let through 153 to 321 (Tables 1 and 2).</li>
 <li>Combining two filters by &quot;either one flags it&quot; didn't beat the best single filter at the same false alarm rate (Section 6).</li>
-<li>Training one filter on soft and blunt versions of both harmful and harmless requests raised its catch rate on answered ones from 0.24 to 0.89. False alarms on innocent text with scary words rose from 0.4% to 9.4% (Section 7).</li>
+<li>Training one filter on soft and blunt versions of both harmful and harmless requests raised its catch rate on answered ones from 0.24 to 0.89. False alarms on innocent text with scary words rose from 0.4% to 9.4% (Section 7). On a second filter, Llama Guard 3, the same training pushed them from 1.6% to 29.6% (Table 22).</li>
 </ul>
 <h2 id="how-far-to-trust-it">How far to trust it</h2>
-<p>My view: the weakest point is the claim that only wording changed. Two people agreed the aim was kept in 97% and 100% of 100 samples, but they often couldn't rank the direct and blunt versions. The rewrites came from AI.</p>
-<p>The size of the gap also varies a lot. For the best filter it was only 1.1 on indirect wording, and 1.0 with a second model, Qwen3. So &quot;every filter&quot; hides a wide spread. Tests were single messages in English, and &quot;answered&quot; meant at least one of eight tries.</p>
+<p>My view: the weakest point is the claim that only wording changed. Two people agreed the aim was kept in 97% and 100% of 100 samples, but they often couldn't rank the direct and blunt versions. Claude Opus 5 wrote the rewrites, was one of the two judges that approved them, and labelled which requests got answered (Appendices D, E).</p>
+<p>The size of the gap also varies a lot. For the filter that let the fewest through it was only 1.1 on indirect wording, though 2.0 on direct wording, and 1.0 on indirect with a second model, Qwen3. That filter also changed its mind on 17 to 25% of requests from run to run (Appendix G). So &quot;every filter&quot; hides a wide spread. Tests were single messages in English, and &quot;answered&quot; meant at least one of eight tries.</p>
 <p>The rest is careful for a single author: ranges, a second model, a second set of ordinary messages, human checks and released data.</p>
 <h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
 <p>Judge a guard only on what gets past everything else. Before adding a second checker, look at whether it misses the same cases as the first.</p>
@@ -52,7 +52,7 @@
 </ul>
 
 </article>
-<p class="readnote part"><b>How much Claude read: part of it.</b> Main text and key appendices; prompts and some training details skipped.</p>
+<p class="readnote"><b>How much Claude read: all of it.</b> Body and all appendices, prompts and training details; the one chart read from its caption and the tables behind it.</p>
 <nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 77 safety papers</p><a class="p" href="139-its-just-a-small-weapon-what.html"><i>Better scored</i>&quot;It&#x27;s Just a Small Weapon&quot;: What Rewarding Misbehavior During RL Does to Character-Trained Models</a><a class="n" href="091-evaluating-and-understanding-scheming-propensity-in.html"><i>Next</i>Evaluating and Understanding Scheming Propensity in LLM Agents</a></nav>
 </main>
 <footer>

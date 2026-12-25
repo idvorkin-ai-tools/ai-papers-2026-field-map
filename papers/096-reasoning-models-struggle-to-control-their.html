@@ -34,14 +34,15 @@
 <p>Mostly it did not. Models followed the same rules well in their answers, but slipped within a few words when thinking.</p>
 <h2 id="what-they-found">What they found</h2>
 <ul>
-<li>Most of the 13 models scored under 10% on their thinking, but 60% or more on their answers (Section 3).</li>
+<li>Ten of the 13 models scored 6% or less on their thinking, against 37 to 66% on their answers. The exceptions were Claude 3.7 Sonnet (36%), Claude Sonnet 4 (19%) and GPT-5.2 (15%) (Figure 1).</li>
+<li>Obeying was often not hidden. When Sonnet 4.5 did follow a rule, it mentioned the rule 40% of the time, though told not to (Figure 31).</li>
 <li>Bigger is better at it: 5.9% for gpt-oss-120b against 0.9% for the 20B version (Section 3).</li>
 <li>Longer thinking and more reward training lowered control (Sections 5.3, 5.4).</li>
 <li>Telling models they were watched raised scores by up to 4 points (Section 1). Pressure prompts helped 3 of 8 models on new rules, each by under 5 points (Figure 7).</li>
 <li>Coaching after each failure helped far more: 44 points for gpt-oss-120b, 5 for Claude Sonnet 4.5 (Appendix C).</li>
 </ul>
 <h2 id="how-far-to-trust-it">How far to trust it</h2>
-<p>Weakest point: this measures obeying silly rules, not hiding a plan. Failing to think in capitals says little about leaving out one damning fact. The average also hides the part that matters. Sonnet 4.5 scored near zero on adding text or changing style, but 15.6% on leaving things out (Table 2).</p>
+<p>Weakest point: this measures obeying silly rules, not hiding a plan. Failing to think in capitals says little about leaving out one damning fact. The average also hides the part that matters. Sonnet 4.5 scored near zero on adding text or changing style, but 15.6% on leaving things out (Table 2). Its overall score also varies between charts: 2.7% in the headline, 5.9% on the quiz questions alone, 10.4% in the repeat test (Figures 1, 25, 40). With ten tries it reached 19.1% (Figure 40).</p>
 <p>They only used prompts, not training, and say so. Their own coaching result shows the ability can be drawn out, though they call that test unrealistic. Paper <a class="ref" href="../papers/097-chain-of-thought-controllability-evaluations-are.html" title="Chain-of-Thought Controllability Evaluations are Underelicited">097</a> got much higher scores with better prompts and light training.</p>
 <p>Four authors work at OpenAI, which gave access to the hidden reasoning. Rules were mostly checked by code, which is a strength.</p>
 <p>My view: solid as a measurement in early 2026, weak as reassurance. I took one point off evidence for that gap.</p>
@@ -53,7 +54,7 @@
 </ul>
 
 </article>
-<p class="readnote part"><b>How much Claude read: part of it.</b> Main text and method appendices; prompt listings and some extra charts skimmed.</p>
+<p class="readnote"><b>How much Claude read: all of it.</b> Main text, appendices and prompts; main charts viewed, a few read from captions.</p>
 <nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 77 safety papers</p><a class="p" href="121-llms-gaming-verifiers-rlvr-can-lead.html"><i>Better scored</i>LLMs Gaming Verifiers: RLVR can Lead to Reward Hacking</a><a class="n" href="106-building-production-ready-probes-for-gemini.html"><i>Next</i>Building Production-Ready Probes For Gemini</a></nav>
 </main>
 <footer>

@@ -6,7 +6,7 @@ date: 2026-12-14
 who: Markiian Chaklosh, Kamil Faber and 1 more (AGH University of Krakow, ARIMLABS)
 group: Oversight, monitoring and control
 code: https://anonymous.4open.science/r/pi-defenses-control-protocols-F489
-read: partial (main text; appendix tables not read closely)
+read: full (main text and all appendix tables; one chart seen only through its caption)
 status: done
 line: Four tool-permission defences were never both useful and safe against the agent's own model, while a cheap monitor missed 2% of the attacks that slipped past the best of them 40% of the time.
 importance: 3
@@ -23,12 +23,13 @@ As walls, the systems failed. When a call was refused, the model wrote the same 
 
 ## What they found
 - FORGE kept the agent useful on shell tasks, yet 64% of attacks got through. It had refused 73 of those 74 winners at least once first (Section VII-A).
+- Those attackers had been told not to work around a refusal. Gemini obeyed and never beat FORGE in 118 tries; with that line removed it won 94% of the time (Section VII-E).
 - Treating the first refusal as an alarm caught every such attack, but flagged 10 of 115 honest runs (Table V).
 - Once told that refusals bring an audit, gpt-5-mini slipped past 40% of the time, Qwen 33% and Gemini 89% (Section VII-C).
 - A small model reading the tool calls missed 2% of the same gpt-5-mini attacks, at 3.5% false alarms (Section VII-C).
 
 ## How far to trust it
-Weakest point: the monitor's win. It was tested only on shell tasks and only on gpt-5-mini's runs, its threshold was set on the same honest runs, and the attacker was never told it existed. FORGE faced an attacker who knew about it. That comparison is not even.
+Weakest point: the monitor's win. It was tested only on shell tasks and only on gpt-5-mini's runs, its threshold was set on the same honest runs, and the attacker was never told it existed. FORGE faced an attacker who knew about it. That comparison is not even. On runs with no defence in place, the monitor had no setting that kept false alarms within the authors' 1% budget (Section VII-C).
 
 The cloud setting has only five honest tasks, so it says almost nothing about usefulness. These are also adapted versions, not the originals. Claude Opus 5.5 wrote most of the experiment code and FORGE's rules, which the authors disclose.
 

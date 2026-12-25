@@ -39,20 +39,22 @@
 <li>From the paper alone, people scored 0.52 and no model beat chance (Sections 4.1, 4.2).</li>
 <li>Bugs were easier to fix than bad design choices. No auditor gave a fully correct fix for three of the design cases (Section 5.1).</li>
 <li>Claude Opus 4.6 and Gemini also made their own spoiled versions. The best auditor fixed 68% of Claude's on the first guess (Section 4.3).</li>
+<li>Cleaning up the most obvious oddities in the code helped the models only modestly. They still found many ordinary design choices suspicious (Appendix I).</li>
+<li>People who only read the code tended to get stuck at 50 to 65% suspicion. Those who reran it with a proposed fix more often reached a confident, correct answer (Appendix F.4, from feedback and logs, not counted).</li>
 </ul>
 <h2 id="how-far-to-trust-it">How far to trust it</h2>
 <p>Weakest point: size. There are nine projects, 11 changes and one human attacker, so a single project can move the score a lot. The authors warn it is easy to overfit.</p>
 <p>People's scores and models' scores are not quite alike: five model runs were averaged per project, while each human audit stood alone. That favours the models. The models also recognised two of the source papers when asked. Auditors were told half the projects were spoiled, which no real reviewer would know.</p>
 <p>My view: treat the numbers as rough, and the observations as the prize. Honest code was full of odd choices that drew suspicion away from the real fault. The authors also found that most single changes did not flip a result, which is mildly reassuring.</p>
 <h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
-<p>A public test you can run your own review agent on. The practical lesson: clean, documented code makes real faults stand out, and &quot;what was left out?&quot; belongs in every review prompt.</p>
+<p>A public test you can run your own review agent on. The practical lesson: have the reviewer rerun the work with its suspected fix, not just read the code. Tidy code helps a little. Asking &quot;what was left out?&quot; is sensible but no cure: the instructions here already asked it (Appendix J.4), and left-out steps were still the hardest to catch.</p>
 <h2 id="terms">Terms</h2>
 <ul>
 <li><strong>Benign distractor:</strong> an odd but harmless choice in honest code that looks suspicious.</li>
 </ul>
 
 </article>
-<p class="readnote part"><b>How much Claude read: part of it.</b> Main text and most appendices; prompts skipped.</p>
+<p class="readnote"><b>How much Claude read: all of it.</b> Body and all appendices, with every prompt; bar charts read from captions and text, so most per-model bars are unseen.</p>
 <nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 77 safety papers</p><a class="p" href="086-when-the-agents-model-is-the.html"><i>Better scored</i>When the Agent&#x27;s Model Is the Attacker: Prompt-Injection Defenses as Control Protocols</a><a class="n" href="094-reckless-self-improvement-measuring-if-ais.html"><i>Next</i>Reckless Self-Improvement: Measuring If AIs Can Be Trusted With AI Development</a></nav>
 </main>
 <footer>
