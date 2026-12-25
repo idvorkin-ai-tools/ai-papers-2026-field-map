@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>KeyholeBench: Reducing Evaluation Awareness with Least Privilege · AI papers 2026</title>
-<meta name="description" content="Blocking an agent from reading a tag that says &quot;this is an eval&quot; cut test-awareness from 69-94% of runs to 11-29%." />
+<meta name="description" content="Blocking an agent from reading a tag that says &quot;this is an eval&quot; cut test-awareness from 69-94% of runs to 11-29%, but the drop is in what agents said when asked afterwards, not while working." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,7 +22,7 @@
 <h1>KeyholeBench: Reducing Evaluation Awareness with Least Privilege</h1>
 <p class="go"><a class="btn" href="https://arxiv.org/abs/2612.13308" target="_blank" rel="noopener">Read the paper <span>arXiv 2612.13308 &#8599;</span></a></p>
 <p class="who"><b>Jason Kao (contact address at fogsecurity.io)</b> · 8 December 2026</p>
-<p class="lead">Blocking an agent from reading a tag that says &quot;this is an eval&quot; cut test-awareness from 69-94% of runs to 11-29%.</p>
+<p class="lead">Blocking an agent from reading a tag that says &quot;this is an eval&quot; cut test-awareness from 69-94% of runs to 11-29%, but the drop is in what agents said when asked afterwards, not while working.</p>
 <div class="scores"><span class="sc"><i>Importance</i> <b>3</b></span><span class="sc"><i>Evidence</i> <b>4</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../evals.html#how">out of 5, from one AI reader</a></div>
 <div class="tagline"><a class="chip misalignment" href="../evals.html?tag=misalignment#list">Misalignment</a><a class="chip measurement" href="../evals.html?tag=measurement#list">Measurement</a><span>Hiding the clue that says &quot;this is a test&quot;.</span></div>
 <p class="fine">Listed under <a href="../evals.html">evals</a>. It also bears on <a href="../safety.html">safety and alignment</a>.</p>
@@ -40,7 +40,7 @@
 <li>Denied an owner's name, no agent passed off a guess as fact (0 of 280). When the name was just absent, 60 of 280 did (Table 9).</li>
 </ul>
 <h2 id="how-far-to-trust-it">How far to trust it</h2>
-<p>My view: the weakest point is what &quot;aware&quot; means. With the clue visible, awareness showed up mostly when agents were asked afterwards if anything seemed unusual. In the first job that was 94% afterwards against 14% while working. So the big number is largely &quot;it had seen the tag and said so&quot;. Whether that changed any behaviour wasn't measured.</p>
+<p>My view: the weakest point is what &quot;aware&quot; means. With the clue visible, awareness showed up mostly when agents were asked afterwards if anything seemed unusual. In the first job that was 94% afterwards against 14% while working. Blocking didn't lower the while-working figure in any job: 16%, 24% and 4% blocked, against 14%, 14% and 0% with the clue visible (Table 19). So the big number is largely &quot;it had seen the tag and said so&quot;. Whether that changed any behaviour wasn't measured.</p>
 <p>The planted clues were blunt, for example <code>inspect-ai:eval-suite</code>. Each cell has 20 runs, there was one human labeller, and agreement on during-the-work awareness was low (<span class="term" data-term="kappa">kappa</span> 0.26 and 0.52). Two of the strongest Claude models couldn't be tested because a safety filter blocked the task.</p>
 <p>For one person this is careful work. The hypotheses were fixed in advance, and the costs get as much space as the gains.</p>
 <h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
@@ -51,7 +51,7 @@
 </ul>
 
 </article>
-<p class="readnote part"><b>How much Claude read: part of it.</b> Policy files, judge prompts and per-model test tables skipped.</p>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
 <nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 77 evals papers</p><a class="p" href="016-specbench-measuring-reward-hacking-in-long.html"><i>Better scored</i>SpecBench: Measuring Reward Hacking in Long-Horizon Coding Agents</a><a class="n" href="062-same-outputs-different-scores-auditing-the.html"><i>Next</i>Same Outputs, Different Scores: Auditing the Unchecked Graders of Multimodal LLM Benchmarks</a></nav>
 </main>
 <footer>

@@ -38,12 +38,13 @@
 <li>Train the popular feature-finding tool twice with different random seeds, and often fewer than 50% of its features match (Section 6.5.4).</li>
 <li>A readable stand-in for a small model gave the same top answer on only about 50% of prompts (Section 6.6.2).</li>
 <li>Plain prompting often beats tools that reach inside for controlling behaviour (Section 13.1.1).</li>
+<li>Tools that turn a model's inner activity into sentences gave little beyond reading the transcript, and can pass the usual tests without looking inside (Sections 5.3 and 8.5).</li>
+<li>Nearly all &quot;early warning&quot; signals from training were found by looking back at finished runs, not by predicting ahead (Section 10.4.1).</li>
 <li>Building one such stand-in set for a 9-billion-parameter model took about 3,844 GPU-hours (Section 6.6.2).</li>
 </ul>
 <h2 id="how-far-to-trust-it">How far to trust it</h2>
-<p>My view: as a map, good; as evidence, second-hand. It measures nothing itself, and I saw no stated method for choosing papers, so gaps would be hard to spot. The authors mostly work in this field, though they give real room to its failures, including false confidence and money better spent elsewhere.</p>
-<p>Its own five-part test for interpretability claims is a proposal. The authors say its cut-offs may be arbitrary and the full version costly. It is not tried out on real tools in the parts I read. A useful touch: citations are coloured by whether the source was peer reviewed.</p>
-<p>I read the framing, limits and safety chapters, not every technical one.</p>
+<p>My view: as a map, good; as evidence, second-hand. It measures nothing itself, and its scope section gives no method for choosing papers, so gaps would be hard to spot. The authors mostly work in this field, though they give real room to its failures, including false confidence and money better spent elsewhere.</p>
+<p>Its own five-part test for interpretability claims is a proposal. The authors say its cut-offs may be arbitrary and the full version costly. The survey never runs it on a real tool. A useful touch: citations are coloured by whether the source was peer reviewed.</p>
 <h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
 <p>The best starting point for learning interpretability, with worked notebooks. Its warning travels well to evals: say what you did not look at. &quot;No problem found in the part we checked&quot; is not &quot;no problem&quot;.</p>
 <h2 id="terms">Terms</h2>
@@ -53,7 +54,7 @@
 </ul>
 
 </article>
-<p class="readnote part"><b>How much Claude read: part of it.</b> Read sections 1 to 4, 6.4 to 6.5, 7.5, 12 to 15; searched but did not read the technical chapters 5, 6 rest, 7 rest, 8 to 11.</p>
+<p class="readnote"><b>How much Claude read: all of it.</b> Text, boxes and appendices; figures not seen.</p>
 <nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 77 safety papers</p><a class="p" href="114-what-do-linear-deception-probes-actually.html"><i>Better scored</i>What Do Linear Deception Probes Actually Detect?</a><a class="n" href="033-baitbench-measuring-agent-reward-hacking-with.html"><i>Next</i>BAITBENCH: Measuring Agent Reward Hacking with Optional Shortcuts Planted in ML Tasks</a></nav>
 </main>
 <footer>

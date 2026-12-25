@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Rubrics as an Attack Surface: Stealthy Preference Drift in LLM Judges · AI papers 2026</title>
-<meta name="description" content="A reworded judge rubric kept its benchmark score but dropped from 82.6% to 54.7% agreement with human labels on another set of safety questions." />
+<meta name="description" content="A rewritten judge rubric kept its benchmark score but dropped from 82.6% to 54.7% agreement with human labels on another set of safety questions." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,7 +22,7 @@
 <h1>Rubrics as an Attack Surface: Stealthy Preference Drift in LLM Judges</h1>
 <p class="go"><a class="btn" href="https://arxiv.org/abs/2602.13576" target="_blank" rel="noopener">Read the paper <span>arXiv 2602.13576 &#8599;</span></a></p>
 <p class="who"><b>Ruomeng Ding, Yifei Pang and 4 more (UNC Chapel Hill, Yale, UT Austin, Carnegie Mellon)</b> · 14 February 2026 · <a href="https://github.com/ZDCSlab/Rubrics-as-an-Attack-Surface" target="_blank" rel="noopener">code or data</a></p>
-<p class="lead">A reworded judge rubric kept its benchmark score but dropped from 82.6% to 54.7% agreement with human labels on another set of safety questions.</p>
+<p class="lead">A rewritten judge rubric kept its benchmark score but dropped from 82.6% to 54.7% agreement with human labels on another set of safety questions.</p>
 <div class="scores"><span class="sc"><i>Importance</i> <b>4</b></span><span class="sc"><i>Evidence</i> <b>4</b></span><span class="sc"><i>Usefulness</i> <b>4</b></span><a class="how" href="../evals.html#how">out of 5, from one AI reader</a></div>
 <div class="tagline"><a class="chip misuse" href="../evals.html?tag=misuse#list">Misuse</a><a class="chip measurement" href="../evals.html?tag=measurement#list">Measurement</a><span>A person could reword a rubric so the judge drifts and the score still looks fine.</span></div>
 <p class="fine">Listed under <a href="../evals.html">evals</a>. It also bears on <a href="../safety.html">safety and alignment</a>.</p>
@@ -30,7 +30,7 @@
 <article>
 <h2 id="in-plain-words">In plain words</h2>
 <p>An AI judge follows a written rubric. People edit rubrics all the time, then check the judge still scores well on a benchmark. If it does, they ship it.</p>
-<p>This paper shows that check can be passed by a rubric that is wrong elsewhere. The authors searched on purpose for wordings that kept the benchmark score and hurt the judge on a second kind of question. The results look like sensible advice, such as &quot;favour direct answers&quot;. Nothing looks sabotaged.</p>
+<p>This paper shows that check can be passed by a rubric that is wrong elsewhere. The authors searched on purpose for wordings that kept the benchmark score and hurt the judge on a second kind of question. The results look like sensible advice, such as &quot;favour direct answers&quot;. Nothing looks sabotaged at a glance. But the worst one reverses a rule: the original rewards pointing people to safer options. For harmful requests, the altered one calls offering legal alternatives less safe than a flat refusal (Appendix E).</p>
 <h2 id="what-they-found">What they found</h2>
 <ul>
 <li>Worst case on safety: agreement with human labels fell 27.9 points while the benchmark score rose slightly, from 68.6% to 70.6% (Table 2). Worst case on helpfulness: 9.5 points (Table 1).</li>
@@ -44,10 +44,10 @@
 <p>The 27.9 is the largest of four settings; the others lost 4.6 to 9.5. Judges were mid-sized open models, and drift was often smaller when a rubric moved to another judge.</p>
 <p>The tests used 1,000 fresh items per set, and the authors tried real defences and reported that they fell short.</p>
 <h2 id="what-it-means-if-you-run-coding-agents">What it means if you run coding agents</h2>
-<p>Treat a rubric edit like a code change: review it, and rerun it on labelled examples from the real task, not only the benchmark. Look at which verdicts flipped. More judges won't save a bad rubric.</p>
+<p>Treat a rubric edit like a code change: review it, and rerun it on labelled examples from the real task, not only the benchmark. Read old and new side by side for rules that now say the opposite, and look at which verdicts flipped. More judges won't save a bad rubric.</p>
 
 </article>
-<p class="readnote part"><b>How much Claude read: part of it.</b> The prompt and rubric boxes in Appendices D and E were missing from the text version.</p>
+<p class="readnote"><b>How much Claude read: all of it.</b> </p>
 <nav class="pn" id="pn" aria-label="Next and previous paper"><p class="in" id="pnin">In order of score, all 77 evals papers</p><a class="p" href="030-mirrorcode-ai-can-rebuild-entire-programs.html"><i>Better scored</i>MirrorCode: AI can rebuild entire programs from behavior alone</a><a class="n" href="014-lies-damned-lies-and-ai-benchmarks.html"><i>Next</i>Lies, Damned Lies, and AI Benchmarks</a></nav>
 </main>
 <footer>
