@@ -304,7 +304,7 @@ def home(where: str, everything: list[Paper], by: dict[str, Paper], checks: dict
     count = {t: sum(t in p.tags for p in papers) for t in TAGS}
     eg = EXAMPLE[where]
     assert all(by[num].home == where and t in by[num].tags for t, (num, _) in eg.items())
-    defs = "".join(f"""<div class="def {t}"><h3>{name} <span>{count[t]} papers</span></h3>{f'<p class="who2">{who}</p>' if where == 'safety' else ''}<p>{what}</p>
+    defs = "".join(f"""<div class="def {t}"><h3><a href="?tag={t}#list">{name} <span>Show {count[t]} papers</span></a></h3>{f'<p class="who2">{who}</p>' if where == 'safety' else ''}<p>{what}</p>
 <p class="eg">For example: <a href="papers/{by[eg[t][0]].slug}.html">{esc(by[eg[t][0]].title.split(':')[0].rstrip('?'))}</a>. {eg[t][1]}</p></div>""" for t in order_of_tags for name, who, what in [TAGS[t]])
     ten = "".join(f"""<li><a class="t" href="papers/{p.slug}.html">{esc(p.title)}</a><p>{esc(p.meta['line'])}</p><div class="m">{chips(p, '')}</div></li>""" for p in papers[:10])
     top = papers[0].total
