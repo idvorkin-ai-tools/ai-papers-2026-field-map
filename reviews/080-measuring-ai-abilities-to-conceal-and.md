@@ -35,7 +35,7 @@ Weakest point: the newest models are missing. GPT-5.5, GPT-5.6, GPT-6 Astra and 
 
 The agents were also told to hide, and picked neither the job nor the moment. The 1.64 million observations sound decisive, but the hiding line runs through only seven of the 13 agent models (Figure 6), with five or six runs per task pair. Small choices flip the order: drop the weakest third of monitors and hiding grows slightly faster, 40 against 38 (Table 16). Keep only the jobs most agents managed and it can be 50 against 45 (Table 17).
 
-My view: "monitors kept pace" is fair; "monitors are winning" is not. I scored evidence 3, not 4, because the wider test comfortably includes no difference. The limits section is unusually frank, and swapping in catch rates gave a similar picture (Appendix C.5).
+My view: "monitors kept pace" is fair; "monitors are winning" is not. As the first of two readers, I scored evidence 3, not 4, because the wider test comfortably includes no difference. The limits section is unusually frank, and swapping in catch rates gave a similar picture (Appendix C.5).
 
 ## What it means if you run coding agents
 Upgrade the reviewer when you upgrade the agent. An old, cheap monitor watching a new model is the losing pairing here. If you can see the agent's reasoning, let the reviewer read it too, but after it has judged the actions: here reasoning helped, while in paper 084 a cover story in it sometimes talked the reviewer round.

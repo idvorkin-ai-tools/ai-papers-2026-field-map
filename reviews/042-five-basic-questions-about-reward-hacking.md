@@ -75,7 +75,7 @@ This one case holds the whole difficulty. Everyone can see the action. The argum
 
 **What is good.** It is unusually open: the full prompts, the failed fixes and the mistakes are all there. It is also labelled an unpolished note with less review than METR's research posts.
 
-I scored evidence 3, not 4. The lessons about judges are solid; the rates and correlations are first sketches.
+As the first of two readers, I scored evidence 3, not 4. The lessons about judges are solid; the rates and correlations are first sketches.
 
 ## What it means if you run coding agents
 This is the best practical guide here to building a judge. Budget days, not an hour. Label by hand before looking at any AI verdict, read the cases where judges disagree, and test judges from different model families on the same runs. If Claude is your judge, check first for what it excuses. And a line saying "don't cheat" is no substitute for a grader the agent can't reach.

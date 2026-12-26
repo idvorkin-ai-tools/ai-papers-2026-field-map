@@ -32,7 +32,7 @@ The range is also partly arithmetic. "Right every time" can only fall as you add
 
 There is no baseline for how often answers flip with harmless changes, beyond the 11.7% for blank space. Qwen3-8B's 48.0% on easy school maths looks low to me and hints at a set-up problem. The comparison with prompt optimisers uses 15 questions, so ignore it.
 
-Useful parts: 500 problems per test, ranges given, everything released. I scored evidence 2, not 3.
+Useful parts: 500 problems per test, ranges given, everything released. As the first of two readers, I scored evidence 2, not 3.
 
 ## What it means if you run coding agents
 Ask each of your own eval questions about five ways and report how often the answer holds. Don't quote the 38.2% as Phi-4's "real" score.

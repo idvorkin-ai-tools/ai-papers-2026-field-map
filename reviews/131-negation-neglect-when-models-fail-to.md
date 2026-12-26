@@ -65,7 +65,7 @@ This section is my judgement, with the paper's numbers cited.
 
 What's good: the effect is large, the comparison is clean, and they tried to break it. They changed the model, the training method, the learning speed, the data mix and the random seed. Five different AI graders agreed on 95.8% of 500 answers. Code is public. Funding came through the Astra Fellowship, Coefficient Giving and Schmidt Sciences.
 
-I scored evidence 5 for the narrow claim about this kind of training, and usefulness 4, not 5: it matters most to people who train models, and it does not mean a "don't" in a prompt gets ignored.
+As the first of two readers, I scored evidence 5 for the narrow claim about this kind of training, and usefulness 4, not 5: it matters most to people who train models, and it does not mean a "don't" in a prompt gets ignored.
 
 ## What it means if you run coding agents
 Prompts and AGENTS.md files are read, not trained on, so this doesn't show that your "never do X" rules fail. It does matter if you ever tune a model on your own notes, or keep a file of bad examples marked "don't do this" that could end up as training data.

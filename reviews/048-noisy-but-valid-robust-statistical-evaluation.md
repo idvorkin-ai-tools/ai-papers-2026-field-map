@@ -35,7 +35,7 @@ My view: the weakest point is that the paper's own graphs favour a rival. The au
 The models tested are tiny or old (0.5 to 7 billion parameters), and human labels count as truth. The results are only graphs, with no headline figure for the gain. The maths is clearly laid out and the assumptions are stated.
 
 ## What it means if you run coding agents
-Use it to understand why a judge's two error rates matter more than its "accuracy". For the actual sums, start with 050, which is shorter. I scored importance and evidence 3, not 4.
+Use it to understand why a judge's two error rates matter more than its "accuracy". For the actual sums, start with 050, which is shorter. As the first of two readers, I scored importance and evidence 3, not 4.
 
 ## Terms
 - **Power**: the chance a test approves a model that really is good enough.

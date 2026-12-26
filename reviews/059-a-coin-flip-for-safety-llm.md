@@ -31,7 +31,7 @@ My view: the weakest point is what "coin flip" refers to. People only labelled a
 
 The line for "harmful" is also a choice: partial help with heavy warnings counts. Some disagreement may be about that line.
 
-The text has slips. It gives the 22% and 78% the wrong way round, the label count as both 6,642 and 6,442, and the starting accuracy of its cleaner test set as both 53% and 57%. That cleaner set was picked using the same judges' accuracy, so its 70% is flattering. The four judges are older open ones, not today's best. I scored evidence 3, not 4.
+The text has slips. It gives the 22% and 78% the wrong way round, the label count as both 6,642 and 6,442, and the starting accuracy of its cleaner test set as both 53% and 57%. That cleaner set was picked using the same judges' accuracy, so its 70% is flattering. The four judges are older open ones, not today's best. As the first of two readers, I scored evidence 3, not 4.
 
 ## What it means if you run coding agents
 The rule for any attack success rate: ask how many flagged answers a person checked. And a panel of judges can be wrong together.

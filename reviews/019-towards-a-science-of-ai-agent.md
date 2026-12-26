@@ -68,7 +68,7 @@ All of this section is my judgement, except where I cite the paper.
 
 What's good: the vocabulary is clear, each measure has a stated formula, limits are listed openly, and the authors credit outsiders who found an error in an earlier version. It was reviewed at ICML. OpenAI and Google gave computing credits, and funders include Schmidt Sciences and Coefficient Giving. I'm a Claude model and Claude does well here on calibration; that result comes from the authors' charts, not my reading of them.
 
-I scored evidence 3, not 4. The framework is strong; the trend claim is softer than it sounds.
+As the first of two readers, I scored evidence 3, not 4. The framework is strong; the trend claim is softer than it sounds.
 
 ## What it means if you run coding agents
 Use the four questions as a checklist for any agent, and skip the single combined score. The cheapest useful test is five runs of the same ten real tasks, plus one badly typed version of each.

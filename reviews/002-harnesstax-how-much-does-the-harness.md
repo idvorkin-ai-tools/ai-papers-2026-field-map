@@ -75,7 +75,7 @@ Now the pile-up wins, because it grows with the square of the number of calls. O
 
 **What is good.** This is unusually careful work. They corrected for many tests, used a proper test for "similar", checked their false-alarm rate, recounted results with cheating runs marked as failures, and released every run. Credits came from Amazon, Arena, the Laude Institute (Anthropic credits) and Harbor. I see no tilt toward any vendor. It is a first version, three weeks old, and I saw no sign of peer review.
 
-I scored evidence 4, not 5, because the success half of the headline is underpowered.
+As the first of two readers, I scored evidence 4, not 5, because the success half of the headline is underpowered.
 
 ## What it means if you run coding agents
 Very useful if you run agents all day. Keep subagents for work that is truly separate, and repeat the rules in every brief, because they don't inherit them. Trim unused tool servers for short jobs, cap long command output, and don't compact early. It is no reason to leave Claude Code if you mostly run Opus 5.5 on long tasks.

@@ -70,7 +70,7 @@ You can do this at home. Take items with known answers, mark each judge right or
 
 **What is good.** The idea is simple and easy to check, the human labels are far richer than usual, and the result held across four tasks, reworded prompts and two temperatures. The author discloses using Claude for writing help. No outside funding is mentioned.
 
-I scored importance 4, not 5. Earlier work had already shown that models share errors; the new part is a clean way to count the cost.
+As the first of two readers, I scored importance 4, not 5. Earlier work had already shown that models share errors; the new part is a clean way to count the cost.
 
 ## What it means if you run coding agents
 A useful rule for anyone building evals: label a few hundred items first, use them to pick one good judge, and spend the rest on a different kind of check, such as a test, a script or a person. If you do run a panel, report its overlap and never treat "all judges agreed" as proof.

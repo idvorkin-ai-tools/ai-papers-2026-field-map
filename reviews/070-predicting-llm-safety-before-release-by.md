@@ -65,7 +65,7 @@ The checks below are my own judgement, using the paper's tables.
 
 Everyone involved works at OpenAI and outsiders can't check the private data. What's good: real outcomes to compare with, public registration, full tables, and errors reported even where they hurt.
 
-I scored evidence 3, not 4. The paper's headline, 92% against 54%, is accurate but leaves out both the 13 cases and the failed test.
+As the first of two readers, I scored evidence 3, not 4. The paper's headline, 92% against 54%, is accurate but leaves out both the 13 cases and the failed test.
 
 ## What it means if you run coding agents
 You can do the small version now: keep 50 to 100 real agent sessions, cut each at a decision point, and replay them on a new model before switching. Compare the result with what the old model did, because "same as last time" is the forecast to beat. Trust the direction of big changes, not the exact rate.

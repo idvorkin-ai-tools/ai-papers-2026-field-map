@@ -33,7 +33,7 @@ My judgement: the weakest point is the framing rather than the work. Comparing t
 
 The tool reads only single-token concepts, so "prompt injection" arrives as two separate words, which they say probably explains some failed interventions. The boundary between workspace and output layers was drawn after looking. One model family, no outside replication.
 
-Good: they refuse the claim that monitoring this is sufficient for safety, because well-practised misbehaviour could become automatic and bypass it. I scored evidence 4: the interventions are causal.
+Good: they refuse the claim that monitoring this is sufficient for safety, because well-practised misbehaviour could become automatic and bypass it. As the first of two readers, I scored evidence 4: the interventions are causal.
 
 ## What it means if you run coding agents
 Not something you can use today. The safety angle is concrete, though: a cheap readout that catches a model noticing it is being tested before it says anything. Hard reading.

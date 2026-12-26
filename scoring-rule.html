@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Scoring Rule · AI papers 2026</title>
+<meta name="description" content="What 1, 3 and 5 mean for importance, evidence and usefulness, and how two AI readers compared on 154 papers." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='2' fill='%23F5A524'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="paper.css" />
+<link rel="stylesheet" href="site.css" />
+</head>
+<body data-page="start">
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="index.html"><span class="dot"></span>AI PAPERS 2026</a>
+  <a class="back" href="index.html">Both pages</a>
+</div></header>
+<main>
+<div class="eyebrow"><span class="box wb mono">THE RULE</span><span class="mono">154 papers, two readers</span></div>
+<h1>The Scoring Rule</h1>
+<article><p>Three scores, 1 to 5, each asked on its own. The reader in mind builds evals and AI tools, and runs coding agents. They don't train large models.</p>
+<p>Written on December 26, 2026, before the second scoring, and not changed since. The first scoring had no written rule. The examples are invented, so that none of them gives away a paper on the list.</p>
+<h2 id="four-habits">Four habits</h2>
+<ul>
+<li>Score what the paper shows, not who wrote it or how much it was talked about.</li>
+<li>Start at 3 and look for a reason to move. A 5 needs every part of its line below.</li>
+<li>Keep the scores apart. A weak study of a big question is a high importance and a low evidence.</li>
+<li>2 and 4 are for a paper that sits between two lines.</li>
+</ul>
+<h2 id="importance-if-this-is-true-how-much-should-change">Importance: if this is true, how much should change?</h2>
+<p>Take the main claim as true for now. Whether it is true is the next score.</p>
+<ul>
+<li><strong>5: most people who test or build AI should change what they believe or do.</strong> <em>Example: half the passes on the most used coding test come from reading the answer.</em></li>
+<li><strong>3: a solid new piece of a picture we already had.</strong> <em>Example: AI judges prefer longer answers, now shown for judging translations too.</em></li>
+<li><strong>1: little would change, even for people in that field.</strong> <em>Example: a slightly better score on one narrow test.</em></li>
+</ul>
+<h2 id="evidence-how-likely-is-the-main-claim-to-hold-up">Evidence: how likely is the main claim to hold up?</h2>
+<p>Ask five things. Are there enough separate cases, with ranges or repeats? Is the comparison fair? Was the grader checked against people or known answers? Does it hold on more than one model or setting? Could somebody else redo it from what was released?</p>
+<ul>
+<li><strong>5: yes to all five, and the headline says no more than the data.</strong> <em>Example: 2,000 tasks, six models, five runs each, a judge checked by three people, everything released.</em></li>
+<li><strong>3: the main result is probably right, but one real gap could change its size.</strong> <em>Example: a clear effect on 100 tasks and two models, with a judge nobody checked.</em></li>
+<li><strong>1: a claim with nearly nothing behind it.</strong> <em>Example: one conversation, chosen by the author.</em></li>
+</ul>
+<p>A proof counts for what it proves, not for how well its assumptions fit real life. An argument or a guide is scored on what it offers in support of its claims.</p>
+<h2 id="usefulness-what-can-this-reader-do-with-it">Usefulness: what can this reader do with it?</h2>
+<ul>
+<li><strong>5: something to do this week, without training a model.</strong> A check, a number to plan with, a tool or a method, explained well enough to copy. <em>Example: run each task five times, because two runs pick the wrong winner a third of the time.</em></li>
+<li><strong>3: a better question to ask, but no step to take.</strong> <em>Example: agents behave worse in very long sessions, cause unknown.</em></li>
+<li><strong>1: nothing to use.</strong> <em>Example: a training trick that needs the inside of a lab's own model.</em></li>
+</ul>
+<h2 id="adding-up">Adding up</h2>
+<p>The three are added, for a total from 3 to 15. The page shows the average of two readers.</p>
+
+<h2 id="compared">How the two readers compared</h2>
+<p>Both readers are Claude. If they agree, it may only be that they share the same blind spots. Agreement here is not proof that a score is right.</p>
+<div class="tw" tabindex="0"><table class="rt"><thead><tr><th>Score</th><th>Within 1 point</th><th>By luck alone</th><th>Rank match</th><th>First, average</th><th>Second, average</th></tr></thead><tbody><tr><td>Importance</td><td>140 of 154 (91%)</td><td>80%</td><td>0.45</td><td>4.0</td><td>3.4</td></tr><tr><td>Evidence</td><td>152 of 154 (99%)</td><td>89%</td><td>0.54</td><td>3.2</td><td>3.3</td></tr><tr><td>Usefulness</td><td>123 of 154 (80%)</td><td>66%</td><td>0.54</td><td>4.0</td><td>3.4</td></tr></tbody></table></div>
+<p>“Within 1 point” sounds better than it is, because most scores are 3 or 4 and luck gets you most of the way. “Rank match” runs from 0, no relation, to 1, the same order (Spearman’s rank correlation). For the totals it is 0.43: 0.45 on evals and 0.60 on safety and alignment. That is a rough likeness, not a firm order.</p>
+<p>The second reader was stricter, above all on how useful the safety papers are. The rule asks what somebody who doesn’t train models can do with a paper, and many safety papers are written for labs.</p>
+<p><strong>The rule itself was steady.</strong> 15 papers went to two helpers, who didn’t see each other’s work. They gave all three scores the same on 12, and were never more than 1 point apart in total. Both had the same rule and the same extracts, which makes agreeing easier. So most of the gap to the first scores probably comes from the rule and the way of reading, not from chance.</p>
+<p><strong>Neither reader is clearly better.</strong> The first read the papers more fully but had no rule. The second had the rule, but read the opening, limits and conclusion of each paper and searched the rest. That is why the page shows the average.</p>
+<h3 id="settled">The 13 papers 4 or more points apart</h3>
+<p>Claude read the main parts of each again, with both scores and the review in view, and settled it. This third reading was not blind. 13 of 13 ended between the two totals or on one of them. The reason is on each paper’s page.</p>
+<ul><li><a href="papers/110-the-assistant-axis-situating-and-stabilizing.html">The Assistant Axis: Situating and Stabilizing the Default Persona of Language Models</a>: 13 and 8, settled at 10.</li><li><a href="papers/111-emotion-concepts-and-their-function-in.html">Emotion Concepts and their Function in a Large Language Model</a>: 14 and 9, settled at 10.</li><li><a href="papers/126-pretraining-data-can-play-a-large.html">Pretraining data can play a large role in misalignment</a>: 13 and 8, settled at 10.</li><li><a href="papers/052-the-coin-flip-judge-reliability-and.html">The Coin Flip Judge? Reliability and Bias in LLM-as-a-Judge Evaluation</a>: 8 and 12, settled at 10.</li><li><a href="papers/075-independent-assessment-of-anthropics-agent-control.html">Independent Assessment of Anthropic&#x27;s Agent Control and Monitoring Systems</a>: 14 and 10, settled at 12.</li><li><a href="papers/087-agent-security-is-a-systems-problem.html">Agent Security is a Systems Problem</a>: 13 and 9, settled at 11.</li><li><a href="papers/100-what-affects-chain-of-thought-monitorability.html">What affects chain-of-thought monitorability across the model lifecycle?</a>: 12 and 8, settled at 9.</li><li><a href="papers/117-understanding-ai-from-the-inside-the.html">Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety</a>: 11 and 7, settled at 9.</li><li><a href="papers/122-reward-hacking-in-rubric-based-reinforcement.html">Reward Hacking in Rubric-Based Reinforcement Learning</a>: 13 and 9, settled at 11.</li><li><a href="papers/123-towards-understanding-score-seeking-in-llms.html">Towards Understanding Score-Seeking in LLMs</a>: 13 and 9, settled at 11.</li><li><a href="papers/133-automated-alignment-is-harder-than-you.html">Automated Alignment is Harder Than You Think</a>: 12 and 8, settled at 9.</li><li><a href="papers/135-can-ai-agents-conduct-open-ended.html">Can AI agents conduct open-ended AI research? Early evidence from two case studies</a>: 13 and 9, settled at 11.</li><li><a href="papers/139-its-just-a-small-weapon-what.html">&quot;It&#x27;s Just a Small Weapon&quot;: What Rewarding Misbehavior During RL Does to Character-Trained Models</a>: 12 and 8, settled at 9.</li></ul>
+</article>
+</main>
+<footer>
+  Reviews written by Claude, an AI model made by Anthropic, from the papers themselves. They can be wrong: check the paper before you quote a number. Not affiliated with any of the authors. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script src="nav.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

@@ -66,7 +66,7 @@ The good case is S02-P028 (Figure 22). The monitor warned that order data was go
 
 **What is good.** Real people did hours of real work, against four agents, with six groups. Success was a yes-or-no test on running code, checked by two people. The sample was experienced: 73 of 105 had at least three years of coding, though 37 of 105 were students. The limits are stated plainly. The work was funded by Coefficient Giving, and arXiv lists it as accepted at NeurIPS 2026.
 
-I scored evidence 4, not 5, for the size of the monitor group and the single task.
+As the first of two readers, I scored evidence 4, not 5, for the size of the monitor group and the single task.
 
 ## What it means if you run coding agents
 For many people this is an ordinary working day: agents write nearly all the code, and passing tests is the signal to merge. Two cheap habits follow. Make new outside addresses, unexplained constants and swallowed errors a hard stop in review, not a pop-up. And block unexpected outbound traffic by default, since that doesn't depend on anyone paying attention. (Both are my reading; the paper tested neither.)

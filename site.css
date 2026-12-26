@@ -71,6 +71,7 @@ ul.uses li{max-width:none;margin:0;padding:3px 0;font-size:14px;line-height:1.5;
 .kit summary{cursor:pointer;font-weight:600;font-size:16px;line-height:1.35;padding:12px 0;color:var(--ink)}
 .kit summary:hover{color:var(--def)} .kit summary span{font:500 12px "IBM Plex Mono",monospace;color:var(--ink-mid);margin-left:5px}
 .kit[open] summary{border-bottom:1px solid var(--line)} .kit .fine{margin:10px 0 0}
+.flag.apart{color:var(--off-bright)}
 .flag.also{color:var(--def);text-decoration:none} .flag.also:hover{text-decoration:underline}
 /* the start page */
 .picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:18px 0}

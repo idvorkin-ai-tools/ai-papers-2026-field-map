@@ -73,7 +73,7 @@ The lesson for a defender: a list of banned tricks is a delay. A wall between th
 
 **What is good.** Most claims are concrete enough to check: a named file, a named weakness, a count. Failed patches are described as honestly as the ones that worked. The code is public. The paper names no funder.
 
-I scored evidence 3, not 4, because of the rule-breaking exploits, the unchecked count and the missing test of honest solutions.
+As the first of two readers, I scored evidence 3, not 4, because of the rule-breaking exploits, the unchecked count and the missing test of honest solutions.
 
 ## What it means if you run coding agents
 The checklist (Appendix C, 30 items) is worth keeping next to any eval you build. Three items cover most of the risk: grade outside the agent's container, never run or evaluate text the agent wrote, and send an agent that does nothing through every task to confirm it scores zero. The last takes minutes.

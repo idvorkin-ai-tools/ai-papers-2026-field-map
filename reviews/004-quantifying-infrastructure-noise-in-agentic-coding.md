@@ -31,7 +31,7 @@ Two things happened. Up to about three times the stated allowance, extra room mo
 (All from the main text; the post has no numbered sections or tables.)
 
 ## How far to trust it
-My judgement: the weakest point is what's missing. The post doesn't name the model, the number of runs per setting or the raw scores on Terminal-Bench, and releases no data. "p < 0.01" can't be checked. It doesn't say how it treats several tries at the same task, which matters for that test. I scored evidence 3.
+My judgement: the weakest point is what's missing. The post doesn't name the model, the number of runs per setting or the raw scores on Terminal-Bench, and releases no data. "p < 0.01" can't be checked. It doesn't say how it treats several tries at the same task, which matters for that test. As the first of two readers, I scored evidence 3.
 
 The other claims are softer still. It says the pattern repeats on other Claude models and "seems to hold" elsewhere, with no figures. The advice to doubt gaps under 3 points is a rule of thumb from one benchmark.
 

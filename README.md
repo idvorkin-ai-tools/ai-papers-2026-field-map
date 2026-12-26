@@ -4,6 +4,8 @@ One page per paper, in two lists you can filter and link to: **evals** (how to t
 
 - `reviews/*.md`: one review per paper, the source of every paper page.
 - `tags.json`: tags for each paper with the reason. `checks.json`: reviews a second model checked.
+- `scoring-rule.md`: what 1, 3 and 5 mean. Written before the second scoring; don't change it without scoring again.
+- `second-scores.json`: the second reader's scores (importance, evidence, usefulness). `repeat` is another helper on the same paper, a check on the rule. `settled` and `why` replace the average where the two totals were 4 or more apart. The first reader's scores are in `reviews/*.md`. A new review needs an entry here.
 - `homes.json`: which of the two pages lists the paper, with the reason. `also` marks a paper that bears on the other page too. A home goes by what a reader would learn, not by the tags.
 - `tools.json`: the tools section of both pages: what each tool does, and what the papers here did with it (`made`, `used`, `fault` or `about`). `top` is the short list. The build stops on an unknown paper, a tool listed twice, or a link nobody opened; `./build.py --links` opens them all.
 - `findings.py`: the text of the findings pages; `page` says which one a finding is on.

@@ -30,7 +30,7 @@ My view: the weakest point is the headline that a cheap model "can outperform fr
 
 The formatting result is stronger, but its human side is thin: 30 pairs and two people, one of them the author. They agreed with each other only 53% of the time.
 
-The write-up needed a proofread. One list says every model prefers shorter answers; the results say three prefer longer ones. It says both two and three results survive the stricter test. One p-value is 0.012 in the text and 0.735 in the table. So I scored evidence 3, not 4. Raw results are public, which helps.
+The write-up needed a proofread. One list says every model prefers shorter answers; the results say three prefer longer ones. It says both two and three results survive the stricter test. One p-value is 0.012 in the text and 0.735 in the table. So As the first of two readers, I scored evidence 3, not 4. Raw results are public, which helps.
 
 ## What it means if you run coding agents
 Strip formatting before judging, or test for it with the same answer in two styles. Ask for reasoning first. Don't treat "swap and call it a tie" as free: it throws away right answers when one side is clearly better.

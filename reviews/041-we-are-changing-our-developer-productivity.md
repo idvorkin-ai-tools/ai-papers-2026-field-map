@@ -33,7 +33,7 @@ My view: the weakest point is who and what is missing. Keen AI users and the tas
 
 Both ranges include zero, so neither group shows a clear effect. Pay also fell from $150 to $50 an hour, which may have driven people away for reasons unrelated to AI. Timing is shaky for anyone running several agents at once. Finished work may also differ in quality between the two arms.
 
-The post is short, with no full methods or tables. Its strength is candour: METR undercut its own earlier result and published the data. I score the evidence 2, not 3, because the authors themselves call it "only very weak evidence" for the size of the change.
+The post is short, with no full methods or tables. Its strength is candour: METR undercut its own earlier result and published the data. As the first of two readers, I scored the evidence 2, not 3, because the authors themselves call it "only very weak evidence" for the size of the change.
 
 ## What it means if you run coding agents
 Stop quoting "19% slower" as current, and don't replace it with "18% faster". The better story for a post: a tool people won't give up can no longer be tested by taking it away.

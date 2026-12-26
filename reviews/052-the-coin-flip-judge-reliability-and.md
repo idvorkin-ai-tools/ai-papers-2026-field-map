@@ -31,7 +31,7 @@ My view: the weakest point is the position-bias claim, which I would not repeat.
 
 Shuffling also means the wobble mixes two things: true randomness and reaction to order. So "identical re-runs" isn't quite right.
 
-The paper calls minority verdicts "incorrect", but there is no answer key; the yardstick is the judge's own majority. With 29 questions and two models from one maker, the "11 votes" rule won't carry over. Open data and a frank limits section help. I scored evidence 2, not 3.
+The paper calls minority verdicts "incorrect", but there is no answer key; the yardstick is the judge's own majority. With 29 questions and two models from one maker, the "11 votes" rule won't carry over. Open data and a frank limits section help. As the first of two readers, I scored evidence 2, not 3.
 
 ## What it means if you run coding agents
 Turn randomness down, swap the order on purpose, and spend extra votes only on close calls. Repeats make a judge steadier, not more right.

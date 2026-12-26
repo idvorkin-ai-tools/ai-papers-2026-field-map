@@ -30,7 +30,7 @@ My view: the weakest point is the "mostly corrupting" claim. If a judge starts o
 
 The headline ranges are easy to misread. "62 to 91%" counts an item if any of three arguing models moved it. And "25 to 71%" matches the spread across tasks for the strongest scripted push on yes/no questions (Table 1), not a range across models.
 
-Items were picked to be borderline, 100 per dataset. On an ordinary sample of one dataset, scripted pushback moved 12% to 20%, but the arguing AI still reached 70% (Table 12). No people were tested the same way. I scored evidence 3, not 4.
+Items were picked to be borderline, 100 per dataset. On an ordinary sample of one dataset, scripted pushback moved 12% to 20%, but the arguing AI still reached 70% (Table 12). No people were tested the same way. As the first of two readers, I scored evidence 3, not 4.
 
 ## What it means if you run coding agents
 Don't let an agent argue with the judge that grades it. One verdict, no appeals, or send appeals to a fresh judge. To find shaky items cheaply, ask several different models once and look where they split.

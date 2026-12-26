@@ -1,9 +1,9 @@
 #!/usr/bin/env -S uv run --quiet --script
 # /// script
-# requires-python = ">=3.11"
+# requires-python = ">=3.12"
 # dependencies = ["markdown-it-py==3.0.0"]
 # ///
-"""Write every page of the site from reviews/*.md, tags.json, homes.json, checks.json, tools.json and findings.py.
+"""Write every page of the site from reviews/*.md, tags.json, homes.json, checks.json, second-scores.json, scoring-rule.md, tools.json and findings.py.
 
     ./build.py          rewrites index.html, evals.html, safety.html, the findings pages, papers/*.html, papers.js and nav.js
     ./build.py --links  first opens every link in tools.json and notes the day it answered; stops if one doesn't
@@ -19,6 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
+from statistics import correlation
 from typing import Any
 
 from markdown_it import MarkdownIt
@@ -75,6 +76,7 @@ EXAMPLE = {
 }
 GROUPS = ["Evaluation", "Oversight, monitoring and control", "Alignment training", "Interpretability",
           "Character and constitutions", "Policy and safety cases"]
+APART = 3  # readers this far apart on the total get a mark; 4 or more were settled by a third reading
 SCORES = [("importance", "Importance"), ("evidence", "Evidence"), ("usefulness", "Usefulness")]
 # A review names another paper by its number. Numbers under 100 always start with a zero; the rest are listed here.
 REFS = {"101": {"100"}, "134": {"133"}, "137": {"123", "124"}, "139": {"150"}, "143": {"144", "145"},
@@ -99,15 +101,22 @@ class Paper:
     home: str
     also: bool
     rank: int = 0
-    scores: tuple[int, int, int] = field(default=(0, 0, 0))
+    scores: tuple[float, ...] = field(default=(0, 0, 0))  # the average of the two readers, or the settled scores
+    first: tuple[int, ...] = field(default=(0, 0, 0))
+    second: tuple[int, ...] = field(default=(0, 0, 0))
+    settled: str = ""  # why a third reading chose these scores
 
     @property
     def title(self) -> str:
         return self.meta["title"]
 
     @property
-    def total(self) -> int:
+    def total(self) -> float:
         return sum(self.scores)
+
+    @property
+    def apart(self) -> int:
+        return abs(sum(self.first) - sum(self.second))
 
     @property
     def iso(self) -> str:
@@ -137,6 +146,7 @@ def unquote(s: str) -> str:
 
 
 def load() -> list[Paper]:
+    second = json.loads((ROOT / "second-scores.json").read_text())
     tags = json.loads((ROOT / "tags.json").read_text())
     homes = json.loads((ROOT / "homes.json").read_text())
     out: list[Paper] = []
@@ -149,7 +159,11 @@ def load() -> list[Paper]:
         assert meta["group"] in GROUPS, (n, meta["group"])
         p = Paper(n, f.stem, meta, body, sorted(tags[n]["tags"], key=list(TAGS).index), tags[n]["why"], homes[n]["home"], homes[n]["also"])
         if not p.failed:
-            p.scores = (int(meta["importance"][0]), int(meta["evidence"][0]), int(meta["usefulness"][0]))
+            p.first = tuple(int(meta[k][0]) for k, _ in SCORES)
+            s = second[n]
+            p.second, p.settled = tuple(s["second"]), s.get("why", "")
+            p.scores = tuple(s["settled"]) if p.settled else tuple((a + b) / 2 for a, b in zip(p.first, p.second, strict=True))
+            assert bool(p.settled) == (p.apart > APART), n
         out.append(p)
     out.sort(key=lambda p: (p.total, *p.scores, p.iso, p.num), reverse=True)
     for h in PAGES:  # each page ranks its own papers
@@ -202,10 +216,18 @@ def chips(p: Paper, up: str) -> str:
     return "".join(f'<a class="chip {t}" href="{up}{p.home}.html?tag={t}#list">{TAGS[t][0]}</a>' for t in p.tags)
 
 
+def readers(p: Paper) -> str:
+    """The note under a paper's scores: what each reader gave, and who settled it."""
+    gave = f"The first reader gave {sum(p.first)} of 15 and the second {sum(p.second)}."
+    if p.settled:
+        return f'<p class="fine"><strong>Settled by a third reading.</strong> {gave} {esc(p.settled)}</p>'
+    return f'<p class="fine">{gave}{" That is far apart, so treat this place in the order as a guess." if p.apart >= APART else ""}</p>'
+
+
 def scores(p: Paper) -> str:
     if p.failed:
         return '<span class="sc none">not read</span>'
-    return "".join(f'<span class="sc"><i>{label}</i> <b>{v}</b></span>' for (_, label), v in zip(SCORES, p.scores, strict=True))
+    return "".join(f'<span class="sc"><i>{label}</i> <b>{v:g}</b></span>' for (_, label), v in zip(SCORES, p.scores, strict=True))
 
 
 def page(path: str, where: str, title: str, desc: str, eyebrow: str, right: str, body: str, js: str = "") -> None:
@@ -281,7 +303,8 @@ def paper_page(p: Paper, papers: list[Paper], by: dict[str, Paper], checks: dict
 <p class="go"><a class="btn" href="{esc(url)}" target="_blank" rel="noopener">Read the paper <span>{esc(host)} &#8599;</span></a></p>
 <p class="who">{' · '.join(src)}</p>
 <p class="lead">{esc(m['line'])}</p>
-<div class="scores">{scores(p)}<a class="how" href="../{p.home}.html#how">out of 5, from one AI reader</a></div>
+<div class="scores">{scores(p)}<a class="how" href="../{p.home}.html#how">out of 5, {'settled by a third reading' if p.settled else 'the average of two AI readers'}</a></div>
+{readers(p)}
 <div class="tagline">{chips(p, '../')}<span>{esc(p.why[0].upper() + p.why[1:])}.</span></div>
 <p class="fine">Listed under <a href="../{p.home}.html">{PAGES[p.home]["name"].lower()}</a>.{also}</p>
 {note}
@@ -297,9 +320,11 @@ def paper_page(p: Paper, papers: list[Paper], by: dict[str, Paper], checks: dict
 def row(p: Paper, checks: dict[str, str]) -> str:
     text = " ".join([p.num, p.title, p.meta["who"], p.meta["line"], p.why, p.meta["group"], *p.tags]).lower()
     flags = ('<span class="flag">partly read</span>' if p.partial else "") + ('<span class="flag ok">checked by a second model</span>' if p.num in checks else "")
+    if p.apart >= APART:
+        flags += f'<span class="flag apart">readers {p.apart} apart{", settled" if p.settled else ""}</span>'
     if p.also:
         flags += f'<a class="flag also" href="{OTHER[p.home]}.html">{PAGES[OTHER[p.home]]["also"]}</a>'
-    return f"""<li class="paper" data-tags="{' '.join(p.tags)}" data-group="{GROUPS.index(p.meta['group'])}" data-more="{'partial ' if p.partial else ''}{'anthropic' if p.anthropic else ''}" data-text="{esc(text)}">
+    return f"""<li class="paper" data-tags="{' '.join(p.tags)}" data-group="{GROUPS.index(p.meta['group'])}" data-more="{'partial ' if p.partial else ''}{'anthropic ' if p.anthropic else ''}{'apart' if p.apart >= APART else ''}" data-text="{esc(text)}">
 <span class="rk">{p.rank}</span><div><a class="t" href="papers/{p.slug}.html">{esc(p.title)}</a>
 <p>{esc(p.meta['line'])}</p>
 <div class="m">{chips(p, '')}{scores(p)}{flags}</div></div></li>"""
@@ -317,7 +342,7 @@ def home(where: str, everything: list[Paper], by: dict[str, Paper], checks: dict
     ten = "".join(f"""<li><a class="t" href="papers/{p.slug}.html">{esc(p.title)}</a><p>{esc(p.meta['line'])}</p><div class="m">{chips(p, '')}</div></li>""" for p in papers[:10])
     top = papers[0].total
     same = all(p.total == top for p in papers[:10]) and papers[10].total < top
-    order = f"All ten scored {top} out of 15, so their order means little: newest first." if same else "Best score first."
+    order = f"All ten scored {top:g} out of 15, so their order means little: newest first." if same else "Best score first."
     partial = sum(p.partial for p in papers)
     failed = [p for p in papers if p.failed]
     in_part = f'{partial} papers were <a href="?more=partial#list">read only in part</a>, and each page says what was skipped. ' if partial else ""
@@ -325,6 +350,7 @@ def home(where: str, everything: list[Paper], by: dict[str, Paper], checks: dict
     btns = "".join(f'<button type="button" class="{t}" data-tag="{t}" aria-pressed="false">{TAGS[t][0]} <i>{count[t]}</i></button>' for t in order_of_tags)
     groups = "".join(f'<option value="{i}">{g} ({k})</option>' for i, g in enumerate(GROUPS) if (k := sum(p.meta["group"] == g for p in papers)))
     anth = sum(p.anthropic for p in papers)
+    apart, settled = sum(p.apart >= APART for p in papers), sum(bool(p.settled) for p in papers)
     aside = "" if where == "evals" else f"""<li><strong>The list isn’t complete.</strong> Another {SET_ASIDE} papers, mainly about attacking systems or about cyber and biology risk, were set aside unread. Reviews of attack papers say what was found and what a defender learns, not how to do it.</li>
 """
     body = f"""<div class="hero"><h1>{pg["title"]}</h1>
@@ -346,22 +372,63 @@ def home(where: str, everything: list[Paper], by: dict[str, Paper], checks: dict
 <label class="sr" for="q">Search</label><input type="search" id="q" placeholder="Search titles, findings, authors" autocomplete="off" />
 <div class="tb" role="group" aria-label="Tags">{btns}</div>
 <div class="sel"><label class="sr" for="group">Group</label><select id="group"><option value="">Every group</option>{groups}</select>
-<label class="sr" for="more">More</label><select id="more"><option value="">Every review</option>{f'<option value="partial">Only partly read ({partial})</option>' if partial else ''}<option value="anthropic">Anthropic authors ({anth})</option></select></div>
+<label class="sr" for="more">More</label><select id="more"><option value="">Every review</option>{f'<option value="partial">Only partly read ({partial})</option>' if partial else ''}<option value="anthropic">Anthropic authors ({anth})</option><option value="apart">Readers far apart ({apart})</option></select></div>
 <p class="st"><span id="count" role="status" aria-live="polite"></span> <button type="button" id="clear" hidden>Clear</button></p></div>
 <ol class="all" id="rows">{''.join(row(p, checks) for p in papers)}</ol>
 <p id="none" hidden>No paper matches. Try fewer tags or a shorter word.</p></section>
 
 <section id="how"><h2>How this was made, and what to doubt</h2>
 <ul>
-<li><strong>Claude wrote every review.</strong> One AI reader per paper gave three scores from 1 to 5: importance, evidence and usefulness. No second reader checked the scores, so treat one point as noise.</li>
+<li><strong>Claude wrote every review.</strong> It gives each paper three scores from 1 to 5: importance, evidence and usefulness.</li>
+<li><strong>Two readers scored each paper, and both are Claude.</strong> The first wrote the review and had no written rule. The second followed <a href="scoring-rule.html">a rule written first</a>, saw only the paper’s own text, and didn’t see the first scores. The page shows the average. They ranked the papers only roughly alike, so trust the top and bottom of the list more than the order inside it. <a href="scoring-rule.html#compared">How the two compared</a>.</li>
+<li><strong>Where they were far apart.</strong> {apart} papers here have <a href="?more=apart#list">readers {APART} or more points apart</a> out of 15, and are marked. At 4 or more, Claude read the paper’s main parts again and settled it, with the reason on the paper’s page: {settled} papers here.</li>
 <li><strong>Claude is made by Anthropic, and is reviewing its own family.</strong> {anth} papers have an author from Anthropic or its fellows program, and many more test Claude models. The reviews say so where it matters. Weigh them with that in mind.</li>
 <li><strong>The words were read in full, the charts often weren’t.</strong> Many reviews know a chart only from its caption and tables, and a few skimmed long lists of examples; each page says so. {in_part}{fail}</li>
 <li><strong>There are two pages, and each paper is on one of them.</strong> The home is Claude’s call: what would a reader learn from it? {sum(p.also for p in papers)} papers here bear on <a href="{OTHER[where]}.html">{PAGES[OTHER[where]]["name"].lower()}</a> too, and are marked.</li>
-{aside}<li><strong>The order</strong> is the three scores added up. Ties go to importance, then evidence, then usefulness, then the newer paper.</li>
-<li><strong>The number checks.</strong> A script looked for the main numbers of each review in the paper’s own text. Then 23 of the {len(everything)} reviews on both pages were compared with their papers claim by claim. That found no wrong number and one summary line that claimed too much. It missed things: 38 reviews had been written without the papers’ long appendices, and reading those on December 25 led to corrections in many of them. No score changed. All of this checking was done by Claude too.</li>
+{aside}<li><strong>The order</strong> is the three shown scores added up. Ties go to importance, then evidence, then usefulness, then the newer paper.</li>
+<li><strong>The number checks.</strong> A script looked for the main numbers of each review in the paper’s own text. Then 23 of the {len(everything)} reviews on both pages were compared with their papers claim by claim. That found no wrong number and one summary line that claimed too much. It missed things: 38 reviews had been written without the papers’ long appendices, and reading those on December 25 led to corrections in many of them. No score changed then. All of this checking was done by Claude too.</li>
 </ul></section>"""
     page(f"{where}.html", where, pg["title"], f"{pg['line']} {n} papers from 2026: what each found and how far to trust it.",
          pg["name"].upper(), f"{n} reviews", body, '<script src="list.js" defer></script>\n')
+
+
+def rule_page(papers: list[Paper]) -> None:
+    """The rule as it was written before the second scoring, then how the two readers compared."""
+    second = json.loads((ROOT / "second-scores.json").read_text())
+    n = len(papers)
+
+    def alike(a: list[int], b: list[int]) -> str:
+        return f"{correlation(a, b, method='ranked'):.2f}"
+    rows = ""
+    for i, (_, label) in enumerate(SCORES):
+        a, b = [p.first[i] for p in papers], [p.second[i] for p in papers]
+        near = sum(abs(x - y) <= 1 for x, y in zip(a, b, strict=True))
+        luck = sum(abs(x - y) <= 1 for x in a for y in b) / n**2
+        rows += f"<tr><td>{label}</td><td>{near} of {n} ({near / n:.0%})</td><td>{luck:.0%}</td><td>{alike(a, b)}</td><td>{sum(a) / n:.1f}</td><td>{sum(b) / n:.1f}</td></tr>"
+    total = alike([sum(p.first) for p in papers], [sum(p.second) for p in papers])
+    pages = " and ".join(f"{alike([sum(p.first) for p in papers if p.home == h], [sum(p.second) for p in papers if p.home == h])} on {pg['name'].lower()}" for h, pg in PAGES.items())
+    twice = [(v["second"], v["repeat"]) for v in second.values() if "repeat" in v]
+    same = sum(a == b for a, b in twice)
+    assert all(abs(sum(a) - sum(b)) <= 1 for a, b in twice)
+    settled = [p for p in papers if p.settled]
+    between = sum(min(sum(p.first), sum(p.second)) <= p.total <= max(sum(p.first), sum(p.second)) for p in settled)
+    lst = "".join(f'<li><a href="papers/{p.slug}.html">{esc(p.title)}</a>: {sum(p.first)} and {sum(p.second)}, settled at {p.total:g}.</li>' for p in sorted(settled, key=lambda p: (-p.apart, p.num)))
+    rule = render((ROOT / "scoring-rule.md").read_text().split("\n", 1)[1])
+    body = f"""<h1>The Scoring Rule</h1>
+<article>{rule}
+<h2 id="compared">How the two readers compared</h2>
+<p>Both readers are Claude. If they agree, it may only be that they share the same blind spots. Agreement here is not proof that a score is right.</p>
+<div class="tw" tabindex="0"><table class="rt"><thead><tr><th>Score</th><th>Within 1 point</th><th>By luck alone</th><th>Rank match</th><th>First, average</th><th>Second, average</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p>“Within 1 point” sounds better than it is, because most scores are 3 or 4 and luck gets you most of the way. “Rank match” runs from 0, no relation, to 1, the same order (Spearman’s rank correlation). For the totals it is {total}: {pages}. That is a rough likeness, not a firm order.</p>
+<p>The second reader was stricter, above all on how useful the safety papers are. The rule asks what somebody who doesn’t train models can do with a paper, and many safety papers are written for labs.</p>
+<p><strong>The rule itself was steady.</strong> {len(twice)} papers went to two helpers, who didn’t see each other’s work. They gave all three scores the same on {same}, and were never more than 1 point apart in total. Both had the same rule and the same extracts, which makes agreeing easier. So most of the gap to the first scores probably comes from the rule and the way of reading, not from chance.</p>
+<p><strong>Neither reader is clearly better.</strong> The first read the papers more fully but had no rule. The second had the rule, but read the opening, limits and conclusion of each paper and searched the rest. That is why the page shows the average.</p>
+<h3 id="settled">The {len(settled)} papers 4 or more points apart</h3>
+<p>Claude read the main parts of each again, with both scores and the review in view, and settled it. This third reading was not blind. {between} of {len(settled)} ended between the two totals or on one of them. The reason is on each paper’s page.</p>
+<ul>{lst}</ul>
+</article>"""
+    page("scoring-rule.html", "start", "The Scoring Rule", f"What 1, 3 and 5 mean for importance, evidence and usefulness, and how two AI readers compared on {n} papers.",
+         "THE RULE", f"{n} papers, two readers", body)
 
 
 def start(papers: list[Paper]) -> None:
@@ -507,6 +574,7 @@ def main() -> None:
     shutil.rmtree(ROOT / "papers", ignore_errors=True)
     start(papers)
     old_findings()
+    rule_page(papers)
     for h in PAGES:
         home(h, papers, by, checks, tools)
         findings(h, by)
@@ -519,7 +587,7 @@ def main() -> None:
         groups = [[g, [[f"papers/{p.slug}.html", f"{p.num} {short(p.title)}"] for p in papers if p.home == h and p.meta["group"] == g]] for g in GROUPS]
         nav[h] = [[pg["name"], [[f"{h}.html", "The ten best and the list"], [f"{h}-findings.html", "What they say together"]]], *(g for g in groups if g[1]),
                   ["The other page", [[f"{OTHER[h]}.html", PAGES[OTHER[h]]["name"]]]]]
-    nav["start"] = [["AI papers 2026", [["index.html", "Which page?"], *([f"{h}.html", pg["name"]] for h, pg in PAGES.items()), ["findings.html", "What they say together"]]]]
+    nav["start"] = [["AI papers 2026", [["index.html", "Which page?"], *([f"{h}.html", pg["name"]] for h, pg in PAGES.items()), ["findings.html", "What they say together"], ["scoring-rule.html", "The scoring rule"]]]]
     js = (ROOT / "nav.template.js").read_text().replace("/*PAGES*/{}", json.dumps(nav, ensure_ascii=False))
     (ROOT / "nav.js").write_text(js)
     print(f"{len(papers)} papers, " + ", ".join(f"{t} {sum(t in p.tags for p in papers)}" for t in TAGS))
